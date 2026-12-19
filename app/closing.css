@@ -1,0 +1,46 @@
+#skills {width:min(93.6%,1300px);margin:0 auto clamp(92px,13vw,190px)}
+#skills h2 {font-size:clamp(42px,6.4vw,84px);font-weight:500;line-height:1.08;letter-spacing:-.055em;text-align:center}
+.tools-bar {display:flex;align-items:center;justify-content:space-between;margin:32px 0 12px;gap:14px}
+.tools-bar p,.paper-letter span {font:clamp(20px,2vw,30px)/1.2 "Architects Daughter",cursive;color:var(--rust)}
+.tools-bar button {cursor:pointer;white-space:nowrap;min-height:44px}
+#skills-list {background:var(--sheet);border:1px solid var(--line);border-radius:16px;position:relative;overflow:hidden}
+.inventory {display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:5%}
+#skills-list li {border-radius:100px;font:500 clamp(16px,2vw,28px)/1.1 var(--font-geist-mono),monospace;letter-spacing:-.03em;padding:.48em 1em;border:1.5px solid;white-space:nowrap;background:var(--sheet)}
+#skills-list li:nth-child(3n+1),#skills-list li:nth-child(8) {background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+#skills-list li:is(:nth-child(5n),:nth-child(3)) {background:var(--accent);color:var(--ink);border-color:var(--accent)}
+.arena {height:480px}
+.arena li {position:absolute;top:0;left:0;cursor:grab;touch-action:none;user-select:none}
+.arena li:active {cursor:grabbing}
+.arena li:not([style]) {visibility:hidden}
+.bottom {text-align:center;padding-bottom:24px}
+.bottom .flex {justify-content:center}
+.paper-letter .fold-bottom span {display:block;text-align:right}
+.signature {position:relative;margin-top:60px;line-height:1;font-size:min(12vw,166px);letter-spacing:-.06em;color:var(--accent)}
+.signature canvas {pointer-events:none;width:100%;height:auto;display:none}
+.drawn canvas {display:block}
+.drawn span {position:absolute;clip-path:inset(100%);inset:0}
+@media(max-width:767px){
+  .arena {height:420px}
+  #skills-list li {font-size:clamp(13px,4vw,18px);padding:.5em .84em}
+  .tools-bar p {font-size:17px}
+  .tools-bar button {font-size:12px}
+  .bottom .flex {gap:14px}
+  .bottom .link {font-size:13px}
+  .signature {margin-top:36px}
+}
+@media(max-width:767px){
+  #projects {margin-bottom:124px}
+}
+
+.mail {width:min(740px,94%);margin:0 auto 88px;perspective:1450px;padding-top:24px}
+.paper-letter {transform:rotate(-1deg);transform-style:preserve-3d;text-align:left;position:relative}
+.paper-letter>div {background:var(--sheet);padding-inline:9%;display:flex;flex-direction:column;justify-content:center;position:relative;min-height:clamp(126px,14vw,168px);box-shadow:0 6px 14px #45260718;transform-style:preserve-3d}
+.paper-letter .fold-top {transform-origin:center bottom;justify-content:end;padding-bottom:24px;z-index:2;background:linear-gradient(var(--sheet) 88%,#f1eade)}
+.paper-letter .fold-bottom {transform-origin:center top;justify-content:start;padding-top:28px;background:linear-gradient(#eee6d9,var(--sheet) 12%);z-index:1}
+.fold-bottom:before,.fold-top:before {content:"";position:absolute;inset:0;background:var(--sheet);transform:rotateX(180deg);backface-visibility:hidden}
+.fold-top:after {content:"";position:absolute;left:42%;top:-14px;width:16%;height:32px;rotate:4deg;background:#ffaf4c99}
+.fold-center {padding-block:16px;gap:16px;line-height:1.4;font-size:clamp(17px,2vw,25px);letter-spacing:-.025em}
+@media(max-width:600px){
+ .mail {margin-bottom:48px}
+ .paper-letter>div {min-height:110px;padding-inline:7%}
+}

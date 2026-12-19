@@ -1,0 +1,26 @@
+dialog.print-viewer{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;background:transparent;overflow:hidden;color:var(--ink);padding:18px}
+.print-viewer[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.print-viewer::backdrop{background:#211b13ba;backdrop-filter:blur(5px)}
+.print-shell{perspective:1400px;width:min(84vw,590px,97dvh);aspect-ratio:1.48}
+.tall .print-shell{width:min(78vw,380px,51dvh);aspect-ratio:.74}
+.print-spin{position:relative;width:100%;height:100%;transform-style:preserve-3d;touch-action:none;cursor:grab;user-select:none}
+.print-spin:active{cursor:grabbing}
+.print-front,.print-back{position:absolute;inset:0;background:var(--sheet);backface-visibility:hidden;box-shadow:0 12px 35px #0004;padding:clamp(13px,3vw,30px);display:flex;flex-direction:column;justify-content:center;gap:8px}
+.print-front{justify-content:flex-start;gap:clamp(12px,2.5vw,22px)}
+.print-front>strong{position:absolute;right:clamp(14px,3.2vw,30px);bottom:clamp(14px,3vw,26px);max-width:74%;text-align:right;font:500 clamp(14px,1.9vw,21px)/1.25 var(--font-geist-mono),monospace;letter-spacing:-.01em;color:var(--ink)}
+.print-front{transform:translateZ(.5px)}
+.print-front .journal-image{pointer-events:none}
+.print-front figure{margin:0}.print-front img{max-width:100%}
+.print-front .portrait{width:100%;height:100%;object-fit:cover}
+.print-front figure{height:100%;display:grid;grid-template-rows:1fr auto;min-height:0}.print-front .portrait{min-height:0}
+.print-back{transform:rotateY(180deg) translateZ(.5px);background:repeating-linear-gradient(var(--sheet) 0 26px,#e9dfcf 26px 27px);padding:clamp(18px,4vw,44px);overflow-y:auto;font-family:'Architects Daughter',cursive}
+.print-back h3,.print-back strong{font:clamp(20px,3.2vw,34px)/1.12 'Architects Daughter',cursive}
+.print-back p{font-size:clamp(14px,1.9vw,18px);line-height:1.5}
+.print-back small,.print-back i{font-family:'Architects Daughter',cursive;color:var(--muted)}
+.print-tape{position:absolute;top:-13px;left:50%;transform:translate(-50%,0) rotate(-2deg);width:36%;height:30px;z-index:5;background:#ffe3a2b0;border:1px solid #e7cd83;box-shadow:0 2px 7px #0000001c;pointer-events:none}
+.print-viewer aside{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;color:white;font:14px 'Architects Daughter',cursive}
+.print-viewer aside button{padding:7px 12px;background:var(--sheet);border-radius:4px;color:var(--ink)}
+@media(max-width:500px){.wide .print-shell{aspect-ratio:1.22}}
+.print-viewer::backdrop{transition:background-color .9s,backdrop-filter .9s}
+.print-viewer.opening::backdrop,.print-viewer.returning::backdrop{background:transparent;backdrop-filter:blur(0)}
+.print-viewer.returning aside{opacity:0;transition:opacity .35s}
