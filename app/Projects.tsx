@@ -1,6 +1,6 @@
 'use client'
 
-import {useRef, useState} from 'react'
+import {useEffect, useRef, useState} from 'react'
 import {wireSpring} from './Motion'
 import gsap from 'gsap'
 import {ScrollTrigger} from 'gsap/ScrollTrigger'
@@ -23,14 +23,27 @@ const projects = [
 export default function Projects(){
   const root=useRef<HTMLElement>(null)
   const preview = useRef<HTMLVideoElement>(null)
-  const [playing, setPlaying] = useState(false)
   const [videoError, setVideoError] = useState(false)
 
-  function playPreview() {
+  useEffect(() => {
     const video = preview.current
     if (!video) return
-    void video.play().catch(() => setVideoError(true))
-  }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && entry.intersectionRatio >= .25) {
+        void video.play().catch(() => {
+          // Some browser settings block autoplay. Keep the poster visible.
+        })
+      } else {
+        video.pause()
+      }
+    }, {threshold: .25})
+    observer.observe(video)
+    return () => {
+      observer.disconnect()
+      video.pause()
+    }
+  }, [])
+
   useGSAP(()=>{
     const media=gsap.matchMedia()
     media.add('(prefers-reduced-motion: no-preference)',()=>{
@@ -105,7 +118,6 @@ export default function Projects(){
               {project.video && !videoError
                 ? <video ref={preview} src={project.video} poster={'/'+id+'.webp'}
                     preload="none" muted playsInline aria-label="LaporWarga walkthrough"
-                    onPlay={() => setPlaying(true)} onEnded={() => setPlaying(false)}
                     onError={() => setVideoError(true)}/>
                 : <img src={'/'+id+'.webp'} alt={project.alt} draggable={false} loading="lazy"/>
               }
@@ -116,10 +128,6 @@ export default function Projects(){
         <div className="project-info">
           <p>{project.stack}</p>
           <div className="flex flex-wrap gap-5 items-center">
-            {project.video && !videoError &&
-              <button type="button" className="link" onClick={playPreview} disabled={playing}>
-                {playing ? 'Playing preview…' : 'Play preview'}
-              </button>}
             {project.live && <a className="primary" href={project.live}>Live demo ↗</a>}
             <a className="link" href={'https://github.com/akbarpratama-dev/'+project.repo}>GitHub ↗</a>
           </div>
