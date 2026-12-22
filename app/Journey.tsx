@@ -116,6 +116,7 @@ export default function Journey(){
    <Sticker name="book" label="Notebook" x={.78} card={0}/>
    <Sticker name="gdgoc" label="GDGoC" x={.19} card={1}/>
    <Sticker name="flag" label="Finish flag" x={.23} card={3}/>
+   <Sticker name="globe" label="Globe" x={.21} card={5}/>
    <span aria-hidden="true" className="journey-dock"/>
   </div>
   <details className="credentials"><summary>Learning credentials</summary><a href="https://www.dicoding.com/certificates/KEXL1V1LMXG2">JavaScript fundamentals · 2024 ↗</a><a href="https://www.dicoding.com/certificates/72ZDKG50LPYW">Back-end development · 2026 ↗</a></details>

@@ -4,7 +4,7 @@ import {useEffect, useRef, useState, type KeyboardEvent, type PointerEvent} from
 import './stickers.css'
 
 type Point = {x: number; y: number}
-type StickerName = 'coding' | 'book' | 'gdgoc' | 'flag'
+type StickerName = 'coding' | 'book' | 'gdgoc' | 'flag' | 'globe'
 
 export default function Sticker({name, label, x, card}: {
   name: StickerName

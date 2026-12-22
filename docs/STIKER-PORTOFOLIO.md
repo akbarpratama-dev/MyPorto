@@ -62,7 +62,7 @@ Kalau simbol `</>` hasil generasi salah bentuk, buat bidang editornya kosong lal
 
 ## Batch yang dipasang
 
-Empat ilustrasi dibuat dengan ImageGen bawaan. Versi web disimpan sebagai WebP transparan 320 × 320 px di [public/stickers](../public/stickers). Badge GDGoC memakai interpretasi ilustrasi untuk stiker.
+Lima ilustrasi dibuat dengan ImageGen bawaan. Versi web disimpan sebagai WebP transparan 320 × 320 px di [public/stickers](../public/stickers). Badge GDGoC memakai interpretasi ilustrasi untuk stiker.
 
 | Aset | Posisi awal |
 | --- | --- |
@@ -70,6 +70,7 @@ Empat ilustrasi dibuat dengan ImageGen bawaan. Versi web disimpan sebagai WebP t
 | `book.webp` | My Journey, di seberang kartu 2018 |
 | `gdgoc.webp` | My Journey, di seberang kartu GDGoC UII |
 | `flag.webp` | My Journey, di seberang kartu GEMASTIK |
+| `globe.webp` | My Journey, di seberang kartu ENTEEF |
 
 Stiker bisa digeser dengan mouse, sentuhan, atau tombol arah. Shift + tombol arah menggeser lebih jauh. Posisi terakhir disimpan di browser. Area gerak mencakup panel About atau papan kartu My Journey sesuai asal stiker.
 
@@ -81,3 +82,5 @@ Stiker bisa digeser dengan mouse, sentuhan, atau tombol arah. Shift + tombol ara
 - **Buku** — “Subject: front-facing open cream notebook, simple ink lines on the pages and one vivid orange page ribbon. Bold compact shape. No text, no detached shapes.”
 - **GDGoC** — “Subject: a cream community badge with an orange ring, a simple four-color developer chevron emblem in the center and exactly the legible short text GDGoC beneath. White die-cut edge outside the ring. Friendly and clean.”
 - **Bendera finis** — “Subject: a small waving checkered finish flag on a short dark pole, ink outlines, checkerboard vivid orange #FF890C and cream #FAF7F2 with 3 columns and 3 rows, expressive simple silhouette. No text, no detached shapes.”
+
+- **Globe** — “An original single die-cut paper sticker of a small tilted tabletop globe for a warm cream-and-orange developer portfolio. Simple three or four latitude/longitude lines, one orange orbital arc attached to the globe silhouette, recognizable bold globe, short stand. #FF890C orange, #FAF7F2 cream, dark bold slightly irregular #302820 ink outlines. Thick white die-cut border that hugs silhouette, subtle print grain inside, flat colors, playful clean readable at 55px. Square centered front view; artwork fills 78% of canvas, transparent background and padding, no text or external shadow.”
