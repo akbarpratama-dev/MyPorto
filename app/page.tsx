@@ -1,3 +1,4 @@
+import Receipt from './Receipt'
 import {HeroEntrance,SectionTransitions} from './Motion'
 import Photo from './Photo'
 import Sticker from './Sticker'
@@ -39,7 +40,11 @@ const roleStrokes = [
   'M336 28L335 6C353 2 355 17 336 17L352 28',
 ]
 const role = "Fullstack Developer"
-const github = 'https://github.com/akbarpratama-dev'
+const contacts = [
+  ['Email', 'mailto:m.akbar.pratama.h@gmail.com'],
+  ['LinkedIn', 'https://www.linkedin.com/in/muhammad-akbar-pratama-hantoro-455344337/'],
+  ['GitHub', 'https://github.com/akbarpratama-dev'],
+]
 
 export default function Home() {
   return <>
@@ -84,13 +89,24 @@ export default function Home() {
     </main>
     <footer className="bottom" id="contact" tabIndex={-1}>
       <Letter/>
-      <h2>Get in touch</h2>
-      <div className="flex gap-6 flex-wrap">
-        <a className="link" href="mailto:m.akbar.pratama.h@gmail.com">Email me ↗</a>
-        <a className="link" href="https://www.linkedin.com/in/muhammad-akbar-pratama-hantoro-455344337/">LinkedIn ↗</a>
-        <a className="link" href={github}>GitHub ↗</a>
+      <div className="contact-row">
+        <div className="contact-details">
+          <h2>Get in touch</h2>
+          <div className="footer-links">
+            {[
+              contacts[1], contacts[2],
+              ['Instagram', 'https://www.instagram.com/_akbarprtama/'],
+              ['m.akbar.pratama.h@gmail.com', contacts[0][1]],
+              ['+62 8213619063', 'tel:+628213619063'],
+            ].map(([label, href]) =>
+              <a key={href} className="link" href={href}>{label}</a>)}
+          </div>
+          <Signature/>
+        </div>
+        <Receipt>
+          {contacts.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
+        </Receipt>
       </div>
-      <Signature/>
     </footer>
   </>
 }

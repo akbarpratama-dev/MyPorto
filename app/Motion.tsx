@@ -223,7 +223,7 @@ export function SectionTransitions() {
     }
 
     if (!preference.matches) {
-      document.querySelectorAll('main > section h2, footer > h2')
+      document.querySelectorAll('main > section h2, footer .contact-row h2')
         .forEach(heading => observer.observe(heading))
     }
     preference.addEventListener('change', stopAnimations)
