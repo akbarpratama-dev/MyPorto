@@ -1,6 +1,6 @@
 'use client'
 
-import {useRef} from 'react'
+import {useRef, useState} from 'react'
 import {wireSpring} from './Motion'
 import gsap from 'gsap'
 import {ScrollTrigger} from 'gsap/ScrollTrigger'
@@ -13,7 +13,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP)
 
 const projects = [
   {name:'LaporWarga', category:'Civic reporting', repo:'LaporWarga', stack:'PHP · MySQL · Docker',
-   result:'Residents can report local issues and track their status.', alt:'LaporWarga homepage with reporting and tracking options'},
+   result:'Residents can report local issues and track their status.', alt:'LaporWarga homepage with reporting and tracking options', video:'/laporwarga.webm'},
   {name:'Lektura', category:'Academic chatbot', repo:'Lectura-ChatBot-AI', stack:'React · n8n · Supabase',
    result:'Students can ask questions and find answers in academic documents.', alt:'Lektura chat workspace for academic papers', live:'https://lectura-chat-bot-ai.vercel.app/'},
   {name:'Timerly', category:'Exam practice timer', repo:'Timerly', stack:'React · Tailwind CSS · Framer Motion',
@@ -22,6 +22,15 @@ const projects = [
 
 export default function Projects(){
   const root=useRef<HTMLElement>(null)
+  const preview = useRef<HTMLVideoElement>(null)
+  const [playing, setPlaying] = useState(false)
+  const [videoError, setVideoError] = useState(false)
+
+  function playPreview() {
+    const video = preview.current
+    if (!video) return
+    void video.play().catch(() => setVideoError(true))
+  }
   useGSAP(()=>{
     const media=gsap.matchMedia()
     media.add('(prefers-reduced-motion: no-preference)',()=>{
@@ -71,7 +80,7 @@ export default function Projects(){
       if(!ctx.conditions?.motion) return
       const travel=ctx.conditions.small ? 2 : 4
       root.current!.querySelectorAll('.print-window').forEach(frame=>{
-        gsap.fromTo(frame.querySelector('img'),{yPercent:-travel,scale:1+travel*.025},{
+        gsap.fromTo(frame.querySelector('img, video'),{yPercent:-travel,scale:1+travel*.025},{
           yPercent:travel,ease:'none',
           scrollTrigger:{trigger:frame.closest('article'),start:'top bottom',end:'bottom top',scrub:.4}
         })
@@ -93,7 +102,13 @@ export default function Projects(){
         <div className="hanging" data-tilt={index===1?1:-1}>
           <div className="paper-print">
             <div className="print-window">
-              <img src={'/'+id+'.webp'} alt={project.alt} draggable={false} loading="lazy"/>
+              {project.video && !videoError
+                ? <video ref={preview} src={project.video} poster={'/'+id+'.webp'}
+                    preload="none" muted playsInline aria-label="LaporWarga walkthrough"
+                    onPlay={() => setPlaying(true)} onEnded={() => setPlaying(false)}
+                    onError={() => setVideoError(true)}/>
+                : <img src={'/'+id+'.webp'} alt={project.alt} draggable={false} loading="lazy"/>
+              }
             </div>
             <div className="caption"><span>0{index+1}</span>{project.category}</div>
           </div>
@@ -101,6 +116,10 @@ export default function Projects(){
         <div className="project-info">
           <p>{project.stack}</p>
           <div className="flex flex-wrap gap-5 items-center">
+            {project.video && !videoError &&
+              <button type="button" className="link" onClick={playPreview} disabled={playing}>
+                {playing ? 'Playing preview…' : 'Play preview'}
+              </button>}
             {project.live && <a className="primary" href={project.live}>Live demo ↗</a>}
             <a className="link" href={'https://github.com/akbarpratama-dev/'+project.repo}>GitHub ↗</a>
           </div>
