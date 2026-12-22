@@ -3,7 +3,7 @@
   --paper:#ede5d4; --sheet:#faf7f2; --ink:#302820; --accent:#ff890c;
   --secondary:#ffe2b9; --muted:#64594c; --rust:#774320; --line:#2a272330; --nav: min(920px,100% - 32px);
 }
-html {scroll-behavior:smooth;scroll-padding-top:110px}
+html {scroll-padding-top:110px}
 body {
   color:var(--ink);font-family:var(--font-geist-sans),sans-serif;
   background-color:var(--paper);
@@ -71,10 +71,6 @@ h1 .hero-dots em {
   background-clip:text;
   -webkit-text-fill-color:transparent;
 }
-.hero-bottom {
-  display:flex;justify-content:space-between;align-items:center;
-  gap:32px;margin-top:56px;
-}
 .availability {font:400 14px/1.5 var(--font-geist-mono),monospace}
 .availability:before {
   content:"";display:inline-block;width:9px;height:9px;
@@ -123,16 +119,16 @@ h1 .hero-dots em {
 .intro p+p {margin-top:24px}
 .bottom {border-top:1px solid var(--line);padding:64px 0 100px}
 .bottom h2 {font-size:clamp(38px,6vw,77px);letter-spacing:-.055em;font-weight:550;line-height:1.1;margin-bottom:36px}
-@media(max-width:900px) {
-  .hero-bottom {flex-direction:column;align-items:flex-start;gap:20px}
-}
 @media(max-width:767px){
   header {height:62px;padding:0 12px;grid-template-columns:1fr auto}
   .brand {font-size:clamp(19px,6.15vw,24px);gap:5px}
   .brand i {width:18px;height:20px}
   .menu {gap:6px}
   #menu {top:78px}
-  .contact {display:none}
+  header {grid-template-columns:1fr auto auto;column-gap:8px;padding-inline:9px}
+  .brand {font-size:clamp(15px,4.5vw,22px);white-space:nowrap}
+  .contact {font-size:clamp(10px,2.8vw,13px);padding-inline:8px;white-space:nowrap}
+  .menu :is(.closed,.opened) {display:none}
   .hero,.intro,.bottom {width:calc(100% - 32px)}
   .hero {padding-top:146px}
   .identity {font-size:min(4.4vw,28px);margin:0 auto 30px}
@@ -143,7 +139,6 @@ h1 .hero-dots em {
   .flight {width:min(18%,74px);top:99px;right:1%}
   .flight img {width:88%}
   .flight svg {visibility:hidden}
-  .hero-bottom {margin-top:36px}
   .availability {font-size:13px;text-wrap:balance}
   .intro {display:flex;flex-direction:column;align-items:center;gap:40px;padding:168px 0 120px}
   .intro figure {width:min(76%,330px)}
@@ -180,7 +175,7 @@ h1 .hero-dots em {
 .signature.hero-ready span {opacity:0}
 .hero h1 .type-ring,.signature .type-ring {width:clamp(42px,6vw,72px);height:auto;aspect-ratio:1;text-transform:uppercase;font-size:10px;background:#ff890c18;color:#984500;-webkit-text-fill-color:currentColor}
 @media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
-  .hero-ink {animation:ink-arrives .82s cubic-bezier(.19,.72,.25,1) both;transform-origin:center bottom}
+  .hero-ink {animation:ink-arrives 1.08s cubic-bezier(.19,.72,.25,1) both;transform-origin:center bottom}
   .hero-dots {animation:dots-fallback .35s 1s both}
   .hero-ready .hero-dots {animation:none;opacity:0}
   .hero-ready .hero-ink {opacity:var(--solid,1)}
@@ -203,3 +198,25 @@ h1 .hero-dots em {
   .identity-writing path:last-child {animation:write-role .4s 1.358s ease-out both}
 }
 @keyframes write-role {from {stroke-dashoffset:1} to {stroke-dashoffset:0}}
+
+.opening {
+  position:fixed;inset:0;z-index:10;display:grid;place-items:center;
+  background-color:var(--paper);
+  background-image:linear-gradient(#2a272311 1px,transparent 1px),linear-gradient(90deg,#2a272311 1px,transparent 1px);
+  background-size:24px 24px;
+  animation:open-sheet .58s 1.6s cubic-bezier(.65,0,.25,1) both;
+}
+.opening-name {
+  font-size:clamp(36px,8vw,108px);font-weight:600;letter-spacing:-.065em;
+  animation:sign-in 1.18s ease-out both;
+}
+.opening-name span {color:var(--accent)}
+.opening-name::after {
+  content:"";display:block;height:5px;background:var(--accent);
+  transform:rotate(-1deg);border-radius:50%;
+}
+body:has(.opening) .companion {z-index:11}
+.hero:has(.opening) :is(.hero-ink,.hero-dots,.identity-writing path) {animation:none;visibility:hidden}
+@keyframes sign-in {from{clip-path:inset(0 100% -10% 0)}to{clip-path:inset(0 -4% -10% 0)}}
+@keyframes open-sheet {to{transform:translateY(-101%)}}
+@media(prefers-reduced-motion:reduce){.opening{display:none}}

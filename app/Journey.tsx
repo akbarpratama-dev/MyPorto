@@ -2,6 +2,7 @@
 import {useEffect,useRef,useState} from 'react'
 import './journey.css'
 import PrintViewer from './PrintViewer'
+import Sticker from './Sticker'
 
 const memories=[
   {year:'2018',title:'My first lines of HTML & CSS',caption:'I started coding in junior high.',detail:'For my final-year Informatics project, I built a Wi-Fi login page for my school.'},
@@ -101,7 +102,7 @@ export default function Journey(){
  }
  return <section className="chapter journal" id="journey" tabIndex={-1}>
   <h2>My journey</h2>
-  <div ref={board} className="journal-board">
+  <div ref={board} className="journal-board sticker-surface">
    <svg className="route" aria-hidden="true"><defs><mask id="flight-ink" maskUnits="userSpaceOnUse" x="-5%" y="-5%" width="110%" height="110%"><path className="reveal-route" stroke="white" strokeWidth="7" fill="none"/></mask></defs><path className="trail" mask="url(#flight-ink)"/></svg>
    <svg className="plane" viewBox="0 0 54 42" aria-hidden="true"><path d="M2 2 52 21 2 40 12 21Z M12 21 52 21 17 29 2 40" stroke="#40392f" fill="#fff" strokeWidth="1.6"/></svg>
    {memories.map((m,i)=><article className="memory" key={m.title}>
@@ -112,6 +113,9 @@ export default function Journey(){
      <div className="journal-caption"><small>{m.year}</small><h3>{m.title}</h3><p>{m.caption}</p><button className="link details-button" onClick={e=>{e.stopPropagation();open(i)}}>View details ↗</button></div>
     </div>
    </article>)}
+   <Sticker name="book" label="Notebook" x={.78} card={0}/>
+   <Sticker name="gdgoc" label="GDGoC" x={.19} card={1}/>
+   <Sticker name="flag" label="Finish flag" x={.23} card={3}/>
    <span aria-hidden="true" className="journey-dock"/>
   </div>
   <details className="credentials"><summary>Learning credentials</summary><a href="https://www.dicoding.com/certificates/KEXL1V1LMXG2">JavaScript fundamentals · 2024 ↗</a><a href="https://www.dicoding.com/certificates/72ZDKG50LPYW">Back-end development · 2026 ↗</a></details>

@@ -14,7 +14,19 @@ export default function Bird(){
     let raf=0,until=0,x=0,y=0,tx=0,ty=0,dir=1,eating=false,started=0,ox=0,oy=0
     let last=0,pitch=0,phase=0,duration=0,fx=0,fy=0,side=1,look=1
     const wing=bird.querySelector('g')!
-    const headline=document.querySelector('h1')!
+    let nextTurn=0
+    let destination=1
+    const introStart=performance.now()
+    function patrol(now:number){
+      const edge=Math.min(112,innerWidth*.18)
+      if(now>=nextTurn){
+        destination=x>innerWidth/2 ? -1 : 1
+        tx=destination===1 ? innerWidth-edge : edge
+        ty=120+Math.random()*Math.max(0,innerHeight-205)
+        nextTurn=now+2200+Math.random()*1300
+      }
+      dir=destination
+    }
     let vx=0,vy=0,pointerSpeed=0,pointerTime=0
     function blocked(){
       return motion.matches||!!document.querySelector('dialog[open],#menu:popover-open')
@@ -26,10 +38,12 @@ export default function Bird(){
       home.style.visibility=''
     }
     function wake(){
-      if(raf)return
+      if(raf||blocked())return
       const r=home.getBoundingClientRect()
       x=r.bottom>0?r.left+r.width/2:innerWidth-54
       y=r.bottom>0?r.top+r.height/2:120
+      tx=x;ty=y;vx=vy=0;nextTurn=0
+      until=performance.now()+850
       home.style.visibility='hidden'
       bird.style.display='block';bird.style.visibility='hidden'
       raf=requestAnimationFrame(frame)
@@ -40,7 +54,15 @@ export default function Bird(){
       last=now
       const prevY=y,prevX=x
       let angle=0
-      if(eating){
+      if(document.querySelector('.opening')){
+        const t=Math.max(0,Math.min(1,(now-introStart)/1980))
+        x=innerWidth*(.08+.84*t)
+        y=innerHeight*.5-70-44*Math.sin(Math.PI*t)
+        pitch=-12*Math.cos(Math.PI*t)
+        tx=innerWidth*.8
+        ty=innerHeight*.36
+        until=now+350
+      }else if(eating){
         const t=Math.min(1,(now-started)/duration)
         const u=t*t*(3-2*t)
         x=ox+(tx-ox)*u
@@ -54,22 +76,21 @@ export default function Bird(){
           burst.animate([{opacity:1,transform:'translate(-50%,-50%) scale(.3)'},{opacity:0,transform:'translate(-50%,-95%) scale(1.35)'}],{duration:420})
         }
       }else{
-        if(now>until){
-          const r=home.getBoundingClientRect()
-          tx=r.bottom>0?r.left+r.width/2:innerWidth+90
-          ty=r.bottom>0?r.top+r.height/2:110
-          if(Math.hypot(tx-x,ty-y)<3){reset();return}
-        }
-        if(Math.abs(tx-x)>28)dir=Math.sign(tx-x)
-        vx+=(65*(tx-x)-12*vx)*dt;vy+=(65*(ty-y)-12*vy)*dt
+        const idle=now>until
+        if(idle)patrol(now)
+        else if(Math.abs(tx-x)>24)dir=Math.sign(tx-x)
+        const pull=idle?3.4:57
+        const damping=idle?3.6:12
+        vx+=(pull*(tx-x)-damping*vx)*dt
+        vy+=(pull*(ty-y)-damping*vy)*dt
         x+=vx*dt;y+=vy*dt
         angle=Math.max(-18,Math.min(18,(ty-y)*.17))
         pitch+=(angle-pitch)*(1-Math.exp(-12*dt))
       }
       const speed=Math.min(1,Math.hypot(x-prevX,y-prevY)/dt/390)
       pointerSpeed*=Math.exp(-dt*5)
-      phase+=dt*(10+Math.max(pointerSpeed,speed)*30)
-      const flap=(.5+.5*Math.sin(phase))*(eating?.92:.23+.77*speed)
+      phase+=dt*(15+Math.max(pointerSpeed,speed)*24)
+      const flap=(.5+.5*Math.sin(phase))*(.82+.18*speed)
       wing.setAttribute('transform','translate(188 93) rotate(-12) scale(1 '+(1-1.87*flap)+') rotate(12) translate(-188 -93)')
       const bob=eating?0:Math.sin(now*Math.PI/1200)*3
       look+=(dir-look)*(1-Math.exp(-11*dt))
@@ -81,21 +102,19 @@ export default function Bird(){
       if(eating||e.pointerType!=='mouse'||e.buttons||blocked())return
       const now=performance.now();pointerSpeed=Math.min(1,Math.hypot(e.movementX,e.movementY)/Math.max(6,now-pointerTime));pointerTime=now
       wake()
-      if(e.clientX<162)side=1
-      else if(e.clientX>innerWidth-162)side=-1
-      tx=e.clientX+side*126
-      ty=Math.min(innerHeight-34,Math.max(116,e.clientY-55))
-      const title=headline.getBoundingClientRect()
-      if(ty>title.top-23&&ty<title.bottom+23){
-        const above=title.top-32
-        ty=above>=106&&e.clientY<title.top+title.height*.55?above:Math.min(innerHeight-34,title.bottom+30)
-      }
+      const offset=Math.min(72,innerWidth*.15)
+      if(e.clientX<offset+56)side=1
+      else if(e.clientX>innerWidth-offset-56)side=-1
+      tx=e.clientX+side*offset
+      ty=Math.min(innerHeight-34,Math.max(56,e.clientY-62))
       if(Math.abs(tx-x)<15)dir=-side
-      until=performance.now()+3500
+      nextTurn=0
+      until=now+1250
     }
     feed.current=(targetX,targetY)=>{
+      if(eating||blocked()||document.querySelector('.opening'))return
       fx=targetX;fy=targetY
-      if(eating||blocked())return
+      nextTurn=0;vx=vy=0
       wake();eating=true;started=performance.now()
       dir=fx<bird.clientWidth? -1:fx>innerWidth-bird.clientWidth?1:fx>x?1:-1
       ox=x;oy=y
@@ -113,12 +132,24 @@ export default function Bird(){
     }
     window.addEventListener('pointermove',follow)
     window.addEventListener('click',click)
-    window.addEventListener('resize',reset)
+    function refresh(){
+      if(blocked())reset()
+      else wake()
+    }
+    const observer=new MutationObserver(refresh)
+    observer.observe(document.body,{subtree:true,attributes:true,attributeFilter:['open'],childList:true})
+    document.addEventListener('toggle',refresh,true)
+    motion.addEventListener('change',refresh)
+    window.addEventListener('resize',refresh)
+    refresh()
     return ()=>{
       reset()
       window.removeEventListener('pointermove',follow)
       window.removeEventListener('click',click)
-      window.removeEventListener('resize',reset)
+      observer.disconnect()
+      document.removeEventListener('toggle',refresh,true)
+      motion.removeEventListener('change',refresh)
+      window.removeEventListener('resize',refresh)
     }
   },[paused])
   return <div className="bird-controls">

@@ -1,6 +1,6 @@
 'use client'
 import {mountParticles} from './heroMotion'
-import {useEffect,useRef} from 'react'
+import {useEffect,useLayoutEffect,useRef,useState} from 'react'
 
 // Positions are measured from the tie point on the paper. Angle follows the
 // tension with its own inertia so the paper can keep swinging after recoil.
@@ -167,4 +167,73 @@ export function TypeMotion(){
    return ()=>cleanups.forEach(clean=>clean())
  },[])
  return null
+}
+
+export function HeroEntrance(){
+  const [opening,setOpening]=useState(false)
+  useLayoutEffect(()=>{
+    history.scrollRestoration = 'manual'
+    const [navigation] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[]
+    if (navigation?.type === 'reload') {
+      if (location.hash) history.replaceState(history.state, '', location.pathname + location.search)
+      window.scrollTo({top: 0, behavior: 'instant'})
+    }
+
+    if (location.hash || window.scrollY > 0 || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    setOpening(true)
+  },[])
+  useEffect(()=>{
+    if(!opening)return
+    function finish(){setOpening(false)}
+    const timer=window.setTimeout(finish,2210)
+    const events=new AbortController()
+    for(const event of ['keydown','pointerdown','wheel','touchstart']){
+      window.addEventListener(event,finish,{signal:events.signal,passive:true})
+    }
+    return ()=>{clearTimeout(timer);events.abort()}
+  },[opening])
+  if(!opening)return <><TypeMotion/><JobTag/></>
+  return <div className="opening" aria-hidden="true">
+    <div className="opening-name">Akbar Pratama<span>.</span></div>
+  </div>
+}
+
+export function SectionTransitions() {
+  useEffect(() => {
+    const preference = matchMedia('(prefers-reduced-motion: reduce)')
+    const animations = new Set<Animation>()
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        observer.unobserve(entry.target)
+        if (preference.matches) continue
+
+        const animation = entry.target.animate([
+          {opacity: 0, transform: 'translateY(14px)', clipPath: 'inset(0 0 16% 0)'},
+          {opacity: 1, transform: 'translateY(0)', clipPath: 'inset(0 0 0 0)'},
+        ], {duration: 680, easing: 'cubic-bezier(.2,.7,.25,1)'})
+        animations.add(animation)
+        animation.onfinish = () => animations.delete(animation)
+      }
+    })
+
+    const stopAnimations = () => {
+      animations.forEach(animation => animation.cancel())
+      animations.clear()
+    }
+
+    if (!preference.matches) {
+      document.querySelectorAll('main > section h2, footer > h2')
+        .forEach(heading => observer.observe(heading))
+    }
+    preference.addEventListener('change', stopAnimations)
+
+    return () => {
+      observer.disconnect()
+      preference.removeEventListener('change', stopAnimations)
+      stopAnimations()
+    }
+  }, [])
+
+  return null
 }

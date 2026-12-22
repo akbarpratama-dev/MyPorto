@@ -69,6 +69,9 @@ html.lenis, html:has(.lenis) {scroll-behavior:auto}
 @media(max-width:767px) {
   #projects {width:calc(100% - 40px)}
   #projects article {display:flex;flex-direction:column;padding:0;margin-top:64px}
+  .project-title,.project-info {align-self:stretch;text-align:left;min-width:0}
+  .project-title h3 {font-size:clamp(34px,8.5vw,48px)}
+  .project-title p {font-size:clamp(16px,4.6vw,20px);margin-top:10px;letter-spacing:-.015em}
   .hanging {width:96%;margin:34px 0 0}
   .caption,.project-info p {font-size:12px}
   .project-info p {margin:26px 0 12px}

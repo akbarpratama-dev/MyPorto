@@ -1,5 +1,6 @@
-import {TypeMotion,JobTag} from './Motion'
+import {HeroEntrance,SectionTransitions} from './Motion'
 import Photo from './Photo'
+import Sticker from './Sticker'
 import Activity from './Activity'
 import {Journey,Capabilities,ScrollRevealText} from './Story'
 import './story.css'
@@ -44,7 +45,8 @@ export default function Home() {
   return <>
     <Nav/>
     <main id="home" tabIndex={-1}>
-      <section className="hero"><TypeMotion/><JobTag/>
+      <SectionTransitions/>
+      <section className="hero"><HeroEntrance/>
         <div className="identity">
           <span className="sr-only">{role}</span>
           <svg className="identity-writing" aria-hidden="true" viewBox="0 0 374 42" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.15">
@@ -60,24 +62,19 @@ export default function Home() {
           <span className="hero-ink">I build web<br className="small"/> apps<br/> for real</span>{' '}
           <span className="hero-dots"><em>workflows.</em></span>
         </h1>
-        <div className="hero-bottom">
-          <div className="actions flex flex-wrap items-center gap-6">
-          <a className="primary" href="#projects">View projects <span aria-hidden="true">↓</span></a>
-          <a className="link" href={github}>GitHub ↗</a>
-          </div>
-        </div>
         <div className="flight" aria-hidden="true">
           <svg viewBox="0 0 190 100"><path d="M2 93 Q105 90 102 51 C98 17 56 63 99 67 Q136 72 171 12" fill="none" stroke="currentColor" strokeDasharray="5 5" strokeWidth="1.6"/></svg>
           <img src="/bird.png" alt="" width="400" height="186"/>
         </div>
       </section>
-      <section className="intro" id="about" tabIndex={-1}>
+      <section className="intro sticker-surface" id="about" tabIndex={-1}>
         <Photo/>
         <div>
           <h2>Hey, nice to meet you!</h2>
           <ScrollRevealText text="I’m Akbar, an Informatics student and web developer. I enjoy exploring new technologies and learning how other developers approach the same problem."/>
           <ScrollRevealText text="I’m looking for a role where I can contribute to a team, learn from code reviews, and get better at shipping software people use."/>
         </div>
+        <Sticker name="coding" label="Coding" x={.14}/>
       </section>
       <Projects/>
       <Journey/>

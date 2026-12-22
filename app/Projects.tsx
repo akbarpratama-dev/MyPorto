@@ -17,7 +17,7 @@ const projects = [
   {name:'Lektura', category:'Academic chatbot', repo:'Lectura-ChatBot-AI', stack:'React · n8n · Supabase',
    result:'Students can ask questions and find answers in academic documents.', alt:'Lektura chat workspace for academic papers', live:'https://lectura-chat-bot-ai.vercel.app/'},
   {name:'Timerly', category:'Exam practice timer', repo:'Timerly', stack:'React · Tailwind CSS · Framer Motion',
-   result:'Timerly helps students practice answering questions with a timer so they can manage their time per question during exams.', alt:'Timerly start screen for timed practice', live:'https://timerly-chi.vercel.app/'}
+   result:'Timerly helps students practice answering questions with a timer so they can manage their time per question during exams.', alt:'Timerly landing page with an illustrated student and a 90-second example timer', live:'https://timerly-chi.vercel.app/'}
 ]
 
 export default function Projects(){
@@ -25,7 +25,38 @@ export default function Projects(){
   useGSAP(()=>{
     const media=gsap.matchMedia()
     media.add('(prefers-reduced-motion: no-preference)',()=>{
-      const lenis=new Lenis({autoRaf:false,anchors:false,prevent:el=>el.id==='menu'})
+      const journeyBoard = document.querySelector('#journey .journal-board')
+      let trackingJourneySwipe = false
+      const lenis = new Lenis({
+        autoRaf: false,
+        anchors: false,
+        syncTouch: true,
+        touchInertiaExponent: 1.1,
+        prevent: element => element.id === 'menu',
+        virtualScroll: gesture => {
+          const {event} = gesture
+          if (event instanceof TouchEvent) {
+            if (event.type === 'touchstart') {
+              trackingJourneySwipe = event.touches.length === 1 && !!journeyBoard &&
+                event.composedPath().includes(journeyBoard)
+            }
+            if (!trackingJourneySwipe || event.touches.length > 1) return false
+            if (event.type === 'touchmove') gesture.deltaY *= .86
+            if (event.type === 'touchend') trackingJourneySwipe = false
+            return true
+          }
+
+          if (event.type !== 'wheel' || !journeyBoard || !gesture.deltaY) return true
+
+          const bounds = journeyBoard.getBoundingClientRect()
+          const queuedDistance = lenis.targetScroll - window.scrollY
+          const flightProgress = window.innerHeight * .57 - bounds.top + queuedDistance
+          const clampToRoute = (position: number) => Math.max(0, Math.min(bounds.height, position))
+          const distanceOnRoute = clampToRoute(flightProgress + gesture.deltaY) - clampToRoute(flightProgress)
+          gesture.deltaY -= distanceOnRoute * .20
+          return true
+        },
+      })
       const frame=(seconds:number)=>lenis.raf(seconds*1000)
       lenis.on('scroll',ScrollTrigger.update)
       gsap.ticker.add(frame)

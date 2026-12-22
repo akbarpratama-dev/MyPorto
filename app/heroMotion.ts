@@ -1,6 +1,6 @@
 type Point = {
   x:number, y:number, dx:number, dy:number, vx:number, vy:number,
-  seed:number, u:number, v:number, flyX:number, flyY:number, flutter:number
+  visibility:number, seed:number, u:number, v:number, flyX:number, flyY:number, flutter:number
 }
 const unit = (v:number) => Math.max(0,Math.min(1,v))
 const smooth = (v:number) => {const t=unit(v);return t*t*(3-2*t)}
@@ -64,7 +64,7 @@ export function mountParticles(title:HTMLElement) {
     const pixels=ctx.getImageData(0,0,w,h).data
     for(let j=0;j<h;j+=step)for(let i=0;i<w;i+=step){
       const k=(j*w+i)*4
-      if(pixels[k+3]>105)group.points.push({x:i,y:j,dx:0,dy:0,vx:0,vy:0,seed:Math.random(),u:Math.random()*2-1,v:Math.random()*2-1,flyX:0,flyY:0,flutter:Math.random()*Math.PI*2})
+      if(pixels[k+3]>105)group.points.push({x:i,y:j,dx:0,dy:0,vx:0,vy:0,visibility:0,seed:Math.random(),u:Math.random()*2-1,v:Math.random()*2-1,flyX:0,flyY:0,flutter:Math.random()*Math.PI*2})
     }
   }
   function measure(){
@@ -109,21 +109,33 @@ export function mountParticles(title:HTMLElement) {
       ctx.clearRect(0,0,w+2*horizontal,h+2*pad)
       const dot=step*(solid ? .7 : ink ? .61 : .68)
       for(const p of group.points){
-        if(solid && !explosion && !size && !p.vx && !p.vy)continue
+        if(solid && !explosion && !size && !p.visibility && !p.vx && !p.vy)continue
         const rx=p.x-x,ry=p.y-y
         const d=Math.sqrt(rx*rx+ry*ry)
         const reveal=size>1?smooth((size-d)/(.52*size)):0
-        const alpha=solid?Math.max(explosion,reveal):1
+        // Keep displaced dots visible until they converge on their glyph.
+        if(solid){
+          const decay=Math.pow(.82+.05*p.seed,dt)
+          p.visibility=Math.max(reveal,p.visibility*decay)
+          if(p.visibility<.005)p.visibility=0
+          if(p.visibility>reveal+.005)moving=true
+        }
+        const alpha=solid?Math.max(explosion,p.visibility):1
         // A passing pointer carries dots along and across its path. Vary the
         // return spring and drift per dot so they never pile up on a hard rim.
         const reach=size*(solid ? .86 : 1.14)
         const weight=reach>0?smooth(1-d/reach):0
-        const force=weight*travel*(solid ? 2.7 : 4.2)*(.4+1.6*p.seed)
-        const repel=solid ? weight*.06*(.24+1.15*p.seed) : 0
-        const spring=solid ? .047 : .011+.019*p.seed
-        const damp=Math.pow(solid ? .79 : .85+.05*p.seed,dt)
-        const fx=rx*repel+force*(windX*.81+p.u*1.26+rx/radius*.64)
-        const fy=ry*repel+force*(windY*.81+p.v*1.26+ry/radius*.64)
+        const force=weight*travel*(solid ? 1.2 : 2.95)*(.65+.85*p.seed)
+        const displacement=Math.hypot(rx+p.dx,ry+p.dy)
+        const pressure=travel*Math.max(0,1-displacement/(radius*(.78+.4*p.seed)))
+        const outward=pressure*(solid ? 2.8 : 5.4)/Math.max(1,displacement)
+        // Preserve the order of adjacent dots as they settle around the cursor.
+        const gap=solid ? Math.min(36,size*.38) : 0
+        const repel=solid ? gap*weight*.041/Math.max(1,d) : 0
+        const spring=solid ? .041 : .009+.013*p.seed
+        const damp=Math.pow(solid ? .76 : .82+.07*p.seed,dt)
+        const fx=rx*repel+(rx+p.dx)*outward+force*(windX*.72+p.u*.86)
+        const fy=ry*repel+(ry+p.dy)*outward+force*(windY*.72+p.v*.86)
         p.vx=(p.vx+(fx-p.dx*spring)*dt)*damp
         p.vy=(p.vy+(fy-p.dy*spring)*dt)*damp
         p.dx+=p.vx*dt;p.dy+=p.vy*dt

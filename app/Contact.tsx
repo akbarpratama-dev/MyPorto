@@ -1,5 +1,5 @@
 'use client'
-import {useEffect,useRef} from 'react'
+import {useRef} from 'react'
 import gsap from 'gsap'
 import {ScrollTrigger} from 'gsap/ScrollTrigger'
 import {useGSAP} from '@gsap/react'
@@ -17,6 +17,7 @@ export function Letter(){
         .fromTo('.paper-letter',{scale:.55,rotation:-4},{scale:1,rotation:-1,duration:.64},0)
         .fromTo('.fold-top',{rotationX:-179},{rotationX:0,duration:.4},0)
         .fromTo('.fold-bottom',{rotationX:179},{rotationX:0,duration:.42},.12)
+        .fromTo('.paper-letter',{'--fold-shadow':1},{'--fold-shadow':0,duration:.32},.52)
         .fromTo('.paper-letter [data-ink]',{opacity:0,y:9},{opacity:1,y:0,duration:.2,stagger:.12},.41)
     })
     const resize=new ResizeObserver(()=>ScrollTrigger.refresh())
