@@ -203,3 +203,13 @@ nav a {font-size:clamp(26px,min(4.3vw,5.6vh),52px)}
  .peel figure:before {transition:opacity .2s}
  .peel:active figure:before {opacity:0}
 }
+
+.album .peel {
+  --drift:48px;
+  translate:calc(var(--remaining,0)*var(--drift)) calc(var(--remaining,0)*65px);
+  rotate:calc(var(--remaining,0)*7deg);
+  opacity:calc(1 - var(--remaining,0));
+}
+.album .peel:focus-visible {--remaining:0}
+.album .peel:not(:active) figure::before {opacity:calc(1 - var(--remaining,0))}
+@media(max-width:650px){.album .peel {--drift:12px}}

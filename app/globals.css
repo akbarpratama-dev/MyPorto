@@ -58,11 +58,6 @@ nav span {font-size:.58em}
   line-height:1.12;
   transform:rotate(-4deg);
 }
-.identity:after {
-  content:"";position:absolute;inset:100% -3% auto;
-  height:9px;border-top:3px solid var(--rust);
-  border-radius:50%;transform:rotate(.7deg);
-}
 h1 {
   text-align:center;
   font-size:min(12.4vw,176px);
@@ -70,7 +65,7 @@ h1 {
   line-height:.9;
   font-weight:500;
 }
-h1 span {
+h1 .hero-dots em {
   color:var(--rust);
   background:radial-gradient(circle,var(--accent) 1.5px,transparent 1.7px) 0 0/4px 4px;
   background-clip:text;
@@ -144,7 +139,7 @@ h1 span {
   .small {display:block}
   .large {display:none}
   h1 {font-size:14.87vw}
-  h1 span {background-size:3px 3px;background-image:radial-gradient(circle,var(--accent) 1.2px,transparent 1.35px)}
+  h1 .hero-dots em {background-size:3px 3px;background-image:radial-gradient(circle,var(--accent) 1.2px,transparent 1.35px)}
   .flight {width:min(18%,74px);top:99px;right:1%}
   .flight img {width:88%}
   .flight svg {visibility:hidden}
@@ -156,23 +151,55 @@ h1 span {
   .intro p {font-size:26px}
   .bottom {padding:45px 0}
 }
-@media(forced-colors:active) {h1 span {-webkit-text-fill-color:currentColor}}
+@media(forced-colors:active) {h1 .hero-dots em {-webkit-text-fill-color:currentColor}}
 @media(prefers-reduced-motion:reduce){
   html {scroll-behavior:auto}
   *,*::before,*::after,#menu:popover-open {animation:none;transition:none}
 }
 .hero h1{position:relative}
-.type-cloud,.signature canvas.type-cloud{position:absolute;inset:-150px auto auto -150px;width:calc(100% + 300px);height:calc(100% + 300px);max-width:none;pointer-events:none;display:none;z-index:1}
-/* Text is drawn as dots the whole time (canvas overlay), so there's no normal→particle snap. */
-.type-live,.hero h1.type-live span,.signature.type-live span{color:transparent!important;background:none!important;-webkit-text-fill-color:transparent!important}
+
 .type-ring{position:absolute;display:none;place-items:center;transform:translate(-50%,-50%);width:58px;height:58px;border:1.4px solid var(--accent);color:var(--accent);background:#ff74111f;border-radius:50%;font:11px var(--font-geist-mono),monospace;letter-spacing:.08em;text-transform:lowercase;pointer-events:none;z-index:2;-webkit-text-fill-color:var(--accent)}
 .job-tether{position:absolute;top:60px;right:3.5%;padding-top:52px;z-index:3;transform:rotate(4deg);transform-origin:50% 0}
-.job-tether::before,.hanging::before{content:"";position:absolute;top:0;left:50%;width:1px;background:var(--ink);height:var(--stretch,52px);transform-origin:top center;transform:rotate(var(--swing,0rad))}
 .job-sheet{position:relative;display:flex;flex-direction:column;gap:3px;width:172px;background:var(--sheet);border:1px solid var(--line);border-radius:4px;padding:14px 16px 15px;text-align:left;box-shadow:2px 8px 16px #30251929;touch-action:none;user-select:none;cursor:grab}
 .job-sheet:before{content:"";position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:12px;height:12px;border-radius:50%;background:var(--paper);border:1.5px solid var(--ink)}
 .job-sheet small{font:11px var(--font-geist-mono),monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
 .job-sheet strong{font:600 20px/1.05 "Architects Daughter",cursive;color:var(--rust)}
 .job-sheet .job-meta{font:11px var(--font-geist-mono),monospace;color:var(--muted)}
 .job-sheet .job-meta:before{content:"● ";color:#3fae5e;font-size:8px;vertical-align:1px}
-@media(max-width:767px){.job-tether{right:3.5%;top:60px;padding-top:30px}.job-tether:before{height:var(--stretch,30px)}.job-sheet{width:140px;padding:9px 11px}.job-sheet strong{font-size:15px}}
-@media(prefers-reduced-motion:reduce){.type-cloud,.type-ring{display:none!important}}
+@media(max-width:767px){.job-tether{right:3.5%;top:60px;padding-top:30px}.job-sheet{width:140px;padding:9px 11px}.job-sheet strong{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.particle-field,.type-ring{display:none!important}}
+
+.hero-ink,.hero-dots {display:block}
+.hero-dots em {font-style:normal}
+.signature {overflow:clip;overflow-clip-margin: min(3vw,40px)}
+.hero h1 canvas,.signature canvas.particle-field {
+  position:absolute;display:block;pointer-events:none;inset:-90px -4% auto;
+  width:108%;max-width:none;height:calc(100% + 180px)
+}
+.hero h1 {overflow:clip;overflow-clip-margin:90px}
+.signature.hero-ready span {opacity:0}
+.hero h1 .type-ring,.signature .type-ring {width:clamp(42px,6vw,72px);height:auto;aspect-ratio:1;text-transform:uppercase;font-size:10px;background:#ff890c18;color:#984500;-webkit-text-fill-color:currentColor}
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  .hero-ink {animation:ink-arrives .82s cubic-bezier(.19,.72,.25,1) both;transform-origin:center bottom}
+  .hero-dots {animation:dots-fallback .35s 1s both}
+  .hero-ready .hero-dots {animation:none;opacity:0}
+  .hero-ready .hero-ink {opacity:var(--solid,1)}
+}
+@keyframes ink-arrives {
+  from {opacity:0;transform:translateY(46%) scaleY(.68) skewX(11deg)}
+  to {opacity:var(--solid,1);transform:none}
+}
+@keyframes dots-fallback {from{opacity:0} to{opacity:1}}
+@media(max-width:767px){.hero{padding-top:190px}}
+
+
+ .identity-writing {display:block;width:10.8em;overflow:visible}
+.elastic-cord {position:absolute;top:0;left:50%;width:1px;height:1px;overflow:visible;pointer-events:none;fill:none;stroke:var(--ink);stroke-width:1.25}
+.job-sheet {transform-origin:50% -1px}
+.job-sheet:active {cursor:grabbing}
+.pulling {z-index:4}
+@media (prefers-reduced-motion:no-preference) {
+  .identity-writing path {stroke-dasharray:1;animation:write-role .095s linear both}
+  .identity-writing path:last-child {animation:write-role .4s 1.358s ease-out both}
+}
+@keyframes write-role {from {stroke-dashoffset:1} to {stroke-dashoffset:0}}

@@ -1,39 +1,156 @@
 'use client'
+import {mountParticles} from './heroMotion'
 import {useEffect,useRef} from 'react'
 
-// Elastic card on a string: brushing it with the pointer nudges it, and it springs
-// back with a lively recoil — the harder the fling, the harder the bounce.
+// Positions are measured from the tie point on the paper. Angle follows the
+// tension with its own inertia so the paper can keep swinging after recoil.
 export function wireSpring(card:HTMLElement){
- const sheet=card.querySelector<HTMLElement>('.paper-print,.job-sheet')!
- let x=0,y=0,vx=0,vy=0,frame=0,last=0,held=false,startX=0,startY=0
- const reduced=matchMedia('(prefers-reduced-motion: reduce)')
- function draw(){
-  sheet.style.transform='translate('+x+'px,'+y+'px) rotate('+(-x*.14)+'deg)'
-  sheet.style.boxShadow=(4-x*.16)+'px '+(12+Math.abs(y)*.3)+'px 26px #30251938'
-  card.style.setProperty('--stretch',Math.hypot(x,card.clientTop+sheet.offsetTop+y)+'px')
-  card.style.setProperty('--swing',-Math.atan2(x,Math.max(1,sheet.offsetTop+y))+'rad')
- }
- function tick(time:number){
-  frame=0
-  const dt=Math.min(.025,(time-last)/1000);last=time
-  // Stiffer spring + lighter damping than before = more visible "mental" recoil.
-  vx+=(-180*x-7*vx)*dt;vy+=(-200*y-7*vy)*dt
-  x+=vx*dt;y+=vy*dt
-  if(Math.abs(x)+Math.abs(y)+Math.abs(vx)+Math.abs(vy)<.25){x=y=vx=vy=0;draw();return}
-  draw();frame=requestAnimationFrame(tick)
- }
- function wake(){if(!frame){last=performance.now();frame=requestAnimationFrame(tick)}}
- function down(e:PointerEvent){if(reduced.matches||e.button!==0)return;held=true;startX=e.clientX-x;startY=e.clientY-y;cancelAnimationFrame(frame);frame=0;sheet.setPointerCapture(e.pointerId)}
- function move(e:PointerEvent){if(!held)return;x=112*Math.tanh((e.clientX-startX)/112);y=135*Math.tanh((e.clientY-startY)/150);vx=vy=0;draw()}
- function release(){if(held){held=false;wake()}}
- // Brushed by a passing pointer (no grab needed): shove it along the pointer's motion.
- function bump(e:PointerEvent){if(held||reduced.matches||e.pointerType!=='mouse')return
-  vx+=Math.max(-260,Math.min(260,e.movementX*11));vy+=Math.max(-120,Math.min(200,e.movementY*7+34));wake()}
- sheet.addEventListener('pointerdown',down);sheet.addEventListener('pointermove',move);sheet.addEventListener('lostpointercapture',release)
- sheet.addEventListener('pointerenter',bump);sheet.addEventListener('pointermove',bump)
- return ()=>{cancelAnimationFrame(frame);sheet.removeEventListener('pointerdown',down);sheet.removeEventListener('pointermove',move);sheet.removeEventListener('lostpointercapture',release);sheet.removeEventListener('pointerenter',bump);sheet.removeEventListener('pointermove',bump)}
-}
+  const paper=card.querySelector<HTMLElement>('.paper-print,.job-sheet')!
+  const hero=card.classList.contains('job-tether')
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+  const events=new AbortController()
+  const options={signal:events.signal}
+  const cord=document.createElementNS('http://www.w3.org/2000/svg','svg')
+  const path=document.createElementNS(cord.namespaceURI,'path')
+  cord.setAttribute('aria-hidden','true')
+  cord.classList.add('elastic-cord')
+  cord.append(path)
+  card.prepend(cord)
+  const clamp=(value:number,max:number)=>Math.max(-max,Math.min(max,value))
+  let x=0,y=0,vx=0,vy=0,angle=0,spin=0,frame=0,last=0
+  let rest=0,scroll=window.scrollY,visible=false
+  let drag:{id:number,x:number,y:number,time:number}|null=null
 
+  function draw(){
+    const end=rest+y
+    const slack=Math.max(0,rest-Math.hypot(x,end))
+    const bend=clamp(-vx*.014+spin*.035,26)+slack*.56
+    path.setAttribute('d',`M0 0 Q${x*.5+bend} ${end*.5+slack*.8} ${x} ${end}`)
+    paper.style.transform=`translate3d(${x}px,${y}px,0) rotate(${angle}deg)`
+    const lift=Math.min(36,Math.hypot(x,y)*.13+Math.abs(angle)*.25)
+    paper.style.boxShadow=`${3-clamp(x*.07,22)}px ${9+lift}px ${18+lift}px #30251938`
+  }
+  function measure(){
+    rest=paper.offsetTop+(hero?-1:6)
+    draw()
+  }
+  function tick(now:number){
+    frame=0
+    let remaining=Math.min(.05,(now-last)/1000)
+    last=now
+    // Short substeps keep a stretched cord stable on slower displays.
+    while(remaining>0){
+      const dt=Math.min(remaining,1/180)
+      remaining-=dt
+      if(!drag){
+        const stretch=Math.hypot(x,y)
+        const tension=Math.min(1,stretch/(hero?210:280))
+        vx-=((hero?45:37)*x+4.3*vx)*dt
+        vy-=((hero?175:132)*y+8.8*vy)*dt
+        x+=vx*dt
+        y+=vy*dt
+        // Gravity pulls the tie point into an arc as the card swings.
+        y-=Math.min(rest*.55,x*x/(rest*4))*dt*3*tension
+      }
+      const target=-Math.atan2(x,Math.max(rest*.6,rest+y)+(hero?50:165))*46
+      spin+=((target-angle)*155-spin*12)*dt
+      angle+=spin*dt
+    }
+    if(!drag && Math.abs(x)+Math.abs(y)+Math.abs(vx)+Math.abs(vy)+Math.abs(angle)+Math.abs(spin)<.3){
+      x=y=vx=vy=angle=spin=0
+      draw()
+      return
+    }
+    draw()
+    wake()
+  }
+  function wake(){
+    if(frame||reduced.matches)return
+    if(performance.now()-last>70)last=performance.now()-8
+    frame=requestAnimationFrame(tick)
+  }
+  function down(e:PointerEvent){
+    if(reduced.matches||e.button!==0||drag)return
+    e.preventDefault()
+    drag={id:e.pointerId,x:e.clientX-x,y:e.clientY-y,time:e.timeStamp}
+    vx=vy=0
+    card.classList.add('pulling')
+    paper.setPointerCapture(e.pointerId)
+    wake()
+  }
+  function move(e:PointerEvent){
+    if(reduced.matches)return
+    if(!drag){
+      if(e.pointerType!=='mouse'||e.buttons)return
+      vx+=clamp(e.movementX*4,100)
+      vy+=clamp(e.movementY*3,80)
+      wake()
+      return
+    }
+    if(e.pointerId!==drag.id)return
+    const dt=Math.max(8,e.timeStamp-drag.time)/1000
+    const nextX=e.clientX-drag.x
+    const nextY=e.clientY-drag.y
+    vx=clamp((nextX-x)/dt,950)
+    vy=clamp((nextY-y)/dt,950)
+    x=nextX
+    y=nextY
+    drag.time=e.timeStamp
+    draw()
+  }
+  function release(e:PointerEvent){
+    if(!drag||drag.id!==e.pointerId)return
+    const carry=Math.max(0,1-(e.timeStamp-drag.time)/90)
+    vx=carry*vx-clamp(x*3,1200)
+    const recoil = hero ? 29 + 31*Math.exp(-Math.abs(y)/280) : 23
+    vy=carry*vy-clamp(y*recoil,16800)
+    spin+=clamp(x*1.6,270)
+    drag=null
+    card.classList.remove('pulling')
+    wake()
+  }
+  function onScroll(){
+    const dy=clamp(window.scrollY-scroll,90)
+    scroll=window.scrollY
+    if(!visible||drag||reduced.matches||Math.abs(dy)<.1)return
+    vy=clamp(vy-Math.abs(dy)*(hero?31:9),2600)
+    vx=clamp(vx+dy*(card.dataset.tilt==='1'?-1.3:1.3),310)
+    wake()
+  }
+  function resetMotion(){
+    if(!reduced.matches)return
+    cancelAnimationFrame(frame)
+    frame=x=y=vx=vy=angle=spin=0
+    drag=null
+    card.classList.remove('pulling')
+    draw()
+  }
+  reduced.addEventListener('change',resetMotion,options)
+  const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting})
+  observer.observe(card)
+  const resize=new ResizeObserver(measure)
+  resize.observe(card)
+  measure()
+  if(hero&&!reduced.matches&&scroll<80){
+    x=165;y=-rest-145;angle=-34;vx=-1300
+    draw()
+    wake()
+  }
+  paper.addEventListener('pointerdown',down,options)
+  paper.addEventListener('pointermove',move,options)
+  paper.addEventListener('lostpointercapture',release,options)
+  window.addEventListener('scroll',onScroll,{...options,passive:true})
+  return ()=>{
+    events.abort()
+    observer.disconnect()
+    resize.disconnect()
+    cancelAnimationFrame(frame)
+    cord.remove()
+    paper.style.removeProperty('transform')
+    paper.style.removeProperty('box-shadow')
+    card.classList.remove('pulling')
+  }
+}
 export function JobTag(){
  const ref=useRef<HTMLDivElement>(null)
  useEffect(()=>wireSpring(ref.current!),[])
@@ -44,70 +161,10 @@ export function JobTag(){
  </div></div>
 }
 
-type Dot={x:number,y:number,dx:number,dy:number,vx:number,vy:number,r:number,g:number,b:number}
 export function TypeMotion(){
  useEffect(()=>{
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-  const clean=Array.from(document.querySelectorAll<HTMLElement>('.hero h1,.signature')).map(el=>{
-   const hero=el.tagName==='H1',source=hero?el:el.querySelector('span')!
-   const canvas=document.createElement('canvas'),ring=document.createElement('i')
-   canvas.className='type-cloud';ring.className='type-ring';ring.textContent='CLICK'
-   const ctx=canvas.getContext('2d')!;el.append(canvas,ring)
-   let dots:Dot[]=[],frame=0,w=0,h=0,px=-999,py=-999,active=false
-   const pad=150
-   function measure(){
-    canvas.style.display='none';el.classList.remove('type-live')
-    const r=el.getBoundingClientRect();w=Math.ceil(r.width)+pad*2;h=Math.ceil(r.height)+pad*2
-    canvas.width=w;canvas.height=h;dots=[]
-    const mask=document.createElement('canvas');mask.width=w;mask.height=h
-    const m=mask.getContext('2d',{willReadFrequently:true})!
-    const walk=document.createTreeWalker(source,NodeFilter.SHOW_TEXT)
-    for(let node=walk.nextNode();node;node=walk.nextNode()){
-     if(node.parentElement===ring||!node.textContent?.trim())continue
-     const css=getComputedStyle(node.parentElement!);m.font=css.fontWeight+' '+css.fontSize+' '+css.fontFamily
-     for(let i=0;i<node.textContent.length;i++){
-      const ch=node.textContent[i];if(ch===' ')continue
-      const range=document.createRange();range.setStart(node,i);range.setEnd(node,i+1)
-      const b=range.getBoundingClientRect(),metrics=m.measureText(ch)
-      // Accent word gets warm dots, the rest ink dots.
-      const warm=hero&&node.parentElement!==el
-      m.fillStyle=warm?'#ff7411':'#302820'
-      const baseline=b.top-r.top+pad+(b.height+metrics.fontBoundingBoxAscent-metrics.fontBoundingBoxDescent)/2
-      m.fillText(ch,b.left-r.left+pad,baseline)
-     }
-    }
-    const data=m.getImageData(0,0,w,h).data,step=el.clientWidth<600?3:4
-    for(let y=pad-20;y<h-pad+20;y+=step)for(let x=pad-10;x<w-pad+10;x+=step){
-     let k=(y*w+x)*4;if(data[k+3]>100){const warm=data[k]>180;dots.push({x,y,dx:0,dy:0,vx:0,vy:0,r:warm?255:48,g:warm?116:40,b:warm?17:32})}
-    }
-    el.classList.add('type-live');canvas.style.display='block';render()
-   }
-   function render(){
-    ctx.clearRect(0,0,w,h);let energy=0
-    for(const d of dots){
-     const x=d.x+d.dx-px,y=d.y+d.dy-py,r=Math.hypot(x,y)||1,force=Math.max(0,100-r)*.2
-     d.vx=(d.vx+force*x/r-d.dx*.03)*.88;d.vy=(d.vy+force*y/r-d.dy*.03)*.88
-     d.dx+=d.vx;d.dy+=d.vy
-     const m=Math.abs(d.vx)+Math.abs(d.vy);energy=Math.max(energy,m+Math.abs(d.dx)*.01+Math.abs(d.dy)*.01)
-     // Dots heat from ink/orange toward red as they fly, cool back when they settle.
-     const heat=Math.min(1,m/14)
-     ctx.fillStyle='rgb('+Math.round(d.r+(240-d.r)*heat)+','+Math.round(d.g+(68-d.g)*heat)+','+Math.round(d.b+(53-d.b)*heat)+')'
-     ctx.fillRect(d.x+d.dx,d.y+d.dy,2.6,2.6)
-    }
-    if((energy>.35||active)&&!reduced.matches)frame=requestAnimationFrame(render)
-    else frame=0
-   }
-   function wake(){if(!frame&&!reduced.matches)frame=requestAnimationFrame(render)}
-   function move(e:PointerEvent){if(reduced.matches||e.pointerType==='touch')return;const r=el.getBoundingClientRect();px=e.clientX-r.left+pad;py=e.clientY-r.top+pad;active=true;ring.style.cssText='display:grid;left:'+(px-pad)+'px;top:'+(py-pad)+'px';wake()}
-   function leave(){active=false;px=py=-999;ring.style.display='none';wake()}
-   function burst(e:MouseEvent){if(reduced.matches||(e.target as Element).closest('a,button,.job-tether'))return;const r=el.getBoundingClientRect()
-    for(const d of dots){const theta=Math.atan2(d.y-pad-e.clientY+r.top,d.x-pad-e.clientX+r.left)+Math.random()*.5-.25;const speed=42+Math.random()*95;d.vx+=Math.cos(theta)*speed;d.vy+=Math.sin(theta)*speed}wake()}
-   const zone=hero?el.closest('.hero')!:el
-   const resize=new ResizeObserver(measure);resize.observe(el)
-   el.addEventListener('pointermove',move);el.addEventListener('pointerleave',leave);zone.addEventListener('click',burst as EventListener)
-   return ()=>{resize.disconnect();cancelAnimationFrame(frame);canvas.remove();ring.remove();el.classList.remove('type-live');el.removeEventListener('pointermove',move);el.removeEventListener('pointerleave',leave);zone.removeEventListener('click',burst as EventListener)}
-  })
-  return ()=>clean.forEach(fn=>fn())
+   const cleanups=Array.from(document.querySelectorAll<HTMLElement>('.hero h1,.signature'), mountParticles)
+   return ()=>cleanups.forEach(clean=>clean())
  },[])
  return null
 }

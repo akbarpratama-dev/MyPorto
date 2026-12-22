@@ -26,13 +26,13 @@ export default function Toolbox(){
   return <section id="skills" tabIndex={-1}>
     <h2>My toolbox</h2>
     <div className="tools-bar">
-      <p>{play?'Grab a skill and give it a toss.':'Tools and technologies I work with.'}</p>
+      <p>{play?'Drag, toss, or double-click a skill.':'Tools and technologies I work with.'}</p>
       <button className="link" aria-controls="skills-list" onClick={()=>setPlay(!play)}>
         {play?'Show list':'Show playground'}
       </button>
     </div>
     <ul ref={box} id="skills-list" className={play?'arena':'inventory'}>
-      {skills.map(skill=><li key={skill}>{skill}</li>)}
+      {skills.map(skill=><li key={skill} className={skill.length===3 ? 'round-skill' : undefined}>{skill}</li>)}
     </ul>
     <Bird/>
   </section>

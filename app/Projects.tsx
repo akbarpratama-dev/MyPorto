@@ -16,8 +16,8 @@ const projects = [
    result:'Residents can report local issues and track their status.', alt:'LaporWarga homepage with reporting and tracking options'},
   {name:'Lektura', category:'Academic chatbot', repo:'Lectura-ChatBot-AI', stack:'React · n8n · Supabase',
    result:'Students can ask questions and find answers in academic documents.', alt:'Lektura chat workspace for academic papers', live:'https://lectura-chat-bot-ai.vercel.app/'},
-  {name:'Timerly', category:'Study timer', repo:'Timerly', stack:'React · Tailwind CSS · Framer Motion',
-   result:'Students can set a focus timer and review their study sessions.', alt:'Timerly start screen for timed practice', live:'https://timerly-chi.vercel.app/'}
+  {name:'Timerly', category:'Exam practice timer', repo:'Timerly', stack:'React · Tailwind CSS · Framer Motion',
+   result:'Timerly helps students practice answering questions with a timer so they can manage their time per question during exams.', alt:'Timerly start screen for timed practice', live:'https://timerly-chi.vercel.app/'}
 ]
 
 export default function Projects(){

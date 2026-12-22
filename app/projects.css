@@ -38,10 +38,9 @@ html.lenis, html:has(.lenis) {scroll-behavior:auto}
 }
 .hanging:active {cursor:grabbing}
 .hanging[data-tilt="1"] {transform:rotate(1deg)}
-.hanging::before,.hanging::after,.paper-print::before {
+.hanging::after,.paper-print::before {
   content:""; position:absolute;left:50%;transform:translateX(-50%);
 }
-.hanging::before {top:0;width:1px;height:calc(var(--string) + 5px);background:var(--ink);z-index:1}
 .hanging::after {
   top:-7px;width:15px;height:15px;border-radius:50%;z-index:2;
   background:radial-gradient(circle at 35% 28%,#ffb16e,var(--accent) 44%,var(--rust));
@@ -83,5 +82,5 @@ html.lenis, html:has(.lenis) {scroll-behavior:auto}
 }
 
 main {overflow-x:clip}
-.hanging::before{height:var(--stretch,var(--string));transform-origin:top center;transform:rotate(var(--swing,0rad))}
-.paper-print{touch-action:none}
+.paper-print{touch-action:none;transform-origin:50% 6px}
+.hanging:not(:has(.elastic-cord))::before {content:"";position:absolute;top:0;left:50%;width:1px;height:var(--string);background:var(--ink)}

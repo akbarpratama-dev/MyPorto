@@ -97,7 +97,7 @@ Judul “Selected projects” di tengah. Di desktop sediakan 7 kolom untuk scree
 |---|---|---|
 | [LaporWarga](portfolio-source/src/assets/laporwarga/main.png) · `/projects/laporwarga` | Residents can report local issues and track their status. | `laporwarga/main.png`, `laporwarga/laporwarga.png`, `laporwarga/Laporwarga3.png` |
 | [Lektura](portfolio-source/src/assets/lektura/main.png) · `/projects/lektura` | Students can ask questions and find answers in academic documents. | `lektura/main.png`, `lektura/chat.png`, `lektura/data.png` |
-| [Timerly](portfolio-source/src/assets/TIMERly/MAIN.png) · `/projects/timerly` | Students can set a focus timer and review their study sessions. | `TIMERly/MAIN.png`, `TIMERly/config.png`, `TIMERly/timer.png`, `TIMERly/result.png` |
+| [Timerly](portfolio-source/src/assets/TIMERly/MAIN.png) · `/projects/timerly` | Timerly helps students practice answering questions with a timer so they can manage their time per question during exams. | `TIMERly/MAIN.png`, `TIMERly/config.png`, `TIMERly/timer.png`, `TIMERly/result.png` |
 
 **Kartu Home.** Nama → hasil → What I built → stack ringkas → Case study, Live demo dan GitHub jika tersedia. Isi What I built dengan satu atau dua tindakan Akbar setelah dikonfirmasi. Pada mobile letakkan gambar sesudah hasil. Kontribusi dan tautan selalu terbaca tanpa hover.
 

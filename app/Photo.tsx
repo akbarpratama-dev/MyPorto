@@ -1,6 +1,6 @@
 'use client'
 import PrintViewer from './PrintViewer'
-import {useRef,useState, type PointerEvent} from 'react'
+import {useEffect,useRef,useState, type PointerEvent} from 'react'
 
 function Front(){
   return <figure><div className="portrait"><img src="/akbar.webp" width="814" height="1100" alt="Akbar Pratama" draggable={false}/></div><figcaption>That’s me!</figcaption></figure>
@@ -10,6 +10,25 @@ export default function Photo(){
   const [open,setOpen]=useState(false)
   const [lift,pull]=useState([0,0])
   const start=useRef({x:0,y:0})
+  useEffect(()=>{
+    const album=anchor.current!.parentElement!
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+    function update(){
+      const top=album.getBoundingClientRect().top
+      const progress=Math.max(0,Math.min(1,(innerHeight-top)/(innerHeight*.53)))
+      const remaining=reduced.matches ? 0 : (1-progress)**2
+      album.style.setProperty('--remaining',String(remaining))
+    }
+    update()
+    window.addEventListener('scroll',update,{passive:true})
+    window.addEventListener('resize',update)
+    reduced.addEventListener('change',update)
+    return ()=>{
+      window.removeEventListener('scroll',update)
+      window.removeEventListener('resize',update)
+      reduced.removeEventListener('change',update)
+    }
+  },[])
   function begin(e:PointerEvent<HTMLButtonElement>){
     start.current={x:e.clientX,y:e.clientY};e.currentTarget.setPointerCapture(e.pointerId)
   }
@@ -17,7 +36,7 @@ export default function Photo(){
   return <div className="album">
     <div className="hint">Pull my photo for more <span>↴</span></div>
     <button ref={anchor} className="peel" aria-label="Pick up my photo" aria-haspopup="dialog"
-      style={{transform:'translate('+lift[0]+'px,'+lift[1]+'px)',opacity:open?0:1}}
+      style={{transform:'translate('+lift[0]+'px,'+lift[1]+'px)',opacity:open?0:undefined}}
       onPointerDown={begin} onPointerMove={e=>{
         if(!e.currentTarget.hasPointerCapture(e.pointerId))return
         pull([e.clientX-start.current.x,e.clientY-start.current.y])

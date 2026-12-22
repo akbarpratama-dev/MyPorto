@@ -9,6 +9,35 @@ import "./closing.css"
 import Projects from './Projects'
 import Nav from './Nav'
 
+const roleStrokes = [
+  'M4 28L3 6L17 5',
+  'M4 16L14 15',
+  'M21 6Q19 29 28 28Q37 29 36 5',
+  'M42 6L43 28L55 27',
+  'M59 6L60 28L72 27',
+  'M90 8C83 2 71 8 78 14C82 17 94 18 89 25Q83 31 75 25',
+  'M94 6L111 5',
+  'M102 6L103 28',
+  'M111 28L120 5L127 28',
+  'M115 20L124 19',
+  'M145 9C130 -6 122 39 146 25',
+  'M151 6L152 28',
+  'M165 5L152 17L166 28',
+  'M182 6L183 28',
+  'M182 6C203 2 204 28 183 28',
+  'M216 6L203 6L204 28L217 27',
+  'M204 16L214 16',
+  'M220 6L228 28L236 5',
+  'M253 6L241 6L242 28L255 27',
+  'M242 16L252 15',
+  'M260 6L261 28L273 27',
+  'M285 6C274 4 273 28 284 28C296 28 296 5 285 6',
+  'M299 28L298 6C317 1 317 20 299 18',
+  'M329 5L317 6L318 28L331 27',
+  'M318 16L328 16',
+  'M336 28L335 6C353 2 355 17 336 17L352 28',
+]
+const role = "Fullstack Developer"
 const github = 'https://github.com/akbarpratama-dev'
 
 export default function Home() {
@@ -16,9 +45,21 @@ export default function Home() {
     <Nav/>
     <main id="home" tabIndex={-1}>
       <section className="hero"><TypeMotion/><JobTag/>
-        <div className="identity">Fullstack Developer</div>
+        <div className="identity">
+          <span className="sr-only">{role}</span>
+          <svg className="identity-writing" aria-hidden="true" viewBox="0 0 374 42" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.15">
+            {roleStrokes.map((stroke, index) => (
+              <path key={stroke} pathLength="1" d={stroke}
+                style={{animationDelay: (180 + index * 43) + 'ms'}}/>
+            ))}
+            <path pathLength="1" d="M1 36Q157 30 363 36Q371 37 317 39" stroke="var(--accent)" strokeWidth="2.6"/>
+          </svg>
+        </div>
 
-        <h1>I build web<br className="small"/> apps<br className="large"/> for real<br/> <span>workflows.</span></h1>
+        <h1>
+          <span className="hero-ink">I build web<br className="small"/> apps<br/> for real</span>{' '}
+          <span className="hero-dots"><em>workflows.</em></span>
+        </h1>
         <div className="hero-bottom">
           <div className="actions flex flex-wrap items-center gap-6">
           <a className="primary" href="#projects">View projects <span aria-hidden="true">↓</span></a>
