@@ -99,7 +99,7 @@ export default function Projects({projects}:{projects:Project[]}){
   return <section ref={root} id="projects" tabIndex={-1} aria-labelledby="projects-heading">
     <h2 id="projects-heading">Selected projects</h2>
     <p className="pull-hint">Pull a photo sideways ↘</p>
-    {projects.map((project,index)=>{
+    {projects.slice(0,3).map((project,index)=>{
       const id=project.slug || project.name.toLowerCase()
       const cover=project.cover || '/'+id+'.webp'
       const Print = project.slug ? ProjectLink : 'div'
@@ -131,5 +131,8 @@ export default function Projects({projects}:{projects:Project[]}){
         </div>
       </article>
     })}
+    <div className="more-projects">
+      <ProjectLink href="/projects" title="Projects" label="More projects" className="primary">More projects ↗</ProjectLink>
+    </div>
   </section>
 }

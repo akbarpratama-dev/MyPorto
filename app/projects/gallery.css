@@ -1,0 +1,34 @@
+/* Full width, so tilted and pulled cards are never clipped at the column edge */
+.gallery {padding:clamp(136px,13vw,184px) max(3.2%,(100% - 1240px)/2) clamp(72px,8vw,120px)}
+.gallery-intro {text-align:center}
+.gallery-intro span {display:block;font:clamp(20px,2.2vw,30px) 'Architects Daughter',cursive;text-transform:uppercase;transform:rotate(-3deg)}
+.gallery-intro h1 {font-size:clamp(60px,10vw,136px);font-weight:500;letter-spacing:-.06em;line-height:1.05;margin-top:10px}
+.gallery-intro svg {width:min(310px,64%);margin:10px auto 0;stroke:var(--accent);stroke-width:4;stroke-linecap:round}
+.gallery-cards {display:grid;grid-template-columns:repeat(3,1fr);gap:56px clamp(22px,3vw,40px);margin-top:clamp(56px,6vw,84px);align-items:start}
+/* Strings differ in length so the row hangs unevenly */
+.gallery-cards li {--string:76px;padding-top:var(--string)}
+.gallery-cards li:nth-child(3n+2) {--string:128px}
+.gallery-cards li:nth-child(3n) {--string:96px}
+.gallery-cards li:nth-child(6n+4) {--string:144px}
+.gallery-cards li:nth-child(6n+5) {--string:84px}
+.gallery .paper-print {display:block;touch-action:pan-y pinch-zoom}
+.gallery .print-window {aspect-ratio:1;display:grid;place-items:center;padding:6%;background:var(--secondary)}
+.gallery li:nth-child(3n+2) .print-window {background:#e9c39a}
+.gallery li:nth-child(3n) .print-window {background:var(--rust)}
+.gallery .print-window img {height:auto;border-radius:4px;box-shadow:0 12px 24px #30282040}
+.gallery-cards h2 {font-size:clamp(22px,2vw,28px);font-weight:500;letter-spacing:-.04em;line-height:1.2;margin-top:4px}
+.gallery-contact {max-width:720px;margin:clamp(96px,11vw,160px) auto 0;padding:clamp(32px,5vw,64px) 24px;background:var(--sheet);border-radius:4px;text-align:center;box-shadow:0 14px 28px #3028201c}
+.gallery-contact h2 {font-size:clamp(32px,4.4vw,56px);font-weight:500;letter-spacing:-.05em;line-height:1.08}
+.gallery-contact p {max-width:42ch;margin:18px auto 28px;font-size:clamp(16px,1.5vw,20px);line-height:1.5;color:var(--muted)}
+.gallery-contact div {display:flex;flex-wrap:wrap;gap:20px;justify-content:center}
+@media(max-width:1023px) {.gallery-cards {grid-template-columns:1fr 1fr}}
+@media(max-width:767px) {
+  .gallery {padding-inline:24px}
+  .gallery-cards {grid-template-columns:1fr;gap:28px;margin-top:44px}
+  .gallery-cards li:nth-child(n) {--string:84px}
+  .gallery .hanging {width:100%;margin-top:calc(-1 * var(--string))}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .gallery-intro path {stroke-dasharray:1;animation:gallery-line .7s .25s ease-out both}
+}
+@keyframes gallery-line {from {stroke-dashoffset:1} to {stroke-dashoffset:0}}

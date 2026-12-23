@@ -11,16 +11,16 @@ export function ProjectTransition({children}:{children:ReactNode}) {
   const path = usePathname()
   const [name, setName] = useState('')
   const [covering, setCovering] = useState(false)
-  const position = useRef<number|null>(null)
+  const positions = useRef<Record<string,number>>({})
   const timer = useRef<number | undefined>(undefined)
 
   const historyCoverUntil = useRef(0)
   useLayoutEffect(()=>{
     function onHistoryChange(){
-      if(!path.startsWith('/projects/') || location.pathname !== '/' ||
+      if(!path.startsWith('/projects') || location.pathname !== '/' ||
         matchMedia('(prefers-reduced-motion: reduce)').matches) return
       historyCoverUntil.current = performance.now()+820
-      setName('Projects')
+      setName(path === '/projects' ? 'Home' : 'Projects')
       setCovering(true)
     }
     window.addEventListener('popstate',onHistoryChange)
@@ -29,10 +29,11 @@ export function ProjectTransition({children}:{children:ReactNode}) {
 
   useLayoutEffect(()=>{
     clearTimeout(timer.current)
-    if(path === '/' && position.current !== null && (!location.hash || location.hash === '#projects')) {
-      window.scrollTo(0, position.current)
+    const position = positions.current[path]
+    if(position !== undefined && (path !== '/' || !location.hash || location.hash === '#projects')) {
+      window.scrollTo(0, position)
     }
-    if(path === '/') position.current = null
+    delete positions.current[path]
     const remaining = historyCoverUntil.current - performance.now()
     historyCoverUntil.current = 0
     if(remaining > 0) timer.current = window.setTimeout(()=>setCovering(false),remaining)
@@ -42,7 +43,9 @@ export function ProjectTransition({children}:{children:ReactNode}) {
 
   function travel(href:string, label:string) {
     if(covering) return
-    if(path === '/') position.current = window.scrollY
+    // Only the two project lists return to where they were left
+    if(path === '/' || path === '/projects') positions.current[path] = window.scrollY
+    if(href === '/projects') delete positions.current[href]
     if(matchMedia('(prefers-reduced-motion: reduce)').matches) {
       router.push(href)
       return
@@ -63,14 +66,13 @@ export function ProjectTransition({children}:{children:ReactNode}) {
   </Travel.Provider>
 }
 
-export function ProjectLink({slug,title,className,children}:{
-  slug?:string, title:string, className:string, children:ReactNode
+export function ProjectLink({slug,title,className,children,href='/projects/'+slug,label='View '+title+' project'}:{
+  slug?:string, href?:string, label?:string, title:string, className:string, children:ReactNode
 }) {
   const travel = useContext(Travel)
   const start = useRef([0,0])
   const dragged = useRef(false)
-  const href = '/projects/'+slug
-  return <Link href={href} className={className} draggable={false} aria-label={'View '+title+' project'}
+  return <Link href={href} className={className} draggable={false} aria-label={label}
     onPointerDown={event=>{
       start.current=[event.clientX,event.clientY]
       dragged.current=false

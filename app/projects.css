@@ -67,6 +67,7 @@ html.lenis, html:has(.lenis) {scroll-behavior:auto}
 #projects article:nth-of-type(even) {grid-template-columns:39% 55%}
 #projects article:nth-of-type(even) .hanging {grid-column:2}
 #projects article:nth-of-type(even) :is(.project-title,.project-info) {grid-column:1}
+.more-projects {text-align:center;margin-top:clamp(56px,7vw,96px)}
 @media(max-width:767px) {
   #projects {width:calc(100% - 40px)}
   #projects article {display:flex;flex-direction:column;padding:0;margin-top:64px}

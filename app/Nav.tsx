@@ -8,7 +8,7 @@ function scrollToSection(section: HTMLElement) {
   section.scrollIntoView({behavior: reducedMotion ? 'instant' : 'smooth', block: 'start'})
 }
 
-export default function Nav({detail = false} = {}) {
+export default function Nav({detail = false, index = false} = {}) {
   const travel = useContext(Travel)
   const panel = useRef<HTMLDivElement>(null)
   const items = ['Home','About','Projects','Journey','Capabilities','Skills','Activity','Contact']
@@ -43,7 +43,7 @@ export default function Nav({detail = false} = {}) {
 
   return <header>
     <a className="brand" href="/#home" onClick={navigate}><i aria-hidden="true"/>Akbar Pratama</a>
-    <a href="/#projects" className="contact" onClick={navigate}>{detail ? 'Back to projects' : 'View my projects'}</a>
+    <a href={index ? '/#home' : '/#projects'} className="contact" onClick={navigate}>{index ? 'Back to home' : detail ? 'Back to projects' : 'View my projects'}</a>
     <button type="button" popoverTarget="menu" className="menu" aria-label="Toggle navigation">
       <span className="closed">Menu</span><span className="opened">Close</span><i aria-hidden="true"/>
     </button>
