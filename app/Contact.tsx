@@ -37,24 +37,7 @@ export function Letter(){
 }
 
 export function Signature() {
-  const ref = useRef<SVGSVGElement>(null)
-  useGSAP(() => {
-    const media = gsap.matchMedia()
-    media.add('(prefers-reduced-motion: no-preference)', () => {
-      const strokes = ref.current!.querySelectorAll('path')
-      const writing = gsap.timeline({
-        scrollTrigger: {trigger: ref.current, start: 'top 96%', once: true},
-      })
-      strokes.forEach(stroke => {
-        const duration = stroke.getTotalLength() / 540
-        writing.fromTo(stroke, {strokeDashoffset: 1}, {
-          strokeDashoffset: 0, duration, ease: 'power1.inOut',
-        })
-      })
-    })
-    return () => media.revert()
-  }, {scope: ref})
-  return <svg ref={ref} className="footer-autograph" viewBox="0 0 380 108"
+  return <svg className="footer-autograph" viewBox="0 0 380 108"
     role="img" aria-label="Akbar Pratama" fill="none" stroke="currentColor"
     strokeWidth="2.45" strokeLinecap="round" strokeLinejoin="round">
     <path pathLength="1" d="M5 75 C18 83 70 3 76 11 C80 17 45 70 48 84 Q50 89 66 69"/>
