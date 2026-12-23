@@ -1,3 +1,4 @@
+import {getProjects, getMemories} from './sanityContent'
 import Receipt from './Receipt'
 import {HeroEntrance,SectionTransitions} from './Motion'
 import Photo from './Photo'
@@ -46,7 +47,8 @@ const contacts = [
   ['GitHub', 'https://github.com/akbarpratama-dev'],
 ]
 
-export default function Home() {
+export default async function Home() {
+  const [projects, memories] = await Promise.all([getProjects(), getMemories()])
   return <>
     <Nav/>
     <main id="home" tabIndex={-1}>
@@ -81,8 +83,8 @@ export default function Home() {
         </div>
         <Sticker name="coding" label="Coding" x={.14}/>
       </section>
-      <Projects/>
-      <Journey/>
+      <Projects projects={projects}/>
+      <Journey memories={memories}/>
       <Capabilities/>
       <Toolbox/>
       <Activity/>

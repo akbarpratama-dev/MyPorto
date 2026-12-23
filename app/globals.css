@@ -220,3 +220,33 @@ body:has(.opening) .companion {z-index:11}
 @keyframes sign-in {from{clip-path:inset(0 100% -10% 0)}to{clip-path:inset(0 -4% -10% 0)}}
 @keyframes open-sheet {to{transform:translateY(-101%)}}
 @media(prefers-reduced-motion:reduce){.opening{display:none}}
+
+a.paper-print {display:block;cursor:grab}
+a.paper-print:active {cursor:grabbing}
+.project-wipe {
+  position:fixed;inset:0;z-index:50;pointer-events:none;
+  visibility:hidden;transition:visibility 0s .68s;
+}
+.project-wipe::before,.project-wipe > div {
+  position:absolute;inset:-18% -25%;border-radius:50% / 12%;
+  transform:translateY(-112%);transition:transform .6s cubic-bezier(.75,0,.22,1);
+}
+.project-wipe::before {content:'';background:var(--accent);transition-delay:.08s}
+.project-wipe > div {
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:var(--sheet);font-size:min(12vw,120px);font-weight:550;letter-spacing:-.065em;
+}
+.project-wipe img {width:100px}
+.project-wipe small {font:24px 'Architects Daughter',cursive;letter-spacing:0;color:var(--rust)}
+.project-wipe.covering {visibility:visible;pointer-events:auto;transition:none}
+.project-wipe.covering::before,.project-wipe.covering > div {
+  transform:none;animation:paper-rise .54s cubic-bezier(.7,0,.25,1) both;
+}
+.project-wipe.covering > div {animation-delay:.1s}
+@keyframes paper-rise {from {transform:translateY(112%)} to {transform:none}}
+
+.project-wipe.leaving::before,.project-wipe.leaving > div {
+  animation:paper-exit .56s cubic-bezier(.7,0,.25,1) both;
+}
+.project-wipe.leaving::before {animation-delay:.1s}
+@keyframes paper-exit {from {transform:none} to {transform:translateY(-112%)}}

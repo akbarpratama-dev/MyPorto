@@ -1,0 +1,75 @@
+import {notFound} from 'next/navigation'
+import {ProjectLink} from '../../ProjectTransition'
+import Nav from '../../Nav'
+import {reportSteps} from '../../projectData'
+import {getProjects} from '../../sanityContent'
+import CaseMotion from './CaseMotion'
+import './case.css'
+
+export async function generateMetadata({params}:{params:Promise<{slug:string}>}) {
+  const {slug} = await params
+  const project = (await getProjects()).find(item=>item.slug===slug)
+  return project ? {title:project.name+' · Akbar Pratama', description:project.result} : {}
+}
+
+export default async function ProjectPage({params}:{params:Promise<{slug:string}>}) {
+  const {slug} = await params
+  const projects = await getProjects()
+  const project = projects.find(item=>item.slug===slug)
+  if(!project) notFound()
+  const steps = project.steps ?? (slug === 'laporwarga' ? reportSteps : [])
+  const cover = project.cover || (slug === 'laporwarga' ? '/laporwarga.webp' : undefined)
+  return <>
+    <Nav detail/>
+    <main className="case-study">
+      <CaseMotion key={slug}/>
+      <div className="case-intro">
+        <span>{project.category}<i aria-hidden="true"/></span>
+        <h1>{project.name}</h1>
+        <p>{project.result}</p>
+      </div>
+      <dl>
+        <div><dt>{project.presentedAt ? 'Presented at' : 'Project type'}</dt>
+          <dd>{project.presentedAt || project.category}</dd></div>
+        <div><dt>Year</dt><dd>{project.year || '—'}</dd></div>
+        <div><dt>Stack</dt><dd>{project.stack}</dd></div>
+      </dl>
+      <div className={project.video ? "case-film" : "case-cover"}>
+        {project.video ? <video muted playsInline loop preload="metadata" poster={cover}
+          src={project.video} aria-label={project.name+' walkthrough'}/> : cover && <img src={cover} alt={project.alt}/>}
+      </div>
+      <section>
+        <h2>About the project</h2>
+        <p>{project.about || (slug === 'laporwarga' ? 'When a tree falls across a street, residents need a way to report it and find out what happens next. LaporWarga connects each report to a status tracker, so residents and staff can follow the same issue from submission to resolution.' : project.result)}</p>
+        {project.live && <a className="primary case-demo" href={project.live}>Open live demo ↗</a>}
+        {project.repo && <a className="primary" href={'https://github.com/akbarpratama-dev/'+project.repo}>View on GitHub ↗</a>}
+      </section>
+      {project.contribution && <section>
+        <h2>What I built</h2>
+        <p>{project.contribution}</p>
+      </section>}
+      {steps.length > 0 && <h2>{project.stepsHeading || 'How it works'}</h2>}
+      {steps.map((step,index)=>
+        <figure key={step.image}>
+          <a href={step.image} target="_blank" rel="noopener" aria-label={'Enlarge '+step.title}>
+            <img src={step.image} alt={step.alt}/>
+          </a>
+          <figcaption>
+            <small>Step 0{index+1}</small>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </figcaption>
+        </figure>
+      )}
+      <section className="more-cases">
+        <h2>More projects</h2>
+        {projects.filter(item=>item!==project).map(item=>{
+          const preview = <><img src={item.cover || '/'+item.name.toLowerCase()+'.webp'} alt=""/>{item.name} ↗</>
+          return item.slug
+            ? <ProjectLink key={item.slug} slug={item.slug} title={item.name} className="case-link">{preview}</ProjectLink>
+            : <a key={item.name} href={'/#'+item.name.toLowerCase()}>{preview}</a>
+        })}
+      </section>
+    </main>
+  </>
+}

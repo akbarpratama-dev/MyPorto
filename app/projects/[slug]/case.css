@@ -1,0 +1,66 @@
+.case-study {
+  width:min(92%,1100px);
+  margin:auto;
+  padding:clamp(128px,12vw,180px) 0 90px;
+}
+.case-intro {text-align:center}
+.case-intro span {
+  display:inline-block;
+  font:clamp(22px,2.6vw,34px) 'Architects Daughter',cursive;
+  transform:rotate(-4deg);
+  position:relative;
+  text-transform:uppercase;
+  clip-path:inset(-20% -5% -30% -5%);
+}
+.case-intro span i {
+  position:absolute;inset:auto -3% -4px;width:106%;height:5px;
+  background:var(--accent);transform-origin:left;
+  clip-path:polygon(0 55%,25% 16%,65% 0,100% 24%,98% 68%,45% 62%,1% 100%);
+}
+.case-study :is(h1,h2,h3) {font-weight:550;letter-spacing:-.06em;line-height:1.05}
+.case-study h1 {font-size:min(15vw,148px);margin:16px 0 24px}
+.case-study p {font-size:clamp(17px,1.5vw,21px);line-height:1.55;color:var(--muted)}
+.case-intro p {max-width:550px;margin:auto;font:16px/1.6 var(--font-geist-mono),monospace}
+.case-study dl {display:grid;grid-template-columns:1fr .65fr 1.55fr;gap:12px;margin:48px 0 24px}
+.case-study dl div {background:var(--sheet);padding:20px;border-radius:4px}
+.case-study dt,.case-study small {
+  display:block;font:13px var(--font-geist-mono),monospace;
+  text-transform:uppercase;
+  clip-path:inset(-20% -5% -30% -5%);color:var(--rust);margin-bottom:8px;
+}
+.case-film {aspect-ratio:1.75;overflow:hidden;border-radius:6px}
+.case-film video {width:100%;height:100%;object-fit:cover}
+.case-study section {max-width:720px;margin:clamp(72px,10vw,136px) auto}
+.case-study h2 {font-size:clamp(42px,5vw,74px);margin-bottom:24px}
+.case-study .primary {margin-top:24px}
+.case-study figure {display:grid;grid-template-columns:56% 38%;gap:6%;align-items:center;margin:64px 0 100px}
+.case-study figure:nth-of-type(even) {grid-template-columns:38% 56%}
+.case-study figure:nth-of-type(even) figcaption {grid-area:1/1}
+.case-study h3 {font-size:clamp(32px,3.2vw,48px);margin-bottom:16px}
+.case-study figure a,.more-cases a {
+  display:block;background:var(--sheet);padding:12px;box-shadow:0 14px 28px #3028201c;
+  transform:rotate(-1.5deg);transition:transform .35s;
+}
+.case-study figure a {cursor:zoom-in}
+.case-study figure:nth-of-type(even) a,.more-cases a:last-child {transform:rotate(1.5deg)}
+.case-study img {width:100%}
+.case-study .more-cases {max-width:920px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.more-cases h2 {grid-column:1/-1;text-align:center}
+.more-cases a {font:24px 'Architects Daughter',cursive}
+.more-cases img {aspect-ratio:1.75;object-fit:cover;margin-bottom:12px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .case-study figure a:hover,.case-study .more-cases a:hover {transform:translateY(-6px)}
+}
+@media(max-width:767px){
+  .case-study dl,.case-study figure,.case-study .more-cases {display:flex;flex-direction:column;gap:20px}
+  .case-study dl {gap:2px;margin-top:28px}
+  .case-study dl div {display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px;font-size:14px}
+  .case-study dd {text-align:right}
+  .case-study dt {flex-shrink:0;margin:0;font-size:11px}
+  .case-study figure {margin:36px 0 64px}
+  .case-study figure a {padding:7px}
+  .case-study .more-cases {margin-bottom:0}
+}
+
+.case-cover {overflow:hidden;border-radius:6px}
+.case-study .case-demo {margin-right:12px}

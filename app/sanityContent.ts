@@ -1,0 +1,42 @@
+import {createClient} from 'next-sanity'
+import {memories, type Memory} from './journeyData'
+import {projects, type Project} from './projectData'
+
+const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID
+const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET
+const client = projectId && dataset ? createClient({
+  projectId, dataset, apiVersion:'2026-01-01', perspective:'published', useCdn:false,
+}) : null
+
+async function read<T>(query:string):Promise<T[]> {
+  try {
+    return await client?.fetch<T[]>(query, {}, {cache:'no-store', signal:AbortSignal.timeout(4000)}) ?? []
+  } catch (error) {
+    console.error('Could not load published Sanity content', error)
+    return []
+  }
+}
+
+export async function getProjects() {
+  const published = await read<Project>(
+    `*[_type == "portfolioProject" && defined(slug.current)] | order(order asc) {
+      name, "slug":slug.current, category, repo, stack, result, alt, live, about, contribution, stepsHeading, year, presentedAt,
+      "cover":coalesce(cover.asset->url, coverPath), "video":coalesce(video.asset->url, videoPath),
+      steps[]{title, text, alt, "image":coalesce(image.asset->url, imagePath)}
+    }`,
+  )
+  const bySlug = new Map(projects.map(project=>[project.slug || project.name.toLowerCase(),project]))
+  for (const project of published) bySlug.set(project.slug!,project)
+  return Array.from(bySlug.values())
+}
+
+export async function getMemories() {
+  const published = await read<Memory & {localKey?:string}>(
+    `*[_type == "journeyEntry"] | order(order asc) {
+      title, year, caption, detail, localKey, "image":coalesce(image.asset->url, imagePath)
+    }`,
+  )
+  const merged = memories.map((memory,index)=>
+    published.find(item=>item.localKey===String(index)) ?? memory)
+  return [...merged,...published.filter(item=>!memories.some((_,index)=>String(index)===item.localKey))]
+}

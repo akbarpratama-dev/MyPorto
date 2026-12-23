@@ -37,19 +37,11 @@ html:has(.album dialog[open]) {overflow:hidden}
 .chapter small {color:var(--rust)}
 .activity h2 {text-align:center}
 .calendar {background:var(--sheet);border-radius:12px;padding:clamp(16px,3vw,42px);box-shadow:0 6px 16px #3922080e;min-height:280px}
-.cal-row,.legend {display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
-.scroll-cal {overflow:auto;margin:16px 0 22px;padding:5px}
-.heat {display:grid;grid-template-columns:repeat(53,1fr);gap:4px;min-width:860px}
-.heat>div {display:contents}
-.heat small {font-size:12px;margin-bottom:4px}
-.heat button {grid-row:inherit;grid-column:inherit;aspect-ratio:1;cursor:pointer}
-.calendar [data-level] {border-radius:3px;background:#eae2d4}
-.calendar [data-level="1"] {background:#ffca98}
-.calendar [data-level="2"] {background:#ff9849}
-.calendar [data-level="3"] {background:#ef6911}
-.calendar [data-level="4"] {background:#ad4005}
-.heat button:is(:hover,:focus,[tabindex="0"]) {outline:2px solid var(--ink);outline-offset:1px}
-.legend i {width:14px;height:14px}
+.skyline {--color-background:var(--sheet);--color-foreground:var(--ink);--color-muted-foreground:var(--muted);--color-border:var(--line)}
+.skyline>section {font-family:var(--font-geist-sans),sans-serif;box-shadow:0 6px 16px #3922080e}
+.chapter .skyline h3 {font-size:15px;line-height:1.4;letter-spacing:0;margin:0}
+.skyline>.link {margin-top:8px}
+.skyline .truncate {white-space:normal}
 nav a {font-size:clamp(26px,min(4.3vw,5.6vh),52px)}
 @media(max-width:900px){
 }
@@ -59,16 +51,12 @@ nav a {font-size:clamp(26px,min(4.3vw,5.6vh),52px)}
  .intro:has(.album) {gap:60px}
  .chapter {width:calc(100% - 36px)}
  .chapter small,.calendar {font-size:12px}
- .legend {margin-top:10px}
  .calendar {min-height:310px}
 }
 @media(prefers-reduced-motion:reduce){
  .floating {animation:none}
  .spin,.sketch,.journey li {transition:none}
 }
-.heat {grid-template-columns:repeat(53,minmax(0,1fr))}
-.heat button {width:100%;min-width:0}
-.heat small {width:max-content}
 .intro:has(.album) {scroll-margin-top:-110px}
 @media(max-width:767px){
  .intro:has(.album) {scroll-margin-top:-82px}

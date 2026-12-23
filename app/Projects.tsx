@@ -11,16 +11,10 @@ import './projects.css'
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
-const projects = [
-  {name:'LaporWarga', category:'Civic reporting', repo:'LaporWarga', stack:'PHP · MySQL · Docker',
-   result:'Residents can report local issues and track their status.', alt:'LaporWarga homepage with reporting and tracking options', video:'/laporwarga.webm'},
-  {name:'Lektura', category:'Academic chatbot', repo:'Lectura-ChatBot-AI', stack:'React · n8n · Supabase',
-   result:'Students can ask questions and find answers in academic documents.', alt:'Lektura chat workspace for academic papers', live:'https://lectura-chat-bot-ai.vercel.app/'},
-  {name:'Timerly', category:'Exam practice timer', repo:'Timerly', stack:'React · Tailwind CSS · Framer Motion',
-   result:'Timerly helps students practice answering questions with a timer so they can manage their time per question during exams.', alt:'Timerly landing page with an illustrated student and a 90-second example timer', live:'https://timerly-chi.vercel.app/'}
-]
+import type {Project} from './projectData'
+import {ProjectLink} from './ProjectTransition'
 
-export default function Projects(){
+export default function Projects({projects}:{projects:Project[]}){
   const root=useRef<HTMLElement>(null)
   const preview = useRef<HTMLVideoElement>(null)
   const [videoError, setVideoError] = useState(false)
@@ -106,30 +100,33 @@ export default function Projects(){
     <h2 id="projects-heading">Selected projects</h2>
     <p className="pull-hint">Pull a photo sideways ↘</p>
     {projects.map((project,index)=>{
-      const id=project.name.toLowerCase()
+      const id=project.slug || project.name.toLowerCase()
+      const cover=project.cover || '/'+id+'.webp'
+      const Print = project.slug ? ProjectLink : 'div'
       return <article key={id} aria-labelledby={id}>
         <div className="project-title">
           <h3 id={id}>{project.name}</h3>
           <p>{project.result}</p>
         </div>
         <div className="hanging" data-tilt={index===1?1:-1}>
-          <div className="paper-print">
+          <Print className="paper-print" slug={project.slug} title={project.name}>
             <div className="print-window">
               {project.video && !videoError
-                ? <video ref={preview} src={project.video} poster={'/'+id+'.webp'}
+                ? <video ref={preview} src={project.video} poster={cover}
                     preload="none" muted playsInline aria-label="LaporWarga walkthrough"
                     onError={() => setVideoError(true)}/>
-                : <img src={'/'+id+'.webp'} alt={project.alt} draggable={false} loading="lazy"/>
+                : <img src={cover} alt={project.alt} draggable={false} loading="lazy"/>
               }
             </div>
             <div className="caption"><span>0{index+1}</span>{project.category}</div>
-          </div>
+          </Print>
         </div>
         <div className="project-info">
           <p>{project.stack}</p>
           <div className="flex flex-wrap gap-5 items-center">
+            {project.slug && <ProjectLink slug={project.slug} title={project.name} className="primary">View project ↗</ProjectLink>}
             {project.live && <a className="primary" href={project.live}>Live demo ↗</a>}
-            <a className="link" href={'https://github.com/akbarpratama-dev/'+project.repo}>GitHub ↗</a>
+            {project.repo && <a className="link" href={'https://github.com/akbarpratama-dev/'+project.repo}>GitHub ↗</a>}
           </div>
         </div>
       </article>

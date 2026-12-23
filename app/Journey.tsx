@@ -1,21 +1,13 @@
 'use client'
 import {useEffect,useRef,useState} from 'react'
 import './journey.css'
+import type {Memory} from './journeyData'
 import PrintViewer from './PrintViewer'
 import Sticker from './Sticker'
 
-const memories=[
-  {year:'2018',title:'My first lines of HTML & CSS',caption:'I started coding in junior high.',detail:'For my final-year Informatics project, I built a Wi-Fi login page for my school.'},
-  {year:'2024',title:'Joining GDGoC UII',caption:'Core Team · Creative Staff',detail:'In my first semester at Universitas Islam Indonesia, I joined the GDGoC creative team. This photo is from the Road to UII #3 community event in July 2025.'},
-  {year:'2025',title:'Joining a startup hackathon',caption:'IT Centrum Startup Hackathon',detail:'My team and I developed a business idea at the IT Centrum Startup Hackathon.'},
-  {year:'2025',title:'Taking part in GEMASTIK',caption:'A competition project with my team.',detail:'At GEMASTIK, our team presented EduMatch, a concept to help students explore university majors based on their interests and learning preferences.'},
-  {year:'January 2026',title:'Presenting at Informatics Expo',caption:'Semester projects at UII',detail:'Our semester projects culminate in an expo. In January 2026, my team presented LaporWarga at the UII Informatics Expo.'},
-  {year:'May 2026',title:'ENTEEF International Hackathon',caption:'Presenting EduNomad',detail:'On May 20, I presented EduNomad at the ENTEEF hackathon organized by Lucian Blaga University of Sibiu in Romania.'},
-  {year:'Now · Semester 5',title:'Web Development Lab Assistant',caption:'PABW · Universitas Islam Indonesia',detail:'In my fifth semester, I was selected as a lab assistant for PABW, UII’s web development course.'}
-]
 const gemastik=3
 const pages=[['gemastik2','EduMatch mobile interface'],['gemastik3','Survey and recommendations'],['gemastik1','EduMatch project identity']]
-export default function Journey(){
+export default function Journey({memories}:{memories:Memory[]}){
  const board=useRef<HTMLDivElement>(null)
  const [selected,select]=useState(0),[page,flip]=useState(0)
  const deck=useRef<HTMLButtonElement>(null)
@@ -92,8 +84,9 @@ export default function Journey(){
   const observer=new ResizeObserver(layout);observer.observe(area);cards.forEach(c=>observer.observe(c))
   layout();window.addEventListener('scroll',queue,{passive:true});motion.addEventListener('change',queue)
   return ()=>{observer.disconnect();cancelAnimationFrame(frame);window.removeEventListener('scroll',queue);motion.removeEventListener('change',queue)}
- },[])
+ },[memories])
  function visual(i:number){
+  if(memories[i].image) return <img src={memories[i].image} alt={memories[i].title}/>
   if(i===0)return <span className="year-art">2018</span>
   if(i===1)return <img src="/journey/community.jpg" alt="GDGoC UII community gathering in July 2025"/>
   if(i===2||i===4||i===5)return <img src={i===2?'/journey/hackathon.png':i===4?'/journey/expo.png':'/enteef.png'} alt={memories[i].title} style={{objectFit:i===5?'contain':undefined}}/>
