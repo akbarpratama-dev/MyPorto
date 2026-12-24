@@ -99,7 +99,7 @@ export default async function Home() {
               contacts[1], contacts[2],
               ['Instagram', 'https://www.instagram.com/_akbarprtama/'],
               ['m.akbar.pratama.h@gmail.com', contacts[0][1]],
-              ['+62 8213619063', 'tel:+628213619063'],
+              ['+62 821-3619-0863', 'tel:+6282136190863'],
             ].map(([label, href]) =>
               <a key={href} className="link" href={href}>{label}</a>)}
           </div>
