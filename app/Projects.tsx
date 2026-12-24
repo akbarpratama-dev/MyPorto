@@ -1,5 +1,6 @@
 'use client'
 
+import Arrow from './Arrow'
 import {useEffect, useRef, useState} from 'react'
 import {wireSpring} from './Motion'
 import gsap from 'gsap'
@@ -98,7 +99,7 @@ export default function Projects({projects}:{projects:Project[]}){
 
   return <section ref={root} id="projects" tabIndex={-1} aria-labelledby="projects-heading">
     <h2 id="projects-heading">Selected projects</h2>
-    <p className="pull-hint">Pull a photo sideways ↘</p>
+    <p className="pull-hint">Pull a photo sideways <Arrow down/></p>
     {projects.slice(0,3).map((project,index)=>{
       const id=project.slug || project.name.toLowerCase()
       const cover=project.cover || '/'+id+'.webp'
@@ -124,15 +125,15 @@ export default function Projects({projects}:{projects:Project[]}){
         <div className="project-info">
           <p>{project.stack}</p>
           <div className="flex flex-wrap gap-5 items-center">
-            {project.slug && <ProjectLink slug={project.slug} title={project.name} className="primary">View project ↗</ProjectLink>}
-            {project.live && <a className="primary" href={project.live}>Live demo ↗</a>}
-            {project.repo && <a className="link" href={'https://github.com/akbarpratama-dev/'+project.repo}>GitHub ↗</a>}
+            {project.slug && <ProjectLink slug={project.slug} title={project.name} className="primary">View project <Arrow/></ProjectLink>}
+            {project.live && <a className="primary" href={project.live}>Live demo <Arrow/></a>}
+            {project.repo && <a className="link" href={'https://github.com/akbarpratama-dev/'+project.repo}>GitHub <Arrow/></a>}
           </div>
         </div>
       </article>
     })}
     <div className="more-projects">
-      <ProjectLink href="/projects" title="Projects" label="More projects" className="primary">More projects ↗</ProjectLink>
+      <ProjectLink href="/projects" title="Projects" label="More projects" className="primary">More projects <Arrow/></ProjectLink>
     </div>
   </section>
 }

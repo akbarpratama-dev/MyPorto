@@ -1,3 +1,4 @@
+import Arrow from '../Arrow'
 import Nav from '../Nav'
 import {getProjects} from '../sanityContent'
 import {ProjectLink} from '../ProjectTransition'
@@ -36,8 +37,8 @@ export default async function ProjectsPage() {
         <h2>Looking for a web developer?</h2>
         <p>I’m open to roles where I can contribute to a team and ship software people use.</p>
         <div>
-          <a className="primary" href="mailto:m.akbar.pratama.h@gmail.com">Email me ↗</a>
-          <a className="link" href="https://github.com/akbarpratama-dev">GitHub ↗</a>
+          <a className="primary" href="mailto:m.akbar.pratama.h@gmail.com">Email me <Arrow/></a>
+          <a className="link" href="https://github.com/akbarpratama-dev">GitHub <Arrow/></a>
         </div>
       </section>
     </main>

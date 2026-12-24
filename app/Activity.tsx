@@ -1,4 +1,5 @@
 'use client'
+import Arrow from './Arrow'
 import {useEffect,useState} from 'react'
 import ContributionSkyline,{type ContributionDay} from '../components/ui/contribution-skyline'
 
@@ -23,7 +24,7 @@ export default function Activity(){
         // Tanpa data, komponennya mengarang setahun contoh, jadi hanya dipasang setelah data asli ada
         ?<ContributionSkyline data={days} palette={palette}/>
         :<div className="calendar">{failed?'Calendar unavailable':'Loading contributions…'}</div>}
-      <a className="link" href="https://github.com/akbarpratama-dev">View GitHub ↗</a>
+      <a className="link" href="https://github.com/akbarpratama-dev">View GitHub <Arrow/></a>
     </div>
   </section>
 }

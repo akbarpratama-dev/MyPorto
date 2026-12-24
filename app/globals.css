@@ -79,6 +79,8 @@ h1 .hero-dots em {
 .actions {flex-shrink:0}
 .primary {min-height:52px;gap:20px}
 .primary span {font-size:21px}
+.arrow {display:inline-block;width:.8em;height:.8em;flex-shrink:0;vertical-align:-.04em}
+.primary:has(>.arrow),.link:has(>.arrow) {gap:.6em}
 .flight {position:absolute;top:calc(clamp(148px,14vw,194px) + min(18vw,257px));right:9%;width:15%;pointer-events:none}
 .flight img {width:58%;position:absolute;right:0;top:0;transform:rotate(-8deg)}
 .flight svg {width:75%;margin-top:12%;color:var(--rust)}

@@ -1,4 +1,5 @@
 'use client'
+import Arrow from './Arrow'
 import {Travel} from './ProjectTransition'
 import {useContext, useEffect, useRef, type MouseEvent} from 'react'
 
@@ -49,7 +50,7 @@ export default function Nav({detail = false, index = false} = {}) {
     </button>
     <div popover="auto" ref={panel} id="menu">
       <nav aria-label="Main">{items.map(item=>
-        <a key={item} href={'/#'+item.toLowerCase()} onClick={navigate}>{item}<span aria-hidden="true">↗</span></a>
+        <a key={item} href={'/#'+item.toLowerCase()} onClick={navigate}>{item}<span aria-hidden="true"><Arrow/></span></a>
       )}</nav>
     </div>
   </header>

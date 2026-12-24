@@ -1,3 +1,4 @@
+import Arrow from '../../Arrow'
 import {notFound} from 'next/navigation'
 import {ProjectLink} from '../../ProjectTransition'
 import Nav from '../../Nav'
@@ -41,8 +42,8 @@ export default async function ProjectPage({params}:{params:Promise<{slug:string}
       <section>
         <h2>About the project</h2>
         <p>{project.about || (slug === 'laporwarga' ? 'When a tree falls across a street, residents need a way to report it and find out what happens next. LaporWarga connects each report to a status tracker, so residents and staff can follow the same issue from submission to resolution.' : project.result)}</p>
-        {project.live && <a className="primary case-demo" href={project.live}>Open live demo ↗</a>}
-        {project.repo && <a className="primary" href={'https://github.com/akbarpratama-dev/'+project.repo}>View on GitHub ↗</a>}
+        {project.live && <a className="primary case-demo" href={project.live}>Open live demo <Arrow/></a>}
+        {project.repo && <a className="primary" href={'https://github.com/akbarpratama-dev/'+project.repo}>View on GitHub <Arrow/></a>}
       </section>
       {project.contribution && <section>
         <h2>What I built</h2>
@@ -64,7 +65,7 @@ export default async function ProjectPage({params}:{params:Promise<{slug:string}
       <section className="more-cases">
         <h2>More projects</h2>
         {projects.filter(item=>item!==project).map(item=>{
-          const preview = <><img src={item.cover || '/'+item.name.toLowerCase()+'.webp'} alt=""/>{item.name} ↗</>
+          const preview = <><img src={item.cover || '/'+item.name.toLowerCase()+'.webp'} alt=""/>{item.name} <Arrow/></>
           return item.slug
             ? <ProjectLink key={item.slug} slug={item.slug} title={item.name} className="case-link">{preview}</ProjectLink>
             : <a key={item.name} href={'/#'+item.name.toLowerCase()}>{preview}</a>

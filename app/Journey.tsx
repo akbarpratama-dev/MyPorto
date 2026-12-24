@@ -1,4 +1,5 @@
 'use client'
+import Arrow from './Arrow'
 import {useEffect,useRef,useState} from 'react'
 import './journey.css'
 import type {Memory} from './journeyData'
@@ -103,7 +104,7 @@ export default function Journey({memories}:{memories:Memory[]}){
       onClick={()=>open(i)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i)}}}
       style={{visibility:lifted===i?'hidden':undefined,cursor:'pointer'}}>
      <button ref={i===gemastik?deck:undefined} className={'journal-image '+(i===gemastik?'deck':'')} onClick={e=>{if(i===gemastik){e.stopPropagation();advance()}}} aria-label={i===gemastik?'Next EduMatch project image':'View '+m.title}>{i===gemastik&&<img className="under-sheet" src={'/journey/'+pages[(page+1)%3][0]+'.png'} alt=""/>}{visual(i)}{i===gemastik&&<small>{page+1} / 3 ↻</small>}</button>
-     <div className="journal-caption"><small>{m.year}</small><h3>{m.title}</h3><p>{m.caption}</p><button className="link details-button" onClick={e=>{e.stopPropagation();open(i)}}>View details ↗</button></div>
+     <div className="journal-caption"><small>{m.year}</small><h3>{m.title}</h3><p>{m.caption}</p><button className="link details-button" onClick={e=>{e.stopPropagation();open(i)}}>View details <Arrow/></button></div>
     </div>
    </article>)}
    <Sticker name="book" label="Notebook" x={.78} card={0}/>
@@ -112,7 +113,7 @@ export default function Journey({memories}:{memories:Memory[]}){
    <Sticker name="globe" label="Globe" x={.21} card={5}/>
    <span aria-hidden="true" className="journey-dock"/>
   </div>
-  <details className="credentials"><summary>Learning credentials</summary><a href="https://www.dicoding.com/certificates/KEXL1V1LMXG2">JavaScript fundamentals · 2024 ↗</a><a href="https://www.dicoding.com/certificates/72ZDKG50LPYW">Back-end development · 2026 ↗</a></details>
+  <details className="credentials"><summary>Learning credentials</summary><a href="https://www.dicoding.com/certificates/KEXL1V1LMXG2">JavaScript fundamentals · 2024 <Arrow/></a><a href="https://www.dicoding.com/certificates/72ZDKG50LPYW">Back-end development · 2026 <Arrow/></a></details>
   {lifted!==null&&board.current&&<PrintViewer portrait origin={board.current.querySelectorAll<HTMLElement>('.journey-print')[selected]} label={memories[selected].title}
    front={<><div className="journal-image">{visual(selected)}</div><strong>{memories[selected].title}</strong></>}
    back={<><small>{memories[selected].year}</small><h3>{memories[selected].title}</h3><p>{memories[selected].detail}</p></>}
