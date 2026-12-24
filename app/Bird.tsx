@@ -1,6 +1,13 @@
 'use client'
 import {useEffect,useRef,useState} from 'react'
 
+// Kotak bertepi atas datar yang boleh dihinggapi
+const ledges='main .primary,main .tags li,.rail-buttons button,.arena,.receipt-links a,.details-button'
+// Badan burung rata dengan permukaan pada kemiringan dan jarak ini (terhadap lebarnya)
+const restPitch=4.4,restHeight=.212
+type Perch={el:Element;at:number;top:number;landed:boolean;giveUp:number;leave:number;nextAct:number
+  act:'hop'|'peck'|'ruffle'|null;actStart:number;actTime:number;from:number;to:number}
+
 export default function Bird(){
   const sprite=useRef<SVGSVGElement>(null)
   const food=useRef<HTMLSpanElement>(null)
@@ -28,12 +35,66 @@ export default function Bird(){
       dir=destination
     }
     let vx=0,vy=0,pointerSpeed=0,pointerTime=0
+    let perch:Perch|null=null,nextPerch=performance.now()+4000+Math.random()*5000,rest=0
+    let mouseX=-999,mouseY=-999
+    const between=(min:number,max:number)=>min+Math.random()*(max-min)
+    const nearMouse=(px:number,py:number,distance:number)=>Math.hypot(px-mouseX,py-mouseY)<distance
+    function choosePerch(now:number){
+      const width=bird.clientWidth
+      const clear:Perch[]=[],overText:Perch[]=[]
+      document.querySelectorAll(ledges).forEach(el=>{
+        const r=el.getBoundingClientRect()
+        if(r.width<width*.7||r.top<150||r.top>innerHeight-50||r.left<0||r.right>innerWidth+1)return
+        const margin=Math.min(r.width/2,width*.4)
+        const at=between(margin,r.width-margin),px=r.left+at
+        if(px<width/2||px>innerWidth-width/2||nearMouse(px,r.top,130))return
+        // Tepi harus terlihat. Judul, tautan dan tombol di atasnya tidak boleh tertutup
+        if(!el.contains(document.elementFromPoint(px,r.top+5)))return
+        let text=false
+        for(const dx of [-.35,0,.35]){
+          const above=document.elementFromPoint(px+dx*width,r.top-width*.2)
+          if(!above||above.closest('h1,h2,h3,a,button,li,header'))return
+          text||=!!above.closest('p,small,strong')
+        }
+        ;(text?overText:clear).push({el,at,top:r.top,landed:false,giveUp:now+6000,leave:0,nextAct:0,act:null,actStart:0,actTime:0,from:at,to:at})
+      })
+      // Tempat tanpa teks kecil di belakangnya lebih diutamakan
+      const options=clear.length?clear:overText
+      perch=options[Math.floor(Math.random()*options.length)]||null
+      if(!perch)nextPerch=now+1500
+    }
+    function takeOff(now:number){
+      if(!perch)return
+      if(perch.landed){
+        // Lompat naik dulu, lalu kembali berkeliling
+        if(Math.random()<.5)dir=-dir
+        if(x<innerWidth*.25)dir=1
+        else if(x>innerWidth*.75)dir=-1
+        tx=x+dir*between(50,100);ty=Math.max(70,y-between(70,120))
+        until=now+450;nextTurn=0
+      }
+      perch=null;nextPerch=now+between(7000,18000)
+    }
+    // Gerak kecil saat bertengger: melompat, mematuk, mengibas sayap, atau menoleh
+    function fidget(p:Perch,r:DOMRect,now:number){
+      const width=bird.clientWidth,pick=Math.random()
+      p.nextAct=now+between(700,2200);p.actStart=now
+      if(pick<.35){
+        const margin=Math.min(r.width/2,width*.4)
+        const to=Math.max(margin,Math.min(r.width-margin,p.at+(Math.random()<.5?-1:1)*between(14,34)))
+        if(Math.abs(to-p.at)>6){p.act='hop';p.actTime=260;p.from=p.at;p.to=to;dir=Math.sign(to-p.at)}
+        else dir=-dir
+      }else if(pick<.6){p.act='peck';p.actTime=520}
+      else if(pick<.78){p.act='ruffle';p.actTime=420}
+      else dir=-dir
+    }
     function blocked(){
       return motion.matches||!!document.querySelector('dialog[open],#menu:popover-open')
     }
     function reset(){
       cancelAnimationFrame(raf)
-      raf=0;eating=false;last=0
+      raf=0;eating=false;last=0;rest=0
+      if(perch){perch=null;nextPerch=performance.now()+between(4000,9000)}
       bird.style.display=bug.style.display='none'
       home.style.visibility=''
     }
@@ -53,7 +114,16 @@ export default function Bird(){
       const width=bird.clientWidth,dt=Math.min(.045,(now-(last||now-16))/1000)
       last=now
       const prevY=y,prevX=x
-      let angle=0
+      let angle=0,ruffle=0
+      if(!perch&&!eating&&now>nextPerch&&!document.querySelector('.opening'))choosePerch(now)
+      const ledge=perch?.el.getBoundingClientRect()
+      if(perch&&ledge){
+        // Lepas kalau permukaannya hilang, digulir cepat, atau didekati kursor
+        const jolt=Math.abs(ledge.top-perch.top)
+        perch.top=ledge.top
+        if(!ledge.width||ledge.top<95||ledge.top>innerHeight-10||jolt>28||
+          (perch.landed?now>perch.leave||nearMouse(x,y,75):now>perch.giveUp))takeOff(now)
+      }
       if(document.querySelector('.opening')){
         const t=Math.max(0,Math.min(1,(now-introStart)/1980))
         x=innerWidth*(.08+.84*t)
@@ -75,6 +145,36 @@ export default function Bird(){
           burst.style.left=fx+'px';burst.style.top=fy+'px'
           burst.animate([{opacity:1,transform:'translate(-50%,-50%) scale(.3)'},{opacity:0,transform:'translate(-50%,-95%) scale(1.35)'}],{duration:420})
         }
+      }else if(perch&&ledge&&perch.landed){
+        const p=perch
+        if(p.act&&now-p.actStart>=p.actTime){if(p.act==='hop')p.at=p.to;p.act=null}
+        if(!p.act&&now>p.nextAct)fidget(p,ledge,now)
+        const t=p.act?Math.min(1,(now-p.actStart)/p.actTime):0
+        let lift=0
+        angle=restPitch
+        if(p.act==='hop'){p.at=p.from+(p.to-p.from)*t;lift=Math.sin(Math.PI*t)*9;ruffle=.5*Math.sin(Math.PI*t)}
+        else if(p.act==='peck')angle+=11*Math.sin(Math.PI*2*t)**2
+        else if(p.act==='ruffle')ruffle=Math.sin(Math.PI*t)
+        x=ledge.left+p.at
+        y=ledge.top-width*restHeight-lift
+        vx=vy=0
+        pitch+=(angle-pitch)*(1-Math.exp(-18*dt))
+      }else if(perch&&ledge){
+        // Datang dari atas, lalu turun pelan ke permukaan
+        const floor=ledge.top-width*restHeight
+        tx=ledge.left+perch.at
+        const gap=Math.abs(tx-x)
+        ty=floor-Math.min(60,Math.max(0,gap-8)*.7)
+        if(gap>14)dir=Math.sign(tx-x)
+        vx+=(12*(tx-x)-7*vx)*dt
+        vy+=(12*(ty-y)-7*vy)*dt
+        x+=vx*dt;y=Math.min(y+vy*dt,Math.max(y,floor))
+        angle=gap<70?-9:Math.max(-14,Math.min(14,(ty-y)*.17))
+        pitch+=(angle-pitch)*(1-Math.exp(-9*dt))
+        if(gap<2.5&&Math.abs(y-floor)<2.5){
+          perch.at=x-ledge.left;perch.landed=true
+          perch.leave=now+between(3500,9000);perch.nextAct=now+between(500,1300)
+        }
       }else{
         const idle=now>until
         if(idle)patrol(now)
@@ -91,8 +191,12 @@ export default function Bird(){
       pointerSpeed*=Math.exp(-dt*5)
       phase+=dt*(15+Math.max(pointerSpeed,speed)*24)
       const flap=(.5+.5*Math.sin(phase))*(.82+.18*speed)
-      wing.setAttribute('transform','translate(188 93) rotate(-12) scale(1 '+(1-1.87*flap)+') rotate(12) translate(-188 -93)')
-      const bob=eating?0:Math.sin(now*Math.PI/1200)*3
+      // Bertengger: sayap terlipat di badan
+      rest+=((perch?.landed?1:0)-rest)*(1-Math.exp(-9*dt))
+      const folded=rest*(1-ruffle)
+      const spread=(1-1.87*flap)*(1-folded)-.6*folded
+      wing.setAttribute('transform','translate(188 93) rotate(-12) scale(1 '+spread+') rotate(12) translate(-188 -93)')
+      const bob=eating||perch?.landed?0:Math.sin(now*Math.PI/1200)*3*(1-rest)
       look+=(dir-look)*(1-Math.exp(-11*dt))
       bird.style.visibility='visible'
       bird.style.transform='translate('+(x-width/2)+'px,'+(y-width*.233+bob)+'px) scaleX('+look+') rotate('+pitch+'deg)'
@@ -100,6 +204,8 @@ export default function Bird(){
     }
     function follow(e:PointerEvent){
       if(eating||e.pointerType!=='mouse'||e.buttons||blocked())return
+      mouseX=e.clientX;mouseY=e.clientY
+      if(perch)return
       const now=performance.now();pointerSpeed=Math.min(1,Math.hypot(e.movementX,e.movementY)/Math.max(6,now-pointerTime));pointerTime=now
       wake()
       const offset=Math.min(72,innerWidth*.15)
@@ -113,6 +219,7 @@ export default function Bird(){
     }
     feed.current=(targetX,targetY)=>{
       if(eating||blocked()||document.querySelector('.opening'))return
+      if(perch){perch=null;nextPerch=performance.now()+between(6000,14000)}
       fx=targetX;fy=targetY
       nextTurn=0;vx=vy=0
       wake();eating=true;started=performance.now()
