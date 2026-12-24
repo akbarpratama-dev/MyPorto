@@ -1,4 +1,5 @@
 'use client'
+import Arrow from './Arrow'
 import {useLayoutEffect,useRef,type ReactNode} from 'react'
 import {createPortal} from 'react-dom'
 import './print-viewer.css'
@@ -73,6 +74,6 @@ export default function PrintViewer({origin,front,back,label,portrait,onDismiss,
    onPointerMove={e=>{if(drag.current)rotate(drag.current.angle+(e.clientX-drag.current.x)*230/e.currentTarget.clientWidth,0)}}
    onLostPointerCapture={()=>{if(drag.current){drag.current=null;rotate(Math.round(angle.current/180)*180,650)}}}>
    <div className="print-front">{front}</div><div className="print-back">{back}</div></div></div>
-  <aside><span>Drag sideways to turn ↔</span>{controls}<button autoFocus onClick={close}>Put back ×</button></aside>
+  <aside><span>Drag sideways to turn <Arrow to="sideways"/></span>{controls}<button autoFocus onClick={close}>Put back ×</button></aside>
  </dialog>,document.body)
 }
