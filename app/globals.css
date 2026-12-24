@@ -130,7 +130,7 @@ h1 .hero-dots em {
   header {grid-template-columns:1fr auto auto;column-gap:8px;padding-inline:9px}
   .brand {font-size:clamp(15px,4.5vw,22px);white-space:nowrap}
   .contact {font-size:clamp(10px,2.8vw,13px);padding-inline:8px;white-space:nowrap}
-  .menu :is(.closed,.opened) {display:none}
+  header .menu :is(.closed,.opened) {display:none}
   .hero,.intro,.bottom {width:calc(100% - 32px)}
   .hero {padding-top:146px}
   .identity {font-size:min(4.4vw,28px);margin:0 auto 30px}
@@ -252,3 +252,4 @@ a.paper-print:active {cursor:grabbing}
 }
 .project-wipe.leaving::before {animation-delay:.1s}
 @keyframes paper-exit {from {transform:none} to {transform:translateY(-112%)}}
+@media(max-width:359px){header{column-gap:5px}.brand{gap:5px;font-size:14px}.contact{padding-inline:4px}}
