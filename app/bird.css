@@ -1,0 +1,9 @@
+.bird-controls {margin:22px auto 0;display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;font:13px var(--font-geist-mono),monospace}
+.bird-controls button {cursor:pointer}
+.companion,.bug {pointer-events:none;position:fixed;left:0;top:0;z-index:4;display:none}
+.companion {width:92px;transform-origin:center}
+.bug {font-size:20px;line-height:1}
+@media(max-width:767px){.companion{width:64px}}
+@media(prefers-reduced-motion:reduce){.bird-controls{display:none}}
+.crumbs {position:fixed;opacity:0;color:var(--rust);font-size:22px;white-space:nowrap;pointer-events:none;z-index:4}
+.companion {height:auto;overflow:visible}

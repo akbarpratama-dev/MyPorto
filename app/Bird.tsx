@@ -1,8 +1,9 @@
 'use client'
 import {useEffect,useRef,useState} from 'react'
+import './bird.css'
 
 // Kotak bertepi atas datar yang boleh dihinggapi
-const ledges='main .primary,main .tags li,.rail-buttons button,.arena,.receipt-links a,.details-button'
+const ledges='main .primary,main .tags li,.rail-buttons button,.arena,.receipt-links a,.details-button,.case-study dl div,.case-film,.case-cover,.gallery-contact'
 // Badan burung rata dengan permukaan pada kemiringan dan jarak ini (terhadap lebarnya)
 const restPitch=4.4,restHeight=.212
 type Perch={el:Element;at:number;top:number;landed:boolean;giveUp:number;leave:number;nextAct:number
@@ -16,7 +17,7 @@ export default function Bird(){
   const [score,count]=useState(0)
   useEffect(()=>{
     if(paused)return
-    const bird=sprite.current!,bug=food.current!,home=document.querySelector<HTMLImageElement>('.flight img')!
+    const bird=sprite.current!,bug=food.current!,home=document.querySelector<HTMLImageElement>('.flight img')
     const motion=matchMedia('(prefers-reduced-motion: reduce)')
     let raf=0,until=0,x=0,y=0,tx=0,ty=0,dir=1,eating=false,started=0,ox=0,oy=0
     let last=0,pitch=0,phase=0,duration=0,fx=0,fy=0,side=1,look=1
@@ -54,7 +55,7 @@ export default function Bird(){
         for(const dx of [-.35,0,.35]){
           const above=document.elementFromPoint(px+dx*width,r.top-width*.2)
           if(!above||above.closest('h1,h2,h3,a,button,li,header'))return
-          text||=!!above.closest('p,small,strong')
+          text||=!!above.closest('p,small,strong,dt,dd')
         }
         ;(text?overText:clear).push({el,at,top:r.top,landed:false,giveUp:now+6000,leave:0,nextAct:0,act:null,actStart:0,actTime:0,from:at,to:at})
       })
@@ -96,16 +97,22 @@ export default function Bird(){
       raf=0;eating=false;last=0;rest=0
       if(perch){perch=null;nextPerch=performance.now()+between(4000,9000)}
       bird.style.display=bug.style.display='none'
-      home.style.visibility=''
+      if(home)home.style.visibility=''
     }
     function wake(){
       if(raf||blocked())return
-      const r=home.getBoundingClientRect()
-      x=r.bottom>0?r.left+r.width/2:innerWidth-54
-      y=r.bottom>0?r.top+r.height/2:120
-      tx=x;ty=y;vx=vy=0;nextTurn=0
-      until=performance.now()+850
-      home.style.visibility='hidden'
+      vx=vy=0;nextTurn=0
+      if(home){
+        const r=home.getBoundingClientRect()
+        x=r.bottom>0?r.left+r.width/2:innerWidth-54
+        y=r.bottom>0?r.top+r.height/2:120
+        until=performance.now()+850
+        home.style.visibility='hidden'
+      }else{
+        // Halaman tanpa burung di hero: terbang masuk dari tepi kiri
+        x=-60;y=innerHeight*.4;until=0
+      }
+      tx=x;ty=y
       bird.style.display='block';bird.style.visibility='hidden'
       raf=requestAnimationFrame(frame)
     }

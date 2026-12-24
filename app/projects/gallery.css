@@ -1,9 +1,10 @@
 /* Full width, so tilted and pulled cards are never clipped at the column edge */
 .gallery {padding:clamp(136px,13vw,184px) max(3.2%,(100% - 1240px)/2) clamp(72px,8vw,120px)}
 .gallery-intro {text-align:center}
-.gallery-intro span {display:block;font:clamp(20px,2.2vw,30px) 'Architects Daughter',cursive;text-transform:uppercase;transform:rotate(-3deg)}
+.gallery-intro span {display:inline-block;position:relative;font:clamp(20px,2.2vw,30px) 'Architects Daughter',cursive;text-transform:uppercase;transform:rotate(-3deg)}
 .gallery-intro h1 {font-size:clamp(60px,10vw,136px);font-weight:500;letter-spacing:-.06em;line-height:1.05;margin-top:10px}
-.gallery-intro svg {width:min(310px,64%);margin:10px auto 0;stroke:var(--accent);stroke-width:4;stroke-linecap:round}
+/* Garis yang sama dengan judul kategori di halaman detail */
+.gallery-intro span i {position:absolute;inset:auto -3% -4px;height:5px;background:var(--accent);transform-origin:left;clip-path:polygon(0 55%,25% 16%,65% 0,100% 24%,98% 68%,45% 62%,1% 100%)}
 .gallery-cards {display:grid;grid-template-columns:repeat(3,1fr);gap:56px clamp(22px,3vw,40px);margin-top:clamp(56px,6vw,84px);align-items:start}
 /* Strings differ in length so the row hangs unevenly */
 .gallery-cards li {--string:76px;padding-top:var(--string)}
@@ -29,6 +30,6 @@
   .gallery .hanging {width:100%;margin-top:calc(-1 * var(--string))}
 }
 @media(prefers-reduced-motion:no-preference) {
-  .gallery-intro path {stroke-dasharray:1;animation:gallery-line .7s .25s ease-out both}
+  .gallery-intro span i {animation:gallery-line .7s .25s ease-out both}
 }
-@keyframes gallery-line {from {stroke-dashoffset:1} to {stroke-dashoffset:0}}
+@keyframes gallery-line {from {transform:scaleX(0)}}

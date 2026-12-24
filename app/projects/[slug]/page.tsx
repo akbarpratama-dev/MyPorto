@@ -2,6 +2,7 @@ import Arrow from '../../Arrow'
 import {notFound} from 'next/navigation'
 import {ProjectLink} from '../../ProjectTransition'
 import Nav from '../../Nav'
+import Bird from '../../Bird'
 import {reportSteps} from '../../projectData'
 import {getProjects} from '../../sanityContent'
 import CaseMotion from './CaseMotion'
@@ -71,6 +72,7 @@ export default async function ProjectPage({params}:{params:Promise<{slug:string}
             : <a key={item.name} href={'/#'+item.name.toLowerCase()}>{preview}</a>
         })}
       </section>
+      <Bird/>
     </main>
   </>
 }

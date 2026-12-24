@@ -1,5 +1,6 @@
 import Arrow from '../Arrow'
 import Nav from '../Nav'
+import Bird from '../Bird'
 import {getProjects} from '../sanityContent'
 import {ProjectLink} from '../ProjectTransition'
 import HangingCards from './HangingCards'
@@ -14,11 +15,8 @@ export default async function ProjectsPage() {
     <Nav detail index/>
     <main className="gallery">
       <div className="gallery-intro">
-        <span>Selected projects</span>
+        <span>Selected projects<i aria-hidden="true"/></span>
         <h1>My work</h1>
-        <svg viewBox="0 0 310 26" fill="none" aria-hidden="true">
-          <path pathLength="1" d="M3 21C52 14 118 17 172 12S262 9 307 4"/>
-        </svg>
       </div>
       <HangingCards>
         {projects.map((project,index)=><li key={project.slug}>
@@ -41,6 +39,7 @@ export default async function ProjectsPage() {
           <a className="link" href="https://github.com/akbarpratama-dev">GitHub <Arrow/></a>
         </div>
       </section>
+      <Bird/>
     </main>
   </>
 }
