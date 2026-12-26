@@ -19,6 +19,9 @@ export default async function ProjectPage({params}:{params:Promise<{slug:string}
   const projects = await getProjects()
   const project = projects.find(item=>item.slug===slug)
   if(!project) notFound()
+  // The next four, wrapping around, so the row is always full.
+  const at = projects.indexOf(project)
+  const more = [...projects.slice(at+1),...projects.slice(0,at)].slice(0,4)
   const steps = project.steps ?? (slug === 'laporwarga' ? reportSteps : [])
   const cover = project.cover || (slug === 'laporwarga' ? '/laporwarga.webp' : undefined)
   return <>
@@ -73,7 +76,7 @@ export default async function ProjectPage({params}:{params:Promise<{slug:string}
       </section>}
       <section className="more-cases">
         <h2>More projects</h2>
-        {projects.filter(item=>item!==project).map(item=>{
+        {more.map(item=>{
           const preview = <><img src={cardImage(item)} alt="" loading="lazy"/>{item.name} <Arrow/></>
           return item.slug
             ? <ProjectLink key={item.slug} slug={item.slug} title={item.name} className="case-link">{preview}</ProjectLink>

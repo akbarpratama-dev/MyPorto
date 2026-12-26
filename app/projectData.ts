@@ -110,6 +110,43 @@ export const projects:Project[] = [
     ],
   },
   {
+    name:'Tofu Revenge', slug:'tofu-revenge', year:'2026', category:'3D browser game',
+    live:'https://tofu-revenge-game.vercel.app/',
+    stack:'Three.js · TypeScript · Vite',
+    video:'/tofu-revenge.mp4', cover:'/tofu-revenge.webp', fullFrame:true,
+    alt:'A block of tofu sliding along a table toward a chef while red slash lines close in',
+    result:'A 45-second browser game about a block of tofu taking on a chef.',
+    about:'You are a block of tofu, sliding down a long table toward a chef with two knives. Dodge his slashes for 45 seconds, reach the end, and you get to knock him over. It runs in the browser on a computer or a phone, and its text is in Indonesian.',
+    contribution:'I built the game with Three.js and TypeScript. The part I cared about most is the cutting: every slash that lands really divides the 3D shape, and the tofu carries on as whatever piece is left. The chef also picks up on how you tend to dodge and aims with that in mind.',
+    stepsHeading:'How to play',
+    steps:[
+      {
+        title:'Read the lines',
+        image:'/tofu-revenge-dodge.webp',
+        alt:'Desktop view of the tofu beside two red slash lines, with 100 percent of its volume left',
+        text:'Thin red lines show where the next slashes will land. Slide left or right, or jump, before they reach you.',
+      },
+      {
+        title:'Lose a piece, keep going',
+        image:'/tofu-revenge-cut.webp',
+        alt:'Pieces of tofu flying off after a cut, with 50.4 percent of its volume left',
+        text:'There are no hearts to count. Your health is the volume of tofu you have left, and the largest piece stays in play. Drop below 10 percent and you end up in a bowl of miso soup.',
+      },
+      {
+        title:'Get to the chef',
+        image:'/tofu-revenge-chef.webp',
+        alt:'The angry chef raising both knives as the tofu nears the end of the table',
+        text:'The closer you get, the bigger and angrier he looks. Make it to the end of the table and the tofu takes its revenge.',
+      },
+      {
+        title:'Play it on your phone',
+        image:'/tofu-revenge-phone.webp',
+        alt:'Three phone screens showing the menu, a dodge and the chef up close',
+        text:'The same game fits a phone screen. Swipe sideways to slide and swipe up to jump. On a computer, use the arrow keys or A, D and W.',
+      },
+    ],
+  },
+  {
     name:'Timerly', slug:'timerly', year:'2026', category:'Exam practice timer',
     repo:'Timerly', live:'https://timerly-chi.vercel.app/',
     stack:'React · Vite · Tailwind CSS · Framer Motion',
@@ -150,7 +187,7 @@ export const reportSteps = [
    text: 'Residents use their report code to revisit the original description and photo, then check whether the report has been received, is in progress or has been resolved.'},
 ]
 
-const mockups = ['unvibe','laporwarga','parkir-bang','lektura','timerly']
+const mockups = ['unvibe','laporwarga','parkir-bang','lektura','tofu-revenge','timerly']
 /** Laptop photo for project cards. A project added later in Sanity falls back to its cover. */
 export const cardImage = ({slug,cover}:Project) =>
   slug && mockups.includes(slug) ? '/mockups/'+slug+'.webp' : cover || '/'+slug+'.webp'
