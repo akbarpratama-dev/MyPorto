@@ -149,3 +149,8 @@ export const reportSteps = [
   {title: 'Follow the response', image: '/lapor-status.webp', alt: 'A fallen tree report with a photo and progress tracker',
    text: 'Residents use their report code to revisit the original description and photo, then check whether the report has been received, is in progress or has been resolved.'},
 ]
+
+const mockups = ['unvibe','laporwarga','parkir-bang','lektura','timerly']
+/** Laptop photo for project cards. A project added later in Sanity falls back to its cover. */
+export const cardImage = ({slug,cover}:Project) =>
+  slug && mockups.includes(slug) ? '/mockups/'+slug+'.webp' : cover || '/'+slug+'.webp'

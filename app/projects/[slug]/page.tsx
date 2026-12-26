@@ -3,7 +3,7 @@ import {notFound} from 'next/navigation'
 import {ProjectLink} from '../../ProjectTransition'
 import Nav from '../../Nav'
 import Bird from '../../Bird'
-import {reportSteps} from '../../projectData'
+import {cardImage, reportSteps} from '../../projectData'
 import {getProjects} from '../../sanityContent'
 import CaseMotion from './CaseMotion'
 import './case.css'
@@ -74,7 +74,7 @@ export default async function ProjectPage({params}:{params:Promise<{slug:string}
       <section className="more-cases">
         <h2>More projects</h2>
         {projects.filter(item=>item!==project).map(item=>{
-          const preview = <><img src={item.cover || '/'+item.name.toLowerCase()+'.webp'} alt=""/>{item.name} <Arrow/></>
+          const preview = <><img src={cardImage(item)} alt="" loading="lazy"/>{item.name} <Arrow/></>
           return item.slug
             ? <ProjectLink key={item.slug} slug={item.slug} title={item.name} className="case-link">{preview}</ProjectLink>
             : <a key={item.name} href={'/#'+item.name.toLowerCase()}>{preview}</a>

@@ -49,7 +49,7 @@
 @media(max-width:1023px) {.case-study .more-cases {grid-template-columns:1fr 1fr}}
 .more-cases h2 {grid-column:1/-1;text-align:center}
 .more-cases a {font:24px 'Architects Daughter',cursive}
-.more-cases img {aspect-ratio:1.75;object-fit:cover;margin-bottom:12px}
+.more-cases img {aspect-ratio:1;object-fit:cover;margin-bottom:12px}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
   .case-study figure a:hover,.case-study .more-cases a:hover {transform:translateY(-6px)}
 }

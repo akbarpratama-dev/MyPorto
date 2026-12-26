@@ -2,6 +2,7 @@ import Arrow from '../Arrow'
 import Nav from '../Nav'
 import Bird from '../Bird'
 import {getProjects} from '../sanityContent'
+import {cardImage} from '../projectData'
 import {ProjectLink} from '../ProjectTransition'
 import HangingCards from './HangingCards'
 import '../projects.css'
@@ -23,7 +24,7 @@ export default async function ProjectsPage() {
           <div className="hanging" data-tilt={index%2 ? 1 : -1}>
             <ProjectLink className="paper-print" slug={project.slug} title={project.name}>
               <div className="print-window">
-                <img src={project.cover || '/'+project.slug+'.webp'} alt={project.alt} draggable={false}/>
+                <img src={cardImage(project)} alt={project.alt} draggable={false}/>
               </div>
               <div className="caption"><span>{String(index+1).padStart(2,'0')}</span>{project.category}</div>
               <h2>{project.name}</h2>

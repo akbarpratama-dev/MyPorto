@@ -16,7 +16,9 @@
 .gallery .print-window {aspect-ratio:1;display:grid;place-items:center;padding:6%;background:var(--secondary)}
 .gallery li:nth-child(3n+2) .print-window {background:#e9c39a}
 .gallery li:nth-child(3n) .print-window {background:var(--rust)}
-.gallery .print-window img {height:auto;border-radius:4px;box-shadow:0 12px 24px #30282040}
+.gallery .print-window:has(img[src^="/mockups/"]) {padding:0}
+.gallery .print-window img[src^="/mockups/"] {height:100%;border-radius:0;box-shadow:none}
+.gallery .print-window img:not([src^="/mockups/"]) {height:auto;border-radius:4px;box-shadow:0 12px 24px #30282040}
 .gallery-cards h2 {font-size:clamp(22px,2vw,28px);font-weight:500;letter-spacing:-.04em;line-height:1.2;margin-top:4px}
 .gallery-contact {max-width:720px;margin:clamp(96px,11vw,160px) auto 0;padding:clamp(32px,5vw,64px) 24px;background:var(--sheet);border-radius:4px;text-align:center;box-shadow:0 14px 28px #3028201c}
 .gallery-contact h2 {font-size:clamp(32px,4.4vw,56px);font-weight:500;letter-spacing:-.05em;line-height:1.08}
