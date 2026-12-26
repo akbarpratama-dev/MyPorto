@@ -2,11 +2,89 @@ export type Step = {title:string; image:string; alt:string; text:string}
 export type Project = {
   name:string; category:string; repo?:string; stack:string; result:string; alt:string
   slug?:string; live?:string; video?:string; cover?:string
+  /** Shows the whole 16:9 video on the project page, without the parallax crop. */
+  fullFrame?:boolean
+  /** Last section of the project page, after the steps. */
+  closing?:{title:string; text:string}
+  /** Shown first. The about text then becomes the solution. */
+  problem?:string
   about?:string; contribution?:string; stepsHeading?:string; year?:string; presentedAt?:string; steps?:Step[]
 }
 export const projects:Project[] = [
+  {
+    name:'Unvibe', slug:'unvibe', year:'2026', category:'Code learning platform',
+    live:'https://unvibe-zeta.vercel.app/',
+    stack:'Next.js · React · TypeScript · Tailwind CSS',
+    video:'/unvibe.mp4', cover:'/unvibe.webp', fullFrame:true,
+    alt:'Unvibe landing page with an illustrated student at a laptop',
+    result:'Learn to code from a project you have already made.',
+    problem:'AI has made it easier than ever to build a web app, but not everyone who builds one understands what they made or how it works. I saw this with my own classmates. From our first semester to the fifth, many of them still could not code on their own, because they turned to vibe coding for every assignment and everything they built.',
+    about:'I built Unvibe so you can learn to code from a project you have already made, whether or not AI wrote it. It reads your project, picks out the ideas that hold it together, and turns them into short lessons. When the code is your own, you have a reason to stay curious, and you come away understanding what you made.',
+    contribution:'I designed and built the web experience from the landing page to the learning flow. Each lesson follows the same order: predict, explain, then prove it on new code. The answer stays hidden until you have made your own guess.',
+    stepsHeading:'How it works',
+    steps:[
+      {
+        title:'Import a project',
+        image:'/unvibe-import.webp',
+        alt:'Unvibe import step listing three ideas found in the sample repository',
+        text:'Start with a project you have already made, with or without AI. Unvibe shows which files it read and picks the ideas that hold the app together, with one marked as the place to start.',
+      },
+      {
+        title:'Predict before the answer',
+        image:'/unvibe-predict.webp',
+        alt:'A question about a deleted line of timer code, with the answer Two selected',
+        text:'You read a few lines and guess what happens if line 14 is deleted. The explanation comes after you choose, and it responds to the answer you picked.',
+      },
+      {
+        title:'Explain it yourself',
+        image:'/unvibe-explain.webp',
+        alt:'A written explanation of line 14 with three points marked as covered',
+        text:'Next you say why the line is needed. The feedback shows which parts your explanation covers: what the line does, when it runs, and what goes wrong without it.',
+      },
+      {
+        title:'Prove it on new code',
+        image:'/unvibe-prove.webp',
+        alt:'A new code sample with the correct cleanup line selected',
+        text:'The last question uses the same idea in a different file. Choosing the right line there shows that you understood the idea and did not just remember the first answer.',
+      },
+    ],
+    closing:{
+      title:'Where it stands now',
+      text:'This version of Unvibe is a prototype. Running an AI model for every visitor costs more than my current budget allows, so the live demo uses a sample project and replies written in advance.',
+    },
+  },
   {name:'LaporWarga', slug:'laporwarga', year:'2026', presentedAt:'UII Informatics Expo', category:'Civic reporting', repo:'LaporWarga', stack:'PHP · MySQL · Docker',
    result:'Residents can report local issues and track their status.', alt:'LaporWarga homepage with reporting and tracking options', video:'/laporwarga.webm'},
+  {
+    name:'Parkir, Bang!', slug:'parkir-bang', year:'2026', category:'CSS learning game',
+    live:'https://parkir-bang.vercel.app/',
+    stack:'React · TypeScript · Vite · dnd kit',
+    cover:'/parkir-bang.webp', alt:'Parkir, Bang! level 12 with six motorbikes and a CSS code panel',
+    result:'A browser game that teaches CSS Flexbox by parking motorbikes.',
+    about:'Flexbox is easier to learn when you can see things move. In Parkir, Bang! the parking lot is a flex container and the motorbikes are its items. Pick the right CSS and every bike rides to its spot. The game has 18 levels, and its text is in Indonesian.',
+    contribution:'I built the game with React and TypeScript, including the drag-and-drop code editor, the levels, and the way the bikes ride to their places. Pak Darto, the parking attendant, gives hints and explains what each answer does.',
+    stepsHeading:'How to play',
+    steps:[
+      {
+        title:'Complete the CSS',
+        image:'/parkir-bang-pick.webp',
+        alt:'Level 1 with the value flex-end placed in the justify-content line',
+        text:'Each level marks where the bikes should go. Drag a property or value into the code, or tap a block and then its slot.',
+      },
+      {
+        title:'Hit the gas',
+        image:'/parkir-bang-parked.webp',
+        alt:'The red motorbike parked in its target spot with a green check mark',
+        text:'Press “Gas, Bang!” and the bikes follow your code. When they park correctly, Pak Darto explains why it worked. When they do not, you can see where your CSS sent them.',
+      },
+      {
+        title:'Look it up when you are stuck',
+        image:'/parkir-bang-guide.webp',
+        alt:'In-game guide listing Flexbox properties and values with small diagrams',
+        text:'The in-game guide shows the properties and values for the level with small diagrams. Later levels combine several of them and add new missions along the way.',
+      },
+    ],
+  },
   {
     name:'Lektura', slug:'lektura', category:'Academic AI Assistant',
     year:'2025–2026',

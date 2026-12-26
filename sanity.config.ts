@@ -49,7 +49,7 @@ const journey = defineType({
   ],
 })
 
-const laporwarga = projects[0]
+const laporwarga = projects.find(item=>item.slug==='laporwarga')!
 
 export const config = defineConfig({
   name:'portfolio', title:'Akbar Portfolio', basePath:'/studio',

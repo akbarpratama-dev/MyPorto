@@ -106,3 +106,5 @@ Tambahkan loader singkat setelah semua halaman bisa dinavigasi. Cek urutan reloa
 | Revisi 1D | Preview lokal | Jalur pesawat, sertifikat, proses horizontal, hover, surat lipat, stiker dan kepakan burung. | Cek posisi akhir pesawat, scroll dua arah, reduced motion dan navigasi sentuh. |
 | Revisi Home | Preview lokal | Hero tanpa paragraf tambahan, How I Work disembunyikan, label teknologi per kemampuan. | Periksa hover, fokus, tap, dan reduced motion. |
 | What I Can Do | Revisi | Lima baris tanpa accordion, tag tambahan dan oranye aksen. | Cek teks dan tag di desktop dan mobile. |
+| Unvibe | Preview lokal | Proyek pertama di Home dan halaman `/projects/unvibe` dengan video berulang 16:9. Timerly pindah ke halaman Projects. | Sumber video ada di `~/Projects/unvibe-loop-video`. |
+| Parkir, Bang! | Preview lokal | Proyek ketiga di Home (Home kini menampilkan empat proyek) dan halaman `/projects/parkir-bang`. | Menunggu review Akbar. |

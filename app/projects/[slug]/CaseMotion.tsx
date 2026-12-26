@@ -38,7 +38,7 @@ export default function CaseMotion(){
         })
       })
       const cover = video ?? document.querySelector('.case-cover img')
-      if(cover) gsap.fromTo(cover,{yPercent:-3,scale:1.07},{yPercent:3,ease:'none',
+      if(cover && !cover.closest('.full-frame')) gsap.fromTo(cover,{yPercent:-3,scale:1.07},{yPercent:3,ease:'none',
         scrollTrigger:{trigger:cover.parentElement,start:'top bottom',end:'bottom top',scrub:.45}})
       const refresh = ()=>ScrollTrigger.refresh()
       const images = document.querySelectorAll<HTMLImageElement>('.case-study img')

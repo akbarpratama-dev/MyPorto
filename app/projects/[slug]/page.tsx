@@ -36,12 +36,16 @@ export default async function ProjectPage({params}:{params:Promise<{slug:string}
         <div><dt>Year</dt><dd>{project.year || '—'}</dd></div>
         <div><dt>Stack</dt><dd>{project.stack}</dd></div>
       </dl>
-      <div className={project.video ? "case-film" : "case-cover"}>
+      <div className={project.video ? "case-film"+(project.fullFrame ? " full-frame" : "") : "case-cover"}>
         {project.video ? <video muted playsInline loop preload="metadata" poster={cover}
           src={project.video} aria-label={project.name+' walkthrough'}/> : cover && <img src={cover} alt={project.alt}/>}
       </div>
+      {project.problem && <section>
+        <h2>The problem</h2>
+        <p>{project.problem}</p>
+      </section>}
       <section>
-        <h2>About the project</h2>
+        <h2>{project.problem ? 'The solution' : 'About the project'}</h2>
         <p>{project.about || (slug === 'laporwarga' ? 'When a tree falls across a street, residents need a way to report it and find out what happens next. LaporWarga connects each report to a status tracker, so residents and staff can follow the same issue from submission to resolution.' : project.result)}</p>
         {project.live && <a className="primary case-demo" href={project.live}>Open live demo <Arrow/></a>}
         {project.repo && <a className="primary" href={'https://github.com/akbarpratama-dev/'+project.repo}>View on GitHub <Arrow/></a>}
@@ -63,6 +67,10 @@ export default async function ProjectPage({params}:{params:Promise<{slug:string}
           </figcaption>
         </figure>
       )}
+      {project.closing && <section>
+        <h2>{project.closing.title}</h2>
+        <p>{project.closing.text}</p>
+      </section>}
       <section className="more-cases">
         <h2>More projects</h2>
         {projects.filter(item=>item!==project).map(item=>{

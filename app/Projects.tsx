@@ -17,25 +17,28 @@ import {ProjectLink} from './ProjectTransition'
 
 export default function Projects({projects}:{projects:Project[]}){
   const root=useRef<HTMLElement>(null)
-  const preview = useRef<HTMLVideoElement>(null)
-  const [videoError, setVideoError] = useState(false)
+  const [failedVideos, setFailedVideos] = useState<string[]>([])
 
   useEffect(() => {
-    const video = preview.current
-    if (!video) return
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && entry.intersectionRatio >= .25) {
-        void video.play().catch(() => {
-          // Some browser settings block autoplay. Keep the poster visible.
-        })
-      } else {
-        video.pause()
+    // With reduced motion the posters stay still.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const videos = Array.from(root.current!.querySelectorAll('video'))
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const video = entry.target as HTMLVideoElement
+        if (entry.isIntersecting && entry.intersectionRatio >= .25) {
+          void video.play().catch(() => {
+            // Some browser settings block autoplay. Keep the poster visible.
+          })
+        } else {
+          video.pause()
+        }
       }
     }, {threshold: .25})
-    observer.observe(video)
+    videos.forEach(video => observer.observe(video))
     return () => {
       observer.disconnect()
-      video.pause()
+      videos.forEach(video => video.pause())
     }
   }, [])
 
@@ -100,7 +103,7 @@ export default function Projects({projects}:{projects:Project[]}){
   return <section ref={root} id="projects" tabIndex={-1} aria-labelledby="projects-heading">
     <h2 id="projects-heading">Selected projects</h2>
     <p className="pull-hint">Pull a photo sideways <Arrow to="down"/></p>
-    {projects.slice(0,3).map((project,index)=>{
+    {projects.slice(0,4).map((project,index)=>{
       const id=project.slug || project.name.toLowerCase()
       const cover=project.cover || '/'+id+'.webp'
       const Print = project.slug ? ProjectLink : 'div'
@@ -112,10 +115,10 @@ export default function Projects({projects}:{projects:Project[]}){
         <div className="hanging" data-tilt={index===1?1:-1}>
           <Print className="paper-print" slug={project.slug} title={project.name}>
             <div className="print-window">
-              {project.video && !videoError
-                ? <video ref={preview} src={project.video} poster={cover}
-                    preload="none" muted playsInline aria-label="LaporWarga walkthrough"
-                    onError={() => setVideoError(true)}/>
+              {project.video && !failedVideos.includes(id)
+                ? <video src={project.video} poster={cover}
+                    preload="none" muted loop playsInline aria-label={project.name+' walkthrough'}
+                    onError={() => setFailedVideos(failed => [...failed, id])}/>
                 : <img src={cover} alt={project.alt} draggable={false} loading="lazy"/>
               }
             </div>
