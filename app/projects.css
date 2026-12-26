@@ -10,11 +10,10 @@ html.lenis, html:has(.lenis) {scroll-behavior:auto}
   line-height:1.05;
   font-weight:500;
 }
-.pull-hint,.caption,.project-info p {
+.caption,.project-info p {
   font:400 14px/1.5 var(--font-geist-mono),monospace;
   color:#60594f;
 }
-.pull-hint {text-align:center;margin-top:14px}
 #projects article {
   display:grid;
   grid-template-columns:55% 39%;
@@ -81,7 +80,6 @@ html.lenis, html:has(.lenis) {scroll-behavior:auto}
   .project-info .flex {gap:14px}
 }
 @media(prefers-reduced-motion:reduce) {
-  .pull-hint {display:none}
   .hanging {cursor:auto;touch-action:auto}
   .print-window img,.print-window video {object-fit:contain}
 }

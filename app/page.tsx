@@ -66,8 +66,8 @@ export default async function Home() {
         </div>
 
         <h1>
-          <span className="hero-ink">I build web<br className="small"/> apps<br/> for real</span>{' '}
-          <span className="hero-dots"><em>workflows.</em></span>
+          <span className="hero-ink">I turn curious<br/> ideas into</span>{' '}
+          <span className="hero-dots"><em>real things.</em></span>
         </h1>
         <div className="flight" aria-hidden="true">
           <svg viewBox="0 0 190 100"><path d="M2 93 Q105 90 102 51 C98 17 56 63 99 67 Q136 72 171 12" fill="none" stroke="currentColor" strokeDasharray="5 5" strokeWidth="1.6"/></svg>

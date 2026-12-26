@@ -44,7 +44,7 @@ export default function Nav({detail = false, index = false} = {}) {
 
   return <header>
     <a className="brand" href="/#home" onClick={navigate}><i aria-hidden="true"/>Akbar Pratama</a>
-    <a href={index ? '/#home' : '/#projects'} className="contact" onClick={navigate}>{index ? 'Back to home' : detail ? 'Back to projects' : 'View my projects'}</a>
+    <a href={index ? '/#home' : '/#projects'} className="contact" onClick={navigate}>{index ? 'Back to home' : detail ? 'Back to projects' : 'Explore my work'}</a>
     <button type="button" popoverTarget="menu" className="menu" aria-label="Toggle navigation">
       <span className="closed">Menu</span><span className="opened">Close</span><i aria-hidden="true"/>
     </button>

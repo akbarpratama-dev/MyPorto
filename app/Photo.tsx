@@ -34,7 +34,7 @@ export default function Photo(){
   }
   function show(){setOpen(true)}
   return <div className="album">
-    <div className="hint">Pull my photo for more <span>↴</span></div>
+    <div className="hint">Psst... pull my photo! <span>↴</span></div>
     <button ref={anchor} className="peel" aria-label="Pick up my photo" aria-haspopup="dialog"
       style={{transform:'translate('+lift[0]+'px,'+lift[1]+'px)',opacity:open?0:undefined}}
       onPointerDown={begin} onPointerMove={e=>{

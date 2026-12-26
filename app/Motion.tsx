@@ -155,7 +155,7 @@ export function JobTag(){
  const ref=useRef<HTMLDivElement>(null)
  useEffect(()=>wireSpring(ref.current!),[])
  return <div className="job-tether" ref={ref}><div className="job-sheet">
-  <small>Hi, I'm Akbar</small>
+  <small>Hey, I'm Akbar!</small>
   <strong>Open to work</strong>
   <span className="job-meta">pull me · say hi</span>
  </div></div>
