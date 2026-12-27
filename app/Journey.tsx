@@ -6,10 +6,10 @@ import type {Memory} from './journeyData'
 import PrintViewer from './PrintViewer'
 import Sticker from './Sticker'
 
-const gemastik=3
 const pages=[['gemastik2','EduMatch mobile interface'],['gemastik3','Survey and recommendations'],['gemastik1','EduMatch project identity']]
 export default function Journey({memories}:{memories:Memory[]}){
  const board=useRef<HTMLDivElement>(null)
+ const gemastik=memories.findIndex(m=>m.key==='3')
  const [selected,select]=useState(0),[page,flip]=useState(0)
  const deck=useRef<HTMLButtonElement>(null)
  const turning=useRef(false)
@@ -88,10 +88,11 @@ export default function Journey({memories}:{memories:Memory[]}){
  },[memories])
  function visual(i:number){
   if(memories[i].image) return <img src={memories[i].image} alt={memories[i].title}/>
-  if(i===0)return <span className="year-art">2018</span>
-  if(i===1)return <img src="/journey/community.jpg" alt="GDGoC UII community gathering in July 2025"/>
-  if(i===2||i===4||i===5)return <img src={i===2?'/journey/hackathon.png':i===4?'/journey/expo.png':'/enteef.png'} alt={memories[i].title} style={{objectFit:i===5?'contain':undefined}}/>
-  if(i===6)return <svg width="60%" height="72%" viewBox="0 0 120 80" role="img" aria-label="A teacher at a whiteboard" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"><rect x="46" y="9" width="66" height="42" rx="3" fill="var(--secondary)"/><path d="M76 52v15m-12 3 12-4 12 4M65 21h31M80 31h16"/><circle cx="29" cy="23" r="9" fill="var(--accent)"/><path d="M15 56V43q0-8 10-8h10l14 8 17-19M22 43v28m12-27v27"/></svg>
+  const key=memories[i].key
+  if(key==='0')return <span className="year-art">2018</span>
+  if(key==='1')return <img src="/journey/community.jpg" alt="GDGoC UII community gathering in July 2025"/>
+  if(key==='2'||key==='5')return <img src={key==='2'?'/journey/hackathon.png':'/enteef.png'} alt={memories[i].title} style={{objectFit:key==='5'?'contain':undefined}}/>
+  if(key==='6')return <svg width="60%" height="72%" viewBox="0 0 120 80" role="img" aria-label="A teacher at a whiteboard" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"><rect x="46" y="9" width="66" height="42" rx="3" fill="var(--secondary)"/><path d="M76 52v15m-12 3 12-4 12 4M65 21h31M80 31h16"/><circle cx="29" cy="23" r="9" fill="var(--accent)"/><path d="M15 56V43q0-8 10-8h10l14 8 17-19M22 43v28m12-27v27"/></svg>
   return <img key={page} className="deck-sheet" src={'/journey/'+pages[page][0]+'.png'} alt={pages[page][1]}/>
  }
  return <section className="chapter journal" id="journey" tabIndex={-1}>
@@ -108,8 +109,8 @@ export default function Journey({memories}:{memories:Memory[]}){
     </div>
    </article>)}
    <Sticker name="book" label="Notebook" x={.78} card={0}/>
-   <Sticker name="gdgoc" label="GDGoC" x={.19} card={1}/>
-   <Sticker name="flag" label="Finish flag" x={.23} card={3}/>
+   <Sticker name="gdgoc" label="GDGoC" x={.81} card={2}/>
+   <Sticker name="flag" label="Finish flag" x={.77} card={4}/>
    <Sticker name="globe" label="Globe" x={.21} card={5}/>
    <span aria-hidden="true" className="journey-dock"/>
   </div>

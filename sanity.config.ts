@@ -2,7 +2,6 @@
 import {defineConfig, defineField, defineType} from 'sanity'
 import {structureTool} from 'sanity/structure'
 import {projects, reportSteps} from './app/projectData'
-import {memories} from './app/journeyData'
 
 const project = defineType({
   name:'portfolioProject', title:'Projects', type:'document',
@@ -76,9 +75,6 @@ export const config = defineConfig({
         year:'2026', presentedAt:'UII Informatics Expo', coverPath:'/laporwarga.webp',
         videoPath:laporwarga.video, order:0,
         steps:reportSteps.map(({image,...step},index)=>({...step, imagePath:image, _key:'step-'+index})),
-      }},
-      {id:'expo-example', title:'Informatics Expo example', schemaType:'journeyEntry', value:{
-        ...memories[4], imagePath:'/journey/expo.png', localKey:'4', order:4,
       }},
     ],
   },

@@ -1,5 +1,5 @@
 import {createClient} from 'next-sanity'
-import {memories, type Memory} from './journeyData'
+import {memories, retiredKeys, type Memory} from './journeyData'
 import {projects, type Project} from './projectData'
 
 const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID
@@ -36,7 +36,10 @@ export async function getMemories() {
       title, year, caption, detail, localKey, "image":coalesce(image.asset->url, imagePath)
     }`,
   )
-  const merged = memories.map((memory,index)=>
-    published.find(item=>item.localKey===String(index)) ?? memory)
-  return [...merged,...published.filter(item=>!memories.some((_,index)=>String(index)===item.localKey))]
+  const merged = memories.map(memory=>{
+    const edited = published.find(item=>item.localKey===memory.key)
+    return edited ? {...edited, key:memory.key} : memory
+  })
+  const known = [...retiredKeys, ...memories.map(memory=>memory.key)]
+  return [...merged,...published.filter(item=>!item.localKey || !known.includes(item.localKey))]
 }
