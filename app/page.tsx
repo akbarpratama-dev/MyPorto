@@ -105,7 +105,7 @@ export default async function Home() {
           </div>
           <Signature/>
         </div>
-        <Receipt>
+        <Receipt projects={projects.slice(0,4).map(({name,category})=>({name,category}))}>
           {contacts.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
         </Receipt>
       </div>

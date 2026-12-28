@@ -1,14 +1,10 @@
 'use client'
 
 import {useEffect, useRef, useState, type PointerEvent, type ReactNode} from 'react'
+import type {Project} from './projectData'
 import './receipt.css'
 
 type Phase = 'idle' | 'printing' | 'printed' | 'torn'
-const projects = [
-  ['LaporWarga', 'Civic reporting platform'],
-  ['Lektura', 'Academic document chatbot'],
-  ['Timerly', 'Timed exam practice'],
-]
 const labels = {
   idle: 'Print my portfolio',
   printing: 'Printing…',
@@ -17,7 +13,7 @@ const labels = {
 }
 const tearDistance = 74
 
-export default function Receipt({children}: {children: ReactNode}) {
+export default function Receipt({projects, children}: {projects: Pick<Project, 'name' | 'category'>[]; children: ReactNode}) {
   const [phase, setPhase] = useState<Phase>('idle')
   const pull = useRef<{id: number; x: number; y: number} | null>(null)
 
@@ -91,9 +87,9 @@ export default function Receipt({children}: {children: ReactNode}) {
           <p>Fullstack Developer<br/>Sleman, Yogyakarta</p>
           <div className="receipt-block">
             <b>SELECTED PROJECTS</b>
-            {projects.map(([name, description], index) =>
+            {projects.map(({name, category}, index) =>
               <p className="receipt-item" key={name}>
-                <span>0{index+1}</span><span><b>{name}</b><br/>{description}</span>
+                <span>0{index+1}</span><span><b>{name}</b><br/>{category}</span>
               </p>)}
           </div>
           <div className="receipt-block">
