@@ -8,6 +8,9 @@ import {getProjects} from '../../sanityContent'
 import CaseMotion from './CaseMotion'
 import './case.css'
 
+/** A blank line in the text starts a new paragraph. */
+const Paragraphs = ({text}:{text:string}) => text.split('\n\n').map(part=><p key={part}>{part}</p>)
+
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}) {
   const {slug} = await params
   const project = (await getProjects()).find(item=>item.slug===slug)
@@ -45,17 +48,17 @@ export default async function ProjectPage({params}:{params:Promise<{slug:string}
       </div>
       {project.problem && <section>
         <h2>The problem</h2>
-        <p>{project.problem}</p>
+        <Paragraphs text={project.problem}/>
       </section>}
       <section>
         <h2>{project.problem ? 'The solution' : 'About the project'}</h2>
-        <p>{project.about || (slug === 'laporwarga' ? 'When a tree falls across a street, residents need a way to report it and find out what happens next. LaporWarga connects each report to a status tracker, so residents and staff can follow the same issue from submission to resolution.' : project.result)}</p>
-        {project.live && <a className="primary case-demo" href={project.live}>Open live demo <Arrow/></a>}
+        <Paragraphs text={project.about || project.result}/>
+        {project.live && <a className="primary case-demo" href={project.live}>Try it live <Arrow/></a>}
         {project.repo && <a className="primary" href={'https://github.com/akbarpratama-dev/'+project.repo}>View on GitHub <Arrow/></a>}
       </section>
       {project.contribution && <section>
         <h2>What I built</h2>
-        <p>{project.contribution}</p>
+        <Paragraphs text={project.contribution}/>
       </section>}
       {steps.length > 0 && <h2>{project.stepsHeading || 'How it works'}</h2>}
       {steps.map((step,index)=>
@@ -66,13 +69,13 @@ export default async function ProjectPage({params}:{params:Promise<{slug:string}
           <figcaption>
             <small>Step 0{index+1}</small>
             <h3>{step.title}</h3>
-            <p>{step.text}</p>
+            <Paragraphs text={step.text}/>
           </figcaption>
         </figure>
       )}
       {project.closing && <section>
         <h2>{project.closing.title}</h2>
-        <p>{project.closing.text}</p>
+        <Paragraphs text={project.closing.text}/>
       </section>}
       <section className="more-cases">
         <h2>More projects</h2>

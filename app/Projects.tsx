@@ -101,7 +101,7 @@ export default function Projects({projects}:{projects:Project[]}){
   },{scope:root})
 
   return <section ref={root} id="projects" tabIndex={-1} aria-labelledby="projects-heading">
-    <h2 id="projects-heading">Selected projects</h2>
+    <h2 id="projects-heading">Things I’ve made</h2>
     {projects.slice(0,4).map((project,index)=>{
       const id=project.slug || project.name.toLowerCase()
       const cover=project.cover || '/'+id+'.webp'
@@ -128,14 +128,14 @@ export default function Projects({projects}:{projects:Project[]}){
           <p>{project.stack}</p>
           <div className="flex flex-wrap gap-5 items-center">
             {project.slug && <ProjectLink slug={project.slug} title={project.name} className="primary">View project <Arrow/></ProjectLink>}
-            {project.live && <a className="primary" href={project.live}>Live demo <Arrow/></a>}
+            {project.live && <a className="primary" href={project.live}>Try it <Arrow/></a>}
             {project.repo && <a className="link" href={'https://github.com/akbarpratama-dev/'+project.repo}>GitHub <Arrow/></a>}
           </div>
         </div>
       </article>
     })}
     <div className="more-projects">
-      <ProjectLink href="/projects" title="Projects" label="More projects" className="primary">More projects <Arrow/></ProjectLink>
+      <ProjectLink href="/projects" title="Projects" label="See more projects" className="primary">See more projects <Arrow/></ProjectLink>
     </div>
   </section>
 }

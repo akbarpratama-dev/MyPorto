@@ -98,10 +98,10 @@ export default function Receipt({projects, children}: {projects: Pick<Project, '
           </div>
           <div className="receipt-links" inert={phase !== 'torn'}>{children}</div>
           <div className="receipt-barcode" aria-hidden="true"/>
-          <p>Thanks for visiting!</p>
+          <p>A little about me, to take home.<br/>Thanks for stopping by!</p>
         </div>
       </div>
-      {phase === 'printed' && <span className="tear-hint">↓ Pull down to tear</span>}
+      {phase === 'printed' && <span className="tear-hint">↓ Pull down to tear the receipt</span>}
       </div>
     </div>
   </div>

@@ -24,11 +24,11 @@ export default function Toolbox(){
   },[play])
 
   return <section id="skills" tabIndex={-1}>
-    <h2>My toolbox</h2>
+    <h2>What’s in my toolbox</h2>
     <div className="tools-bar">
-      <p>{play?'Drag, toss, or double-click a skill.':'Tools and technologies I work with.'}</p>
+      <p>{play?'Drag, toss, or double-click. Go ahead, make a mess!':'Some of the tools and technologies I usually use.'}</p>
       <button className="link" aria-controls="skills-list" onClick={()=>setPlay(!play)}>
-        {play?'Show list':'Show playground'}
+        {play?'List mode':'Play mode'}
       </button>
     </div>
     <ul ref={box} id="skills-list" className={play?'arena':'inventory'}>

@@ -18,13 +18,13 @@ export default function Activity(){
     return ()=>abort.abort()
   },[])
   return <section className="chapter activity" id="activity" tabIndex={-1}>
-    <h2>GitHub activity</h2>
+    <h2>My coding trail</h2>
     <div className="skyline">
       {days.length
         // Tanpa data, komponennya mengarang setahun contoh, jadi hanya dipasang setelah data asli ada
         ?<ContributionSkyline data={days} palette={palette}/>
         :<div className="calendar">{failed?'Calendar unavailable':'Loading contributions…'}</div>}
-      <a className="link" href="https://github.com/akbarpratama-dev">View GitHub <Arrow/></a>
+      <a className="link" href="https://github.com/akbarpratama-dev">Visit GitHub <Arrow/></a>
     </div>
   </section>
 }

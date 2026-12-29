@@ -16,8 +16,8 @@ export default async function ProjectsPage() {
     <Nav detail index/>
     <main className="gallery">
       <div className="gallery-intro">
-        <span>Selected projects<i aria-hidden="true"/></span>
-        <h1>My work</h1>
+        <span>Made out of curiosity<i aria-hidden="true"/></span>
+        <h1>Things I’ve made</h1>
       </div>
       <HangingCards>
         {projects.map((project,index)=><li key={project.slug}>
@@ -33,10 +33,10 @@ export default async function ProjectsPage() {
         </li>)}
       </HangingCards>
       <section className="gallery-contact">
-        <h2>Looking for a web developer?</h2>
-        <p>I’m open to roles where I can contribute to a team and ship software people use.</p>
+        <h2>Maybe we could make something together?</h2>
+        <p>I’d like to work with a team, learn from other developers, and build something useful.</p>
         <div>
-          <a className="primary" href="mailto:m.akbar.pratama.h@gmail.com">Email me <Arrow/></a>
+          <a className="primary" href="mailto:m.akbar.pratama.h@gmail.com">Send an email <Arrow/></a>
           <a className="link" href="https://github.com/akbarpratama-dev">GitHub <Arrow/></a>
         </div>
       </section>

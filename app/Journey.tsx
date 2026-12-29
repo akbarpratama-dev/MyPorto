@@ -96,7 +96,7 @@ export default function Journey({memories}:{memories:Memory[]}){
   return <img key={page} className="deck-sheet" src={'/journey/'+pages[page][0]+'.png'} alt={pages[page][1]}/>
  }
  return <section className="chapter journal" id="journey" tabIndex={-1}>
-  <h2>My journey</h2>
+  <h2>My journey so far</h2>
   <div ref={board} className="journal-board sticker-surface">
    <svg className="route" aria-hidden="true"><defs><mask id="flight-ink" maskUnits="userSpaceOnUse" x="-5%" y="-5%" width="110%" height="110%"><path className="reveal-route" stroke="white" strokeWidth="7" fill="none"/></mask></defs><path className="trail" mask="url(#flight-ink)"/></svg>
    <svg className="plane" viewBox="0 0 54 42" aria-hidden="true"><path d="M2 2 52 21 2 40 12 21Z M12 21 52 21 17 29 2 40" stroke="#40392f" fill="#fff" strokeWidth="1.6"/></svg>
@@ -114,7 +114,7 @@ export default function Journey({memories}:{memories:Memory[]}){
    <Sticker name="globe" label="Globe" x={.21} card={5}/>
    <span aria-hidden="true" className="journey-dock"/>
   </div>
-  <details className="credentials"><summary>Learning credentials</summary><a href="https://www.dicoding.com/certificates/KEXL1V1LMXG2">JavaScript fundamentals · 2024 <Arrow/></a><a href="https://www.dicoding.com/certificates/72ZDKG50LPYW">Back-end development · 2026 <Arrow/></a></details>
+  <details className="credentials"><summary>A few things I’ve learned</summary><a href="https://www.dicoding.com/certificates/KEXL1V1LMXG2">JavaScript fundamentals · 2024 <Arrow/></a><a href="https://www.dicoding.com/certificates/72ZDKG50LPYW">Back-end development · 2026 <Arrow/></a></details>
   {lifted!==null&&board.current&&<PrintViewer portrait origin={board.current.querySelectorAll<HTMLElement>('.journey-print')[selected]} label={memories[selected].title}
    front={<><div className="journal-image">{visual(selected)}</div><strong>{memories[selected].title}</strong></>}
    back={<><small>{memories[selected].year}</small><h3>{memories[selected].title}</h3><p>{memories[selected].detail}</p></>}

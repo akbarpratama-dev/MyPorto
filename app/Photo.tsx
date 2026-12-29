@@ -3,7 +3,7 @@ import PrintViewer from './PrintViewer'
 import {useEffect,useRef,useState, type PointerEvent} from 'react'
 
 function Front(){
-  return <figure><div className="portrait"><img src="/akbar.webp" width="814" height="1100" alt="Akbar Pratama" draggable={false}/></div><figcaption>That’s me!</figcaption></figure>
+  return <figure><div className="portrait"><img src="/akbar.webp" width="814" height="1100" alt="Akbar Pratama" draggable={false}/></div><figcaption>Yep, that’s me!</figcaption></figure>
 }
 export default function Photo(){
   const anchor=useRef<HTMLButtonElement>(null)
@@ -34,7 +34,7 @@ export default function Photo(){
   }
   function show(){setOpen(true)}
   return <div className="album">
-    <div className="hint">Psst... pull my photo! <span>↴</span></div>
+    <div className="hint">Psst… pull my photo! <span>↴</span></div>
     <button ref={anchor} className="peel" aria-label="Pick up my photo" aria-haspopup="dialog"
       style={{transform:'translate('+lift[0]+'px,'+lift[1]+'px)',opacity:open?0:undefined}}
       onPointerDown={begin} onPointerMove={e=>{
@@ -43,6 +43,6 @@ export default function Photo(){
       }} onLostPointerCapture={()=>{pull([0,0])}}
       onPointerUp={show} onClick={show}><Front/></button>
     {open&&anchor.current&&<PrintViewer portrait origin={anchor.current} label="About Akbar" front={<Front/>} onDismiss={()=>setOpen(false)}
-      back={<><strong>Muhammad Akbar Pratama Hantoro</strong><small>Born in</small><p>Yogyakarta, Indonesia<br/>July 22, 2005</p><small>Now living in</small><p>Sleman, Yogyakarta</p><i>Akbar ✧</i></>}/>}
+      back={<><strong>Muhammad Akbar Pratama Hantoro</strong><small>Born in</small><p>Yogyakarta, Indonesia<br/>July 22, 2005</p><small>Living in</small><p>Sleman, Yogyakarta</p><i>Akbar ✧</i></>}/>}
   </div>
 }

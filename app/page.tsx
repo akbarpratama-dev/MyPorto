@@ -66,8 +66,8 @@ export default async function Home() {
         </div>
 
         <h1>
-          <span className="hero-ink">I turn curious<br/> ideas into</span>{' '}
-          <span className="hero-dots"><em>real things.</em></span>
+          <span className="hero-ink">I find out how<br/> things work, then</span>{' '}
+          <span className="hero-dots"><em>build my own.</em></span>
         </h1>
         <div className="flight" aria-hidden="true">
           <svg viewBox="0 0 190 100"><path d="M2 93 Q105 90 102 51 C98 17 56 63 99 67 Q136 72 171 12" fill="none" stroke="currentColor" strokeDasharray="5 5" strokeWidth="1.6"/></svg>
@@ -77,9 +77,9 @@ export default async function Home() {
       <section className="intro sticker-surface" id="about" tabIndex={-1}>
         <Photo/>
         <div>
-          <h2>Hey, nice to meet you!</h2>
-          <ScrollRevealText text="I’m Akbar, an Informatics student and web developer. I enjoy exploring new technologies and learning how other developers approach the same problem."/>
-          <ScrollRevealText text="I’m looking for a role where I can contribute to a team, learn from code reviews, and get better at shipping software people use."/>
+          <h2>A little about the person behind this website</h2>
+          <ScrollRevealText text="I’m Akbar, an Informatics student who likes designing and building web apps. Curiosity has led me to try a lot of things: web development, AI, automation, even making games. I also like seeing how other developers solve the same problem in a different way."/>
+          <ScrollRevealText text="Right now I want more experience working with a team of developers. I want to learn from how they write and review code, and help build software people really use."/>
         </div>
         <Sticker name="coding" label="Coding" x={.14}/>
       </section>
@@ -93,7 +93,7 @@ export default async function Home() {
       <Letter/>
       <div className="contact-row">
         <div className="contact-details">
-          <h2>Get in touch</h2>
+          <h2>Let’s meet</h2>
           <div className="footer-links">
             {[
               contacts[1], contacts[2],

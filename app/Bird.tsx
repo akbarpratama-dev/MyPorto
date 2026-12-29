@@ -283,6 +283,6 @@ export default function Bird(){
       feed.current(innerWidth/2,Math.max(125,r.top-64))
     }}>Feed the bird</button>
     <output>{score} caught</output>
-    <button className="link" onClick={()=>pause(!paused)}>{paused?'Resume bird':'Pause bird'}</button>
+    <button className="link" onClick={()=>pause(!paused)}>{paused?'Wake the bird':'Let the bird rest'}</button>
   </div>
 }

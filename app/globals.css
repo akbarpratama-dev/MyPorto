@@ -187,7 +187,7 @@ h1 .hero-dots em {
   to {opacity:var(--solid,1);transform:none}
 }
 @keyframes dots-fallback {from{opacity:0} to{opacity:1}}
-@media(max-width:767px){.hero{padding-top:190px}}
+@media(max-width:767px){.hero{padding-top:190px}.hero-ink{text-wrap:balance}.hero-ink br{display:none}}
 
 
  .identity-writing {display:block;width:10.8em;overflow:visible}

@@ -20,6 +20,7 @@
 .case-study :is(h1,h2,h3) {font-weight:550;letter-spacing:-.06em;line-height:1.05}
 .case-study h1 {font-size:min(15vw,148px);margin:16px 0 24px}
 .case-study p {font-size:clamp(17px,1.5vw,21px);line-height:1.55;color:var(--muted)}
+.case-study p + p {margin-top:1em}
 .case-intro p {max-width:550px;margin:auto;font:16px/1.6 var(--font-geist-mono),monospace}
 .case-study dl {display:grid;grid-template-columns:1fr .65fr 1.55fr;gap:12px;margin:48px 0 24px}
 .case-study dl div {background:var(--sheet);padding:20px;border-radius:4px}

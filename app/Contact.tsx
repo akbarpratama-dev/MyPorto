@@ -26,12 +26,12 @@ export function Letter(){
   },{scope:ref})
   return <div className="mail" ref={ref}>
     <div className="paper-letter">
-      <div className="fold-top"><span data-ink="">Hey there,</span></div>
+      <div className="fold-top"><span data-ink="">Hey, thanks for stopping by!</span></div>
       <div className="fold-center">
-        <p data-ink="">I’m looking for an internship or a junior developer role.</p>
-        <p data-ink="">If you think I’d be a good fit for your team, I’d love to hear from you.</p>
+        <p data-ink="">I’m open to internships and junior developer roles.</p>
+        <p data-ink="">If you have an interesting project, a chance to work together, or just want to chat about tech, feel free to get in touch.</p>
       </div>
-      <div className="fold-bottom"><span data-ink="">— Akbar</span></div>
+      <div className="fold-bottom"><span data-ink="">See you!<br/>Akbar</span></div>
     </div>
   </div>
 }

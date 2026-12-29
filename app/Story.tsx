@@ -27,15 +27,15 @@ export function ScrollRevealText({text}:{text:string}){
 
 const capabilities=[
   {name:'Frontend Development', focus:'Build', tools:['React', 'JavaScript', 'Tailwind CSS', 'Bootstrap', 'Framer Motion', 'HTML', 'CSS'],
-   text:'I build responsive interfaces that work across screen sizes.'},
-  {name:'Backend Development', focus:'Develop', tools:['Laravel', 'Node.js', 'PHP', 'MySQL', 'Supabase', 'Docker'],
-   text:'I build APIs and databases that keep apps running.'},
+   text:'I build responsive, interactive web interfaces that are comfortable to use on any screen size.'},
+  {name:'Backend Development', focus:'Connect', tools:['Laravel', 'Node.js', 'PHP', 'MySQL', 'Supabase', 'Docker'],
+   text:'I develop APIs, manage databases, and connect the parts of an app so they work together.'},
   {name:'UI/UX Design', focus:'Design', tools:['Figma', 'Canva', 'Illustrator', 'Photoshop'],
-   text:'I turn user flows into wireframes and interactive prototypes.'},
-  {name:'Workflow Automation', focus:'Automate', tools:['n8n', 'JavaScript', 'REST APIs', 'Supabase'],
-   text:'I connect apps to automate repetitive tasks.'},
-  {name:'Game Development', focus:'Explore', tools:['Unity', 'JavaScript', 'Matter.js'],
-   text:'I prototype game mechanics and experiment with physics.'},
+   text:'I design how an app flows and looks, starting with simple wireframes and ending with a prototype you can try.'},
+  {name:'Workflow Automation', focus:'Simplify', tools:['n8n', 'JavaScript', 'REST APIs', 'Supabase'],
+   text:'If a job has to be done over and over, I like finding a way to make it run on its own.'},
+  {name:'Game Development', focus:'Experiment', tools:['Unity', 'JavaScript', 'Matter.js'],
+   text:'I like playing with game mechanics, physics, and ideas that sound a little strange until you can play them.'},
 ]
 const process=[
   ['Understand','Who will use it?','I start with the task and find out where people get stuck.','?'],
@@ -48,7 +48,7 @@ export {default as Journey} from './Journey'
 
 export function Capabilities(){
   return <section className="chapter abilities" id="capabilities" tabIndex={-1}>
-    <h2>What I can do</h2>
+    <h2>What can I help with?</h2>
     {capabilities.map(({name,text,focus,tools},i)=><article key={name}>
       <small>0{i+1}</small>
       <div className="service-name">
