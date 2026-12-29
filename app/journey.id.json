@@ -1,0 +1,39 @@
+{
+  "0": {
+    "title": "Pertama kali berkenalan dengan HTML & CSS",
+    "caption": "Awal mula saya belajar ngoding.",
+    "detail": "Saya mulai belajar ngoding saat SMP. Salah satu proyek awal saya adalah halaman login Wi-Fi sekolah yang saya buat untuk tugas akhir mata pelajaran Informatika."
+  },
+  "dicoding": {
+    "title": "Enam kemenangan di kompetisi Dicoding",
+    "caption": "Kompetisi game AR",
+    "detail": "Di tahun terakhir SMP, saya mengikuti kompetisi game AR dari Dicoding dan berhasil memenangkannya enam kali berturut-turut."
+  },
+  "1": {
+    "title": "Menjadi bagian dari GDGoC UII",
+    "caption": "Core Team · Creative Staff",
+    "detail": "Saat memasuki semester pertama di Universitas Islam Indonesia, saya bergabung dengan tim kreatif GDGoC UII. Di sini, saya mendapat pengalaman bekerja dalam komunitas teknologi. Foto ini diambil saat acara Road to UII #3 pada Juli 2025."
+  },
+  "2": {
+    "title": "Mencoba dunia startup melalui hackathon",
+    "caption": "IT Centrum Startup Hackathon",
+    "detail": "Bersama tim, saya mencoba mengembangkan sebuah ide bisnis melalui IT Centrum Startup Hackathon. Pengalaman ini memberi saya kesempatan untuk melihat bagaimana sebuah ide dapat dikembangkan menjadi solusi yang memiliki nilai bisnis."
+  },
+  "3": {
+    "title": "Membawa EduMatch ke GEMASTIK",
+    "caption": "Kompetisi bersama tim",
+    "detail": "Bersama tim, saya mengembangkan konsep EduMatch untuk membantu siswa yang masih bingung memilih jurusan kuliah. Kami menggunakan minat dan cara belajar siswa sebagai dasar untuk membantu mereka mengeksplorasi pilihan jurusan."
+  },
+  "5": {
+    "title": "ENTEEF International Hackathon",
+    "caption": "Mempresentasikan EduNomad",
+    "detail": "Pada 20 Mei 2026, saya berkesempatan mempresentasikan EduNomad dalam hackathon internasional ENTEEF yang diselenggarakan oleh Lucian Blaga University of Sibiu, Rumania.",
+    "year": "Mei 2026"
+  },
+  "6": {
+    "title": "Dari mahasiswa menjadi asisten lab",
+    "caption": "PABW · Universitas Islam Indonesia",
+    "detail": "Di semester kelima, saya menjadi asisten lab mata kuliah PABW di Universitas Islam Indonesia. Kali ini, saya tidak hanya belajar pengembangan web, tetapi juga berkesempatan membantu mahasiswa lain mempelajarinya.",
+    "year": "Sekarang · Semester 5"
+  }
+}

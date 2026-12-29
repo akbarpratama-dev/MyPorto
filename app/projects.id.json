@@ -1,0 +1,136 @@
+{
+  "unvibe": {
+    "category": "Platform belajar pemrograman",
+    "result": "Sudah berhasil membuat aplikasinya? Sekarang saatnya memahami kodenya.",
+    "steps": [
+      {
+        "title": "Impor proyek",
+        "text": "Mulai dengan proyek yang sudah pernah kamu buat, baik dengan bantuan AI maupun tidak. Unvibe menunjukkan file yang dianalisis, menemukan konsep penting di dalamnya, dan memberikan rekomendasi konsep untuk mulai dipelajari."
+      },
+      {
+        "title": "Tebak sebelum melihat jawaban",
+        "text": "Apa yang akan terjadi jika satu baris kode dihapus? Kamu diminta membuat prediksi sebelum melihat jawabannya. Setelah memilih, kamu akan mendapatkan penjelasan berdasarkan pilihanmu."
+      },
+      {
+        "title": "Jelaskan sendiri",
+        "text": "Memilih jawaban yang benar belum tentu berarti kamu memahaminya. Di tahap ini, kamu diminta menjelaskan dengan bahasamu sendiri mengapa kode tersebut dibutuhkan.\n\nUnvibe kemudian memberikan umpan balik tentang bagian yang sudah kamu pahami dan bagian yang masih perlu dipelajari."
+      },
+      {
+        "title": "Buktikan pada kode baru",
+        "text": "Terakhir, kamu akan menghadapi potongan kode dari file yang berbeda, tetapi menggunakan konsep yang sama. Tujuannya adalah memastikan kamu memahami konsepnya, bukan sekadar menghafal jawaban sebelumnya."
+      }
+    ],
+    "problem": "AI memungkinkan siapa saja membangun aplikasi dengan lebih mudah, bahkan tanpa banyak pengalaman menulis kode. Namun, berhasil membuat sebuah aplikasi tidak selalu berarti kita memahami cara kerjanya.\n\nSelama kuliah, saya melihat beberapa teman menggunakan AI untuk menyelesaikan tugas pemrograman. Tugasnya selesai dan aplikasinya berjalan, tetapi ketika harus menjelaskan atau menulis kodenya sendiri, mereka masih kesulitan.\n\nDari situ saya mulai bertanya: bagaimana kalau proyek yang sudah kita buat dengan bantuan AI justru bisa menjadi bahan belajar pemrograman?",
+    "about": "Saya membuat Unvibe untuk membantu orang belajar pemrograman melalui proyek mereka sendiri.\n\nDaripada memulai dari tutorial atau contoh kode yang belum dikenal, Unvibe membaca proyek yang sudah kamu buat, menemukan konsep pemrograman penting di dalamnya, lalu mengubahnya menjadi pelajaran interaktif.\n\nKamu tidak harus meninggalkan AI untuk belajar ngoding. Kamu hanya perlu mulai memahami apa yang kamu dan AI buat bersama.",
+    "contribution": "Saya merancang dan membangun pengalaman web Unvibe, mulai dari landing page hingga alur pembelajarannya.\n\nSetiap pelajaran memiliki tiga tahapan: menebak, menjelaskan, dan membuktikan.",
+    "stepsHeading": "Belajar dari kode milikmu sendiri",
+    "closing": {
+      "title": "Posisinya sekarang",
+      "text": "Unvibe saat ini masih dalam tahap prototipe. Penggunaan model AI secara langsung untuk setiap pengunjung membutuhkan biaya yang belum bisa saya tanggung saat ini.\n\nNamun, saya sudah menyediakan proyek demo dengan respons yang telah disiapkan, sehingga kamu tetap bisa mencoba keseluruhan alur pembelajaran Unvibe."
+    }
+  },
+  "lektura": {
+    "category": "Asisten AI Akademik",
+    "result": "Menemukan jawaban dalam dokumen akademik tanpa harus membaca seluruh halamannya.",
+    "steps": [
+      {
+        "title": "Mengindeks dokumen dan mengambil konteks",
+        "text": "Dokumen PDF dan Word dari Google Drive diproses melalui workflow n8n. Teks dipecah menjadi bagian-bagian kecil, diubah menjadi embedding menggunakan OpenAI, kemudian disimpan di Pinecone.\n\nKetika mahasiswa mengirim pertanyaan melalui aplikasi web, pertanyaan dan ID sesi diteruskan ke n8n. Sistem mencari bagian dokumen yang relevan, lalu menggunakannya sebagai konteks bagi GPT-4o untuk menghasilkan jawaban dalam format JSON.\n\nRiwayat percakapan disimpan secara terpisah menggunakan Supabase PostgreSQL."
+      },
+      {
+        "title": "Menguji dengan buku pedoman skripsi asli",
+        "text": "Untuk menguji sistem tersebut, saya menggunakan buku pedoman skripsi program studi Pendidikan Agama Islam UII.\n\nSaya mengajukan pertanyaan mengenai pedoman skripsi dan memeriksa bagaimana sistem mengambil informasi dari dokumen untuk menghasilkan jawaban mengenai tujuan pedoman dan persyaratan akademiknya.\n\nTangkapan layar berikut menunjukkan hasil percakapan pada aplikasi web dan eksekusi workflow n8n yang berhasil."
+      }
+    ],
+    "about": "Pernah membuka buku pedoman skripsi hanya untuk mencari jawaban dari satu pertanyaan sederhana?\n\nLektura dibuat untuk mempermudah proses tersebut. Mahasiswa dapat mengajukan pertanyaan dengan bahasa sehari-hari dan memperoleh jawaban berdasarkan dokumen akademik yang telah dimasukkan ke dalam sistem, bukan dari hasil pencarian internet.\n\nLektura menggunakan pendekatan Retrieval-Augmented Generation (RAG), dengan aplikasi web dan bot Telegram yang terhubung ke sumber dokumen yang sama.",
+    "contribution": "Dalam proyek tim ini, saya bertanggung jawab membangun logika backend menggunakan n8n serta merancang dan mengembangkan antarmuka frontend menggunakan React.\n\nSaya menangani alur pengiriman pertanyaan, pemrosesan dan penerimaan respons, pengelolaan ID sesi, serta integrasi antarmuka chat dengan sistem RAG.\n\nSementara itu, rekan tim saya bertanggung jawab atas implementasi bot Telegram.",
+    "stepsHeading": "Dari dokumen menjadi jawaban yang berdasar"
+  },
+  "parkir-bang": {
+    "category": "Game edukasi CSS",
+    "result": "Belajar CSS Flexbox dengan menjadi tukang parkir.",
+    "steps": [
+      {
+        "title": "Lengkapi CSS-nya",
+        "text": "Setiap level memiliki posisi parkir yang harus dicapai. Pilih properti dan nilai CSS yang sesuai, kemudian seret ke dalam editor kode."
+      },
+      {
+        "title": "Gas, Bang!",
+        "text": "Jalankan kodemu dan lihat motor-motor bergerak mengikuti aturan CSS yang kamu buat.\n\nKalau berhasil, Pak Darto akan menjelaskan mengapa jawabanmu benar. Kalau belum, perhatikan ke mana motor-motornya bergerak dan coba perbaiki kodemu."
+      },
+      {
+        "title": "Bingung? Tanya Pak Darto",
+        "text": "Panduan di dalam game menyediakan penjelasan setiap properti CSS beserta ilustrasi sederhana.\n\nSemakin jauh kamu bermain, semakin banyak kombinasi properti yang perlu kamu gunakan untuk menyelesaikan tantangan."
+      }
+    ],
+    "about": "Saat pertama kali belajar CSS Flexbox, saya cukup kesulitan membayangkan bagaimana setiap properti CSS memengaruhi posisi sebuah elemen.\n\nSaya harus memahami konsepnya terlebih dahulu, menulis kode, lalu melihat hasilnya. Saya ingin proses belajar tersebut menjadi lebih interaktif, sehingga perubahan yang dihasilkan oleh kode bisa langsung terlihat dan lebih mudah dipahami.\n\nLalu muncul sebuah ide: bagaimana kalau kita belajar Flexbox sambil memarkir motor?\n\nDi Parkir, Bang!, lahan parkir berperan sebagai flex container, sementara motor-motor menjadi flex items. Setiap properti CSS yang kamu gunakan akan menentukan bagaimana motor-motor tersebut bergerak menuju tempat parkirnya.\n\nTerdapat 18 level yang bisa dimainkan, seluruhnya menggunakan bahasa Indonesia.",
+    "contribution": "Saya membangun game ini menggunakan React dan TypeScript, mulai dari editor kode drag-and-drop, sistem level, hingga visualisasi pergerakan motor berdasarkan kode CSS.\n\nSaya ingin pemain tidak hanya mengetahui fungsi setiap properti CSS, tetapi juga bisa melihat langsung bagaimana properti tersebut bekerja melalui permainan.\n\nSaya berharap game ini dapat membantu orang yang mengalami kesulitan serupa ketika pertama kali belajar Flexbox.",
+    "stepsHeading": "Selamat datang di lahan parkir!"
+  },
+  "tofu-revenge": {
+    "category": "Game browser 3D",
+    "result": "Sepotong tahu yang berusaha selamat dari koki galak.",
+    "steps": [
+      {
+        "title": "Perhatikan garis merah",
+        "text": "Sebelum koki menyerang, layar akan menampilkan garis merah yang menandakan arah tebasannya.\n\nBergeser ke kiri, ke kanan, atau melompat untuk menghindarinya."
+      },
+      {
+        "title": "Terpotong bukan berarti game selesai",
+        "text": "Tidak ada bar kesehatan biasa. Ukuran tubuh tahumu adalah kesehatanmu.\n\nSetiap tebasan akan mengurangi volume tahu yang tersisa. Selama volumenya belum turun di bawah 10 persen, kamu masih punya kesempatan untuk melawan sang koki.\n\nKalau tidak, yah… jadi sup miso deh."
+      },
+      {
+        "title": "Samperin si koki",
+        "text": "Semakin dekat kamu dengan ujung meja, semakin besar sosok koki di hadapanmu.\n\nBertahanlah hingga akhir, hampiri sang koki, dan saatnya si tahu membalas dendam."
+      },
+      {
+        "title": "Main di mana saja",
+        "text": "Game ini dirancang untuk perangkat mobile maupun desktop, sehingga kamu bisa memainkannya kapan saja dan di mana saja langsung melalui browser."
+      }
+    ],
+    "about": "Biasanya, perjalanan sepotong tahu berakhir di atas piring. Kali ini, tahu itu punya rencana lain.\n\nDi Tofu Revenge, kamu bermain sebagai sepotong tahu yang meluncur di atas meja panjang menuju seorang koki bersenjatakan dua pisau.\n\nHindari tebasannya, bertahan selama 45 detik, dan capai ujung meja untuk membalas dendam.\n\nGame ini dapat dimainkan langsung melalui browser, baik di komputer maupun ponsel, dengan antarmuka berbahasa Indonesia.",
+    "contribution": "Saya membangun game ini menggunakan Three.js dan TypeScript.\n\nBagian yang paling menarik bagi saya adalah mekanik pemotongan objek 3D. Saya ingin setiap tebasan benar-benar mengubah bentuk tahu, bukan hanya mengurangi angka kesehatan.\n\nSetiap kali terkena tebasan, objek tahu terbelah dan pemain melanjutkan permainan menggunakan potongan terbesar yang tersisa.\n\nSaya juga membuat perilaku koki yang dapat membaca kebiasaan pemain dalam menghindari serangan dan menyesuaikan bidikannya berdasarkan pola tersebut.",
+    "stepsHeading": "Cara bertahan hidup sebagai tahu"
+  },
+  "laporwarga": {
+    "category": "Platform pelaporan warga",
+    "result": "Mempermudah warga melaporkan masalah di lingkungan sekitar kepada pemerintah dan memantau tindak lanjutnya.",
+    "steps": [
+      {
+        "title": "Kirim laporan",
+        "text": "Warga dapat membuat laporan baru atau memeriksa laporan yang sudah dikirim melalui halaman yang sama.\n\nTersedia linimasa singkat untuk membantu warga memahami setiap tahapan penanganan setelah laporan dikirimkan."
+      },
+      {
+        "title": "Kelola laporan masuk",
+        "text": "Petugas dapat melihat daftar laporan, lokasi, kategori, dan statusnya melalui dashboard admin.\n\nSetiap laporan dapat ditinjau dan diperbarui sesuai perkembangan penanganannya."
+      },
+      {
+        "title": "Pantau perkembangannya",
+        "text": "Dengan menggunakan kode laporan, warga dapat melihat kembali informasi dan foto yang mereka kirimkan.\n\nWarga juga dapat mengetahui apakah laporan masih menunggu penanganan, sedang diproses, atau sudah selesai."
+      }
+    ],
+    "about": "Melaporkan masalah di lingkungan sekitar seharusnya tidak menjadi proses yang membingungkan.\n\nMisalnya, ketika ada pohon tumbang yang menutup jalan, warga tidak hanya membutuhkan tempat untuk melaporkannya. Mereka juga ingin memastikan bahwa masalah tersebut ditangani dengan baik dan prosesnya dapat dipantau secara transparan.\n\nLaporWarga menyediakan satu alur yang menghubungkan laporan warga dengan proses penanganan oleh petugas.\n\nWarga dan petugas dapat mengikuti perkembangan laporan yang sama, mulai dari laporan diterima, diproses, hingga masalahnya selesai ditangani.",
+    "stepsHeading": "Dari laporan hingga penyelesaian"
+  },
+  "timerly": {
+    "category": "Timer dan evaluasi latihan ujian",
+    "result": "Bukan sekadar menghitung waktu, tetapi membantu kamu mengetahui bagian mana yang masih perlu lebih banyak latihan.",
+    "steps": [
+      {
+        "title": "Atur sesi latihanmu",
+        "text": "Tentukan jumlah soal dan target waktu untuk setiap soal. Timerly akan menghitung estimasi durasi latihan sebelum kamu mulai.\n\nSebagai contoh, 10 soal dengan target 3 menit per soal akan menghasilkan sesi latihan selama 30 menit."
+      },
+      {
+        "title": "Fokus mengerjakan soal",
+        "text": "Kerjakan soal latihanmu seperti biasa. Setiap kali menyelesaikan satu soal, tandai sebagai selesai dan Timerly akan mencatat durasinya secara otomatis.\n\nJika membutuhkan waktu lebih dari target yang ditentukan, Timerly tetap mencatat waktu tambahan tersebut. Kamu juga bisa menjeda latihan ketika dibutuhkan."
+      },
+      {
+        "title": "Pelajari hasil latihanmu",
+        "text": "Setelah sesi selesai, kamu dapat melihat total durasi, rata-rata waktu pengerjaan, dan rincian waktu setiap soal.\n\nDari hasil tersebut, kamu bisa mengetahui soal mana yang menghabiskan waktu paling banyak, mempelajari kembali topiknya, dan menentukan fokus latihan berikutnya."
+      }
+    ],
+    "about": "Timerly berawal dari kebutuhan sederhana di rumah.\n\nSaat sedang mempersiapkan ujian, adik saya ingin mengetahui soal mana yang membutuhkan waktu paling lama untuk dikerjakan. Dengan begitu, ia bisa mengevaluasi kesulitannya dan menentukan materi apa yang perlu dipelajari kembali.\n\nNamun, timer biasa hanya menunjukkan berapa lama waktu berlalu, tanpa memberikan informasi mengenai waktu yang dihabiskan untuk setiap soal.\n\nAkhirnya, saya membuat Timerly.\n\nAdik saya merasa terbantu dan puas dengan aplikasi yang saya buat. Ia kemudian membagikannya kepada teman-teman SMP-nya, yang juga ikut menggunakannya selama persiapan tryout.",
+    "contribution": "Saya merancang Timerly dengan tiga tahapan utama: persiapan, latihan, dan evaluasi.\n\nSelama latihan, tampilan dibuat agar pengguna dapat fokus pada waktu yang tersisa dan nomor soal yang sedang dikerjakan.\n\nSetelah sesi selesai, pengguna dapat melihat bagaimana waktu mereka terbagi di setiap soal dan menggunakan informasi tersebut untuk mengevaluasi latihan berikutnya.",
+    "stepsHeading": "Kenali cara kamu mengerjakan soal"
+  }
+}

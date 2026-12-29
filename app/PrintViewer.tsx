@@ -1,4 +1,5 @@
 'use client'
+import {useIndonesian} from './LanguageProvider'
 import Arrow from './Arrow'
 import {useLayoutEffect,useRef,type ReactNode} from 'react'
 import {createPortal} from 'react-dom'
@@ -6,6 +7,7 @@ import './print-viewer.css'
 
 type Props={origin:HTMLElement;front:ReactNode;back:ReactNode;label:string;portrait?:boolean;onDismiss:()=>void;controls?:ReactNode}
 export default function PrintViewer({origin,front,back,label,portrait,onDismiss,controls}:Props){
+  const id = useIndonesian()
  const modal=useRef<HTMLDialogElement>(null),shell=useRef<HTMLDivElement>(null),card=useRef<HTMLDivElement>(null),tape=useRef<HTMLSpanElement>(null)
  const angle=useRef(0),closing=useRef(false),drag=useRef<{x:number,angle:number}|null>(null)
  const flip=useRef<Animation|null>(null),flipTimer=useRef(0)
@@ -74,6 +76,6 @@ export default function PrintViewer({origin,front,back,label,portrait,onDismiss,
    onPointerMove={e=>{if(drag.current)rotate(drag.current.angle+(e.clientX-drag.current.x)*230/e.currentTarget.clientWidth,0)}}
    onLostPointerCapture={()=>{if(drag.current){drag.current=null;rotate(Math.round(angle.current/180)*180,650)}}}>
    <div className="print-front">{front}</div><div className="print-back">{back}</div></div></div>
-  <aside><span>Drag sideways to turn <Arrow to="sideways"/></span>{controls}<button autoFocus onClick={close}>Put back ×</button></aside>
+  <aside><span>{id ? "Geser ke samping untuk membalik" : "Drag sideways to turn"} <Arrow to="sideways"/></span>{controls}<button autoFocus onClick={close}>{id ? "Kembalikan ×" : "Put back ×"}</button></aside>
  </dialog>,document.body)
 }

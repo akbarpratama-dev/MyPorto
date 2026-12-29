@@ -1,4 +1,5 @@
 'use client'
+import {useIndonesian} from './LanguageProvider'
 import {useEffect,useRef,useState} from 'react'
 import './bird.css'
 
@@ -10,6 +11,7 @@ type Perch={el:Element;at:number;top:number;landed:boolean;giveUp:number;leave:n
   act:'hop'|'peck'|'ruffle'|null;actStart:number;actTime:number;from:number;to:number}
 
 export default function Bird(){
+  const id = useIndonesian()
   const sprite=useRef<SVGSVGElement>(null)
   const food=useRef<HTMLSpanElement>(null)
   const feed=useRef<(x:number,y:number)=>void>(()=>{})
@@ -281,8 +283,8 @@ export default function Bird(){
     <button className="link" disabled={paused} onClick={e=>{
       const r=e.currentTarget.getBoundingClientRect()
       feed.current(innerWidth/2,Math.max(125,r.top-64))
-    }}>Feed the bird</button>
-    <output>{score} caught</output>
-    <button className="link" onClick={()=>pause(!paused)}>{paused?'Wake the bird':'Let the bird rest'}</button>
+    }}>{id ? "Beri makan burung" : "Feed the bird"}</button>
+    <output>{score} {id?'tertangkap':'caught'}</output>
+    <button className="link" onClick={()=>pause(!paused)}>{id ? (paused?'Bangunkan burung':'Istirahatkan burung') : paused?'Wake the bird':'Let the bird rest'}</button>
   </div>
 }

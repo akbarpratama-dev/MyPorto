@@ -1,3 +1,7 @@
+import {isIndonesian} from './language'
+import translations from './projects.id.json'
+import journey from './journey.id.json'
+import {reportSteps} from './projectData'
 import {createClient} from 'next-sanity'
 import {memories, retiredKeys, type Memory} from './journeyData'
 import {projects, type Project} from './projectData'
@@ -27,7 +31,8 @@ export async function getProjects() {
   )
   const bySlug = new Map(projects.map(project=>[project.slug || project.name.toLowerCase(),project]))
   for (const project of published) bySlug.set(project.slug!,project)
-  return Array.from(bySlug.values())
+  const list = Array.from(bySlug.values())
+  return await isIndonesian() ? list.map(translateProject) : list
 }
 
 export async function getMemories() {
@@ -36,10 +41,24 @@ export async function getMemories() {
       title, year, caption, detail, localKey, "image":coalesce(image.asset->url, imagePath)
     }`,
   )
+  const id = await isIndonesian()
   const merged = memories.map(memory=>{
     const edited = published.find(item=>item.localKey===memory.key)
-    return edited ? {...edited, key:memory.key} : memory
+    const base = edited ? {...edited, key:memory.key} : memory
+    return id ? {...base,...journey[memory.key as keyof typeof journey]} : base
   })
   const known = [...retiredKeys, ...memories.map(memory=>memory.key)]
   return [...merged,...published.filter(item=>!item.localKey || !known.includes(item.localKey))]
+}
+
+// Keep Sanity media, links and ordering in both languages.
+function translateProject(project:Project):Project {
+  const copy = translations[project.slug as keyof typeof translations]
+  if(!copy) return project
+  const steps = project.steps ?? (project.slug==='laporwarga' ? reportSteps : undefined)
+  return {...project,...copy,alt:'Tampilan '+project.name,
+    steps:steps?.map((step,i)=>{
+      const entry = copy.steps[i]
+      return entry ? {...step,...entry,alt:project.name+' — '+entry.title} : step
+    })}
 }

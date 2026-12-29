@@ -1,4 +1,6 @@
 'use client'
+import {useIndonesian} from './LanguageProvider'
+import services from './services.id.json'
 import {useEffect,useRef} from 'react'
 
 export function ScrollRevealText({text}:{text:string}){
@@ -19,7 +21,7 @@ export function ScrollRevealText({text}:{text:string}){
   window.addEventListener('scroll',update,{passive:true})
   update()
   return ()=>window.removeEventListener('scroll',update)
- },[])
+ },[text])
  return <p ref={ref}>
   {text.split(' ').map((w,i)=><span key={i} data-w="" style={{opacity:'.18',transition:'opacity .18s'}}>{w}{' '}</span>)}
  </p>
@@ -47,14 +49,15 @@ const process=[
 export {default as Journey} from './Journey'
 
 export function Capabilities(){
+  const id = useIndonesian()
   return <section className="chapter abilities" id="capabilities" tabIndex={-1}>
-    <h2>What can I help with?</h2>
+    <h2>{id ? "Apa yang bisa saya bantu?" : "What can I help with?"}</h2>
     {capabilities.map(({name,text,focus,tools},i)=><article key={name}>
       <small>0{i+1}</small>
       <div className="service-name">
-        <small>{focus}</small>
+        <small>{id?services[i].focus:focus}</small>
         <h3>{name}</h3>
-        <p>{text}</p>
+        <p>{id?services[i].text:text}</p>
       </div>
       <ul className="tags">{tools.map(t=><li key={t}>{t}</li>)}</ul>
       <span className="service-arrow" aria-hidden="true">→</span>

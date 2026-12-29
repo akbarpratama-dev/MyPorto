@@ -1,4 +1,5 @@
 'use client'
+import {useIndonesian} from './LanguageProvider'
 import {mountParticles} from './heroMotion'
 import {useEffect,useLayoutEffect,useRef,useState} from 'react'
 
@@ -152,20 +153,22 @@ export function wireSpring(card:HTMLElement){
   }
 }
 export function JobTag(){
+  const id = useIndonesian()
  const ref=useRef<HTMLDivElement>(null)
  useEffect(()=>wireSpring(ref.current!),[])
  return <div className="job-tether" ref={ref}><div className="job-sheet">
-  <small>Hey, I'm Akbar!</small>
-  <strong>Open to work</strong>
-  <span className="job-meta">pull me · say hi</span>
+  <small>{id ? "Hei, saya Akbar!" : "Hey, I'm Akbar!"}</small>
+  <strong>{id ? "Terbuka untuk peluang kerja" : "Open to work"}</strong>
+  <span className="job-meta">{id ? "tarik saya · sapa saya" : "pull me · say hi"}</span>
  </div></div>
 }
 
 export function TypeMotion(){
+  const id = useIndonesian()
  useEffect(()=>{
    const cleanups=Array.from(document.querySelectorAll<HTMLElement>('.hero h1,.signature'), mountParticles)
    return ()=>cleanups.forEach(clean=>clean())
- },[])
+ },[id])
  return null
 }
 

@@ -1,4 +1,5 @@
 'use client'
+import {useIndonesian} from './LanguageProvider'
 
 import {useEffect, useRef, useState, type PointerEvent, type ReactNode} from 'react'
 import type {Project} from './projectData'
@@ -14,6 +15,7 @@ const labels = {
 const tearDistance = 74
 
 export default function Receipt({projects, children}: {projects: Pick<Project, 'name' | 'category'>[]; children: ReactNode}) {
+  const id = useIndonesian()
   const [phase, setPhase] = useState<Phase>('idle')
   const pull = useRef<{id: number; x: number; y: number} | null>(null)
 
@@ -67,15 +69,15 @@ export default function Receipt({projects, children}: {projects: Pick<Project, '
         <span className="printer-light" aria-hidden="true"/>
         <button className="primary" disabled={phase === 'printing'}
           onClick={() => setPhase(phase === 'printed' ? 'torn' : 'printing')}>
-          {labels[phase]}
+          {id ? {idle:'Cetak portofolio saya', printing:'Sedang mencetak…', printed:'Ambil struk', torn:'Cetak lagi'}[phase] : labels[phase]}
         </button>
         <span className="printer-vents" aria-hidden="true"/>
       </div>
       <div className="printer-slot"/>
     </div>
     <span className="sr-only" role="status">
-      {phase === 'printed' && 'Printed. Pull down or select Take receipt.'}
-      {phase === 'torn' && 'Receipt detached.'}
+      {phase === 'printed' && (id?'Tarik ke bawah atau pilih Ambil struk.':'Printed. Pull down or select Take receipt.')}
+      {phase === 'torn' && (id?'Struk dilepas.':'Receipt detached.')}
     </span>
     <div className="receipt-tray" inert={phase === 'idle' || phase === 'printing'}>
       <div className="receipt-tray-inner">
@@ -86,22 +88,22 @@ export default function Receipt({projects, children}: {projects: Pick<Project, '
           <strong>AKBAR PRATAMA</strong>
           <p>Fullstack Developer<br/>Sleman, Yogyakarta</p>
           <div className="receipt-block">
-            <b>SELECTED PROJECTS</b>
+            <b>{id ? "PROYEK PILIHAN" : "SELECTED PROJECTS"}</b>
             {projects.map(({name, category}, index) =>
               <p className="receipt-item" key={name}>
                 <span>0{index+1}</span><span><b>{name}</b><br/>{category}</span>
               </p>)}
           </div>
           <div className="receipt-block">
-            <b>CURRENT ROLE</b>
-            <p>Web Development Lab Assistant<br/>Universitas Islam Indonesia</p>
+            <b>{id ? "PERAN SAAT INI" : "CURRENT ROLE"}</b>
+            <p>{id ? "Asisten Lab Pengembangan Web" : "Web Development Lab Assistant"}<br/>Universitas Islam Indonesia</p>
           </div>
           <div className="receipt-links" inert={phase !== 'torn'}>{children}</div>
           <div className="receipt-barcode" aria-hidden="true"/>
-          <p>A little about me, to take home.<br/>Thanks for stopping by!</p>
+          <p>{id ? "Sedikit tentang saya, untuk kamu bawa pulang." : "A little about me, to take home."}<br/>{id ? "Terima kasih sudah mampir!" : "Thanks for stopping by!"}</p>
         </div>
       </div>
-      {phase === 'printed' && <span className="tear-hint">↓ Pull down to tear the receipt</span>}
+      {phase === 'printed' && <span className="tear-hint">{id ? "↓ Tarik ke bawah untuk merobek struk" : "↓ Pull down to tear the receipt"}</span>}
       </div>
     </div>
   </div>

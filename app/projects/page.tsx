@@ -1,3 +1,4 @@
+import {isIndonesian} from '../language'
 import Arrow from '../Arrow'
 import Nav from '../Nav'
 import Bird from '../Bird'
@@ -8,16 +9,20 @@ import HangingCards from './HangingCards'
 import '../projects.css'
 import './gallery.css'
 
-export const metadata = {title:'Projects · Akbar Pratama', description:'Web projects designed and built by Akbar Pratama.'}
+export async function generateMetadata(){
+  return await isIndonesian() ? {title:'Proyek · Akbar Pratama', description:'Proyek web yang dirancang dan dibuat oleh Akbar Pratama.'}
+    : {title:'Projects · Akbar Pratama', description:'Web projects designed and built by Akbar Pratama.'}
+}
 
 export default async function ProjectsPage() {
+  const id = await isIndonesian()
   const projects = (await getProjects()).filter(project=>project.slug)
   return <>
     <Nav detail index/>
     <main className="gallery">
       <div className="gallery-intro">
-        <span>Made out of curiosity<i aria-hidden="true"/></span>
-        <h1>Things I’ve made</h1>
+        <span>{id ? "Dibuat dari rasa penasaran" : "Made out of curiosity"}<i aria-hidden="true"/></span>
+        <h1>{id ? "Hal-hal yang pernah saya buat." : "Things I’ve made"}</h1>
       </div>
       <HangingCards>
         {projects.map((project,index)=><li key={project.slug}>
@@ -33,10 +38,10 @@ export default async function ProjectsPage() {
         </li>)}
       </HangingCards>
       <section className="gallery-contact">
-        <h2>Maybe we could make something together?</h2>
-        <p>I’d like to work with a team, learn from other developers, and build something useful.</p>
+        <h2>{id ? "Mungkin kita bisa membuat sesuatu bersama?" : "Maybe we could make something together?"}</h2>
+        <p>{id ? "Saya terbuka untuk kesempatan bekerja bersama tim, belajar dari developer lain, dan membangun sesuatu yang bermanfaat." : "I’d like to work with a team, learn from other developers, and build something useful."}</p>
         <div>
-          <a className="primary" href="mailto:m.akbar.pratama.h@gmail.com">Send an email <Arrow/></a>
+          <a className="primary" href="mailto:m.akbar.pratama.h@gmail.com">{id ? "Kirim email" : "Send an email"} <Arrow/></a>
           <a className="link" href="https://github.com/akbarpratama-dev">GitHub <Arrow/></a>
         </div>
       </section>

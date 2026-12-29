@@ -12,7 +12,7 @@ export function mountParticles(title:HTMLElement) {
   const disabled=matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)')
   const ring=document.createElement('i')
   ring.className='type-ring'
-  ring.textContent='CLICK'
+  ring.textContent=document.documentElement.lang==='id'?'KLIK':'CLICK'
   ring.setAttribute('aria-hidden','true')
   function layer(source:HTMLElement){
     const canvas=document.createElement('canvas')

@@ -1,4 +1,5 @@
 'use client'
+import {useIndonesian} from './LanguageProvider'
 
 import Arrow from './Arrow'
 import {useEffect, useRef, useState} from 'react'
@@ -16,6 +17,7 @@ import type {Project} from './projectData'
 import {ProjectLink} from './ProjectTransition'
 
 export default function Projects({projects}:{projects:Project[]}){
+  const id = useIndonesian()
   const root=useRef<HTMLElement>(null)
   const [failedVideos, setFailedVideos] = useState<string[]>([])
 
@@ -101,23 +103,23 @@ export default function Projects({projects}:{projects:Project[]}){
   },{scope:root})
 
   return <section ref={root} id="projects" tabIndex={-1} aria-labelledby="projects-heading">
-    <h2 id="projects-heading">Things I’ve made</h2>
+    <h2 id="projects-heading">{id ? "Hal-hal yang pernah saya buat" : "Things I’ve made"}</h2>
     {projects.slice(0,4).map((project,index)=>{
-      const id=project.slug || project.name.toLowerCase()
-      const cover=project.cover || '/'+id+'.webp'
+      const key=project.slug || project.name.toLowerCase()
+      const cover=project.cover || '/'+key+'.webp'
       const Print = project.slug ? ProjectLink : 'div'
-      return <article key={id} aria-labelledby={id}>
+      return <article key={key} aria-labelledby={key}>
         <div className="project-title">
-          <h3 id={id}>{project.name}</h3>
+          <h3 id={key}>{project.name}</h3>
           <p>{project.result}</p>
         </div>
         <div className="hanging" data-tilt={index===1?1:-1}>
           <Print className="paper-print" slug={project.slug} title={project.name}>
             <div className="print-window">
-              {project.video && !failedVideos.includes(id)
+              {project.video && !failedVideos.includes(key)
                 ? <video src={project.video} poster={cover}
-                    preload="none" muted loop playsInline aria-label={project.name+' walkthrough'}
-                    onError={() => setFailedVideos(failed => [...failed, id])}/>
+                    preload="none" muted loop playsInline aria-label={id?'Demo '+project.name:project.name+' walkthrough'}
+                    onError={() => setFailedVideos(failed => [...failed, key])}/>
                 : <img src={cover} alt={project.alt} draggable={false} loading="lazy"/>
               }
             </div>
@@ -127,15 +129,15 @@ export default function Projects({projects}:{projects:Project[]}){
         <div className="project-info">
           <p>{project.stack}</p>
           <div className="flex flex-wrap gap-5 items-center">
-            {project.slug && <ProjectLink slug={project.slug} title={project.name} className="primary">View project <Arrow/></ProjectLink>}
-            {project.live && <a className="primary" href={project.live}>Try it <Arrow/></a>}
+            {project.slug && <ProjectLink slug={project.slug} title={project.name} className="primary">{id ? "Lihat proyek" : "View project"} <Arrow/></ProjectLink>}
+            {project.live && <a className="primary" href={project.live}>{id ? "Coba langsung" : "Try it"} <Arrow/></a>}
             {project.repo && <a className="link" href={'https://github.com/akbarpratama-dev/'+project.repo}>GitHub <Arrow/></a>}
           </div>
         </div>
       </article>
     })}
     <div className="more-projects">
-      <ProjectLink href="/projects" title="Projects" label="See more projects" className="primary">See more projects <Arrow/></ProjectLink>
+      <ProjectLink href="/projects" title={id?'Proyek':'Projects'} label={id?'Lihat proyek lainnya':'See more projects'} className="primary">{id ? "Lihat proyek lainnya" : "See more projects"} <Arrow/></ProjectLink>
     </div>
   </section>
 }

@@ -496,11 +496,12 @@ export default function ContributionSkyline({
   const df = React.useMemo(() => new Intl.DateTimeFormat(locale, { month: "short", day: "numeric", timeZone: "UTC" }), [locale])
   const dfy = React.useMemo(() => new Intl.DateTimeFormat(locale, { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }), [locale])
   const dfl = React.useMemo(() => new Intl.DateTimeFormat(locale, { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }), [locale])
+  const indonesian = locale.startsWith("id")
   const noun = (n: number) => (n === 1 ? unit : plural)
   const describe = (i: number) => {
     const c = model.cells[i]
     if (!c) return ""
-    return (c.count ? nf.format(c.count) + " " + noun(c.count) : "No " + plural) + " on " + dfl.format(dayMs(c.date))
+    return (c.count ? nf.format(c.count) + " " + noun(c.count) : (indonesian?"Tidak ada ":"No ") + plural) + (indonesian?" pada ":" on ") + dfl.format(dayMs(c.date))
   }
 
   // Everything the render loop reads, refreshed every render so the loop never closes over stale props.
@@ -1163,16 +1164,16 @@ export default function ContributionSkyline({
   const corners = showStats && width >= 560
   const bigSize = Math.round(Math.max(30, Math.min(56, width * 0.058)))
   const statBlocks = [
-    { label: "1 year total", value: nf.format(stats.total), unit: noun(stats.total), sub: range(stats.first, stats.last, true) },
-    { label: "Busiest day", value: nf.format(stats.busiest.count), unit: noun(stats.busiest.count), sub: stats.busiest.date ? df.format(dayMs(stats.busiest.date)) : "—" },
-    { label: "Longest streak", value: nf.format(stats.longest.days), unit: stats.longest.days === 1 ? "day" : "days", sub: range(stats.longest.start, stats.longest.end) },
-    { label: "Current streak", value: nf.format(stats.current.days), unit: stats.current.days === 1 ? "day" : "days", sub: range(stats.current.start, stats.current.end) },
+    { label: indonesian?"Total setahun":"1 year total", value: nf.format(stats.total), unit: noun(stats.total), sub: range(stats.first, stats.last, true) },
+    { label: indonesian?"Hari tersibuk":"Busiest day", value: nf.format(stats.busiest.count), unit: noun(stats.busiest.count), sub: stats.busiest.date ? df.format(dayMs(stats.busiest.date)) : "—" },
+    { label: indonesian?"Rentetan terpanjang":"Longest streak", value: nf.format(stats.longest.days), unit: indonesian ? "hari" : stats.longest.days === 1 ? "day" : "days", sub: range(stats.longest.start, stats.longest.end) },
+    { label: indonesian?"Rentetan saat ini":"Current streak", value: nf.format(stats.current.days), unit: indonesian ? "hari" : stats.current.days === 1 ? "day" : "days", sub: range(stats.current.start, stats.current.end) },
   ]
   const showRow = showStats && !(is3d && corners)
   const ease = "cubic-bezier(0.65, 0, 0.35, 1)"
   const levelNames = ["No " + plural, "Light", "Moderate", "Heavy", "Heaviest"]
 
-  const hints = ["Hover a day for details · arrow keys to explore", "Drag to orbit · double-click to reset"]
+  const hints = indonesian ? ["Sorot tanggal atau gunakan tombol panah", "Geser untuk memutar · klik dua kali untuk mengatur ulang"] : ["Hover a day for details · arrow keys to explore", "Drag to orbit · double-click to reset"]
   const hint = hints[is3d && orbit ? 1 : 0]
 
   return (
@@ -1189,14 +1190,14 @@ export default function ContributionSkyline({
         <h3 className="m-0 text-[15px] font-normal leading-snug">
           {title ?? (
             <>
-              <span className="font-semibold tabular-nums">{nf.format(stats.total)}</span> {noun(stats.total)} in the last year
+              <span className="font-semibold tabular-nums">{nf.format(stats.total)}</span> {noun(stats.total)} {indonesian?"dalam setahun terakhir":"in the last year"}
             </>
           )}
         </h3>
         {showToggle && (
           <div
             role="group"
-            aria-label="Chart view"
+            aria-label={indonesian?'Tampilan grafik':'Chart view'}
             className="relative inline-flex rounded-md border p-0.5"
             style={{ borderColor: "var(--color-border, #e5e5e5)" }}
           >
@@ -1214,8 +1215,8 @@ export default function ContributionSkyline({
                 key={v}
                 type="button"
                 aria-pressed={view === v}
-                aria-label={v === "2d" ? "Flat heat map" : "3D skyline"}
-                title={v === "2d" ? "Flat heat map" : "3D skyline"}
+                aria-label={indonesian ? (v==="2d"?"Peta aktivitas":"Grafik 3D") : v === "2d" ? "Flat heat map"  : "3D skyline"}
+                title={indonesian ? (v==="2d"?"Peta aktivitas":"Grafik 3D") : v === "2d" ? "Flat heat map"  : "3D skyline"}
                 onClick={() => setView(v)}
                 className="relative z-10 grid h-7 w-8 cursor-pointer place-items-center rounded border-0 bg-transparent p-0 transition-colors duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none"
                 style={{
@@ -1241,7 +1242,7 @@ export default function ContributionSkyline({
               ref={canvasRef}
               tabIndex={0}
               role="img"
-              aria-label={
+              aria-label={indonesian ? nf.format(stats.total)+" kontribusi, "+range(stats.first,stats.last,true)+". Gunakan tombol panah untuk melihat tiap hari." :
                 nf.format(stats.total) + " " + noun(stats.total) + " between " + range(stats.first, stats.last, true) +
                 ", shown as a " + (is3d ? "3D skyline" : "heat map") + ". Use the arrow keys to read individual days."
               }
@@ -1297,7 +1298,7 @@ export default function ContributionSkyline({
             {active >= 0 && model.cells[active] ? (
               <>
                 <strong className="font-semibold">
-                  {model.cells[active].count ? nf.format(model.cells[active].count) + " " + noun(model.cells[active].count) : "No " + plural}
+                  {model.cells[active].count ? nf.format(model.cells[active].count) + " " + noun(model.cells[active].count) : (indonesian?"Tidak ada ":"No ") + plural}
                 </strong>
                 <span className="opacity-75"> on {dfy.format(dayMs(model.cells[active].date))}</span>
               </>
@@ -1358,7 +1359,7 @@ export default function ContributionSkyline({
           )}
           {showLegend && (
             <div className="flex items-center gap-1.5" onMouseLeave={() => setLegendLevel(-1)}>
-              <span className="mr-0.5">Less</span>
+              <span className="mr-0.5">{indonesian?"Sedikit":"Less"}</span>
               {theme.swatches.map((c, i) => (
                 <button
                   key={i}
@@ -1378,7 +1379,7 @@ export default function ContributionSkyline({
                   }}
                 />
               ))}
-              <span className="ml-0.5">More</span>
+              <span className="ml-0.5">{indonesian?"Banyak":"More"}</span>
             </div>
           )}
         </div>

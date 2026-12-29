@@ -1,3 +1,4 @@
+import {isIndonesian} from '../../language'
 import Arrow from '../../Arrow'
 import {notFound} from 'next/navigation'
 import {ProjectLink} from '../../ProjectTransition'
@@ -18,6 +19,7 @@ export async function generateMetadata({params}:{params:Promise<{slug:string}>})
 }
 
 export default async function ProjectPage({params}:{params:Promise<{slug:string}>}) {
+  const id = await isIndonesian()
   const {slug} = await params
   const projects = await getProjects()
   const project = projects.find(item=>item.slug===slug)
@@ -30,44 +32,44 @@ export default async function ProjectPage({params}:{params:Promise<{slug:string}
   return <>
     <Nav detail/>
     <main className="case-study">
-      <CaseMotion key={slug}/>
+      <CaseMotion key={slug+id}/>
       <div className="case-intro">
         <span>{project.category}<i aria-hidden="true"/></span>
         <h1>{project.name}</h1>
         <p>{project.result}</p>
       </div>
       <dl>
-        <div><dt>{project.presentedAt ? 'Presented at' : 'Project type'}</dt>
+        <div><dt>{id ? (project.presentedAt?'Dipresentasikan di':'Jenis proyek') : project.presentedAt ? 'Presented at' : 'Project type'}</dt>
           <dd>{project.presentedAt || project.category}</dd></div>
-        <div><dt>Year</dt><dd>{project.year || '—'}</dd></div>
-        <div><dt>Stack</dt><dd>{project.stack}</dd></div>
+        <div><dt>{id ? "Tahun" : "Year"}</dt><dd>{project.year || '—'}</dd></div>
+        <div><dt>{id ? "Teknologi" : "Stack"}</dt><dd>{project.stack}</dd></div>
       </dl>
       <div className={project.video ? "case-film"+(project.fullFrame ? " full-frame" : "") : "case-cover"}>
         {project.video ? <video muted playsInline loop preload="metadata" poster={cover}
-          src={project.video} aria-label={project.name+' walkthrough'}/> : cover && <img src={cover} alt={project.alt}/>}
+          src={project.video} aria-label={id?'Demo '+project.name:project.name+' walkthrough'}/> : cover && <img src={cover} alt={project.alt}/>}
       </div>
       {project.problem && <section>
-        <h2>The problem</h2>
+        <h2>{id ? "Masalahnya" : "The problem"}</h2>
         <Paragraphs text={project.problem}/>
       </section>}
       <section>
-        <h2>{project.problem ? 'The solution' : 'About the project'}</h2>
+        <h2>{id ? (project.problem?'Solusinya':'Tentang proyek') : project.problem ? 'The solution' : 'About the project'}</h2>
         <Paragraphs text={project.about || project.result}/>
-        {project.live && <a className="primary case-demo" href={project.live}>Try it live <Arrow/></a>}
-        {project.repo && <a className="primary" href={'https://github.com/akbarpratama-dev/'+project.repo}>View on GitHub <Arrow/></a>}
+        {project.live && <a className="primary case-demo" href={project.live}>{id ? "Coba langsung" : "Try it live"} <Arrow/></a>}
+        {project.repo && <a className="primary" href={'https://github.com/akbarpratama-dev/'+project.repo}>{id ? "Lihat di GitHub" : "View on GitHub"} <Arrow/></a>}
       </section>
       {project.contribution && <section>
-        <h2>What I built</h2>
+        <h2>{id ? "Yang saya buat" : "What I built"}</h2>
         <Paragraphs text={project.contribution}/>
       </section>}
-      {steps.length > 0 && <h2>{project.stepsHeading || 'How it works'}</h2>}
+      {steps.length > 0 && <h2>{project.stepsHeading || (id?'Cara kerja':'How it works')}</h2>}
       {steps.map((step,index)=>
         <figure key={step.image}>
-          <a href={step.image} target="_blank" rel="noopener" aria-label={'Enlarge '+step.title}>
+          <a href={step.image} target="_blank" rel="noopener" aria-label={(id?'Perbesar ':'Enlarge ')+step.title}>
             <img src={step.image} alt={step.alt}/>
           </a>
           <figcaption>
-            <small>Step 0{index+1}</small>
+            <small>{id ? "Langkah" : "Step"} 0{index+1}</small>
             <h3>{step.title}</h3>
             <Paragraphs text={step.text}/>
           </figcaption>
@@ -78,7 +80,7 @@ export default async function ProjectPage({params}:{params:Promise<{slug:string}
         <Paragraphs text={project.closing.text}/>
       </section>}
       <section className="more-cases">
-        <h2>More projects</h2>
+        <h2>{id ? "Proyek lainnya" : "More projects"}</h2>
         {more.map(item=>{
           const preview = <><img src={cardImage(item)} alt="" loading="lazy"/>{item.name} <Arrow/></>
           return item.slug

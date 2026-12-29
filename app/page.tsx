@@ -1,3 +1,4 @@
+import {isIndonesian} from './language'
 import {getProjects, getMemories} from './sanityContent'
 import Receipt from './Receipt'
 import {HeroEntrance,SectionTransitions} from './Motion'
@@ -48,6 +49,7 @@ const contacts = [
 ]
 
 export default async function Home() {
+  const id = await isIndonesian()
   const [projects, memories] = await Promise.all([getProjects(), getMemories()])
   return <>
     <Nav/>
@@ -66,8 +68,8 @@ export default async function Home() {
         </div>
 
         <h1>
-          <span className="hero-ink">I find out how<br/> things work, then</span>{' '}
-          <span className="hero-dots"><em>build my own.</em></span>
+          <span className="hero-ink">{id ? <>Saya suka mencari tahu<br/> cara sesuatu bekerja, lalu</> : <>I find out how<br/> things work, then</>}</span>{' '}
+          <span className="hero-dots"><em>{id?'mencoba membuat versi saya sendiri.':'build my own.'}</em></span>
         </h1>
         <div className="flight" aria-hidden="true">
           <svg viewBox="0 0 190 100"><path d="M2 93 Q105 90 102 51 C98 17 56 63 99 67 Q136 72 171 12" fill="none" stroke="currentColor" strokeDasharray="5 5" strokeWidth="1.6"/></svg>
@@ -77,9 +79,9 @@ export default async function Home() {
       <section className="intro sticker-surface" id="about" tabIndex={-1}>
         <Photo/>
         <div>
-          <h2>A little about the person behind this website</h2>
-          <ScrollRevealText text="I’m Akbar, an Informatics student who likes designing and building web apps. Curiosity has led me to try a lot of things: web development, AI, automation, even making games. I also like seeing how other developers solve the same problem in a different way."/>
-          <ScrollRevealText text="Right now I want more experience working with a team of developers. I want to learn from how they write and review code, and help build software people really use."/>
+          <h2>{id ? "HAI, SALAM KENAL!" : "HEY, NICE TO MEET YOU!"}</h2>
+          <ScrollRevealText text={id ? "Saya Akbar, mahasiswa Informatika yang senang mendesain dan membangun aplikasi web. Rasa penasaran sering membawa saya mencoba banyak hal, mulai dari pengembangan web, AI, otomasi, hingga membuat game. Saya juga senang melihat bagaimana developer lain menyelesaikan masalah dengan pendekatan yang berbeda." : "I’m Akbar, an Informatics student who likes designing and building web apps. Curiosity has led me to try a lot of things: web development, AI, automation, even making games. I also like seeing how other developers solve the same problem in a different way."}/>
+          <ScrollRevealText text={id ? "Saat ini, saya ingin mendapatkan lebih banyak pengalaman bekerja bersama tim developer, belajar dari cara mereka menulis dan meninjau kode, serta ikut membangun software yang benar-benar digunakan orang." : "Right now I want more experience working with a team of developers. I want to learn from how they write and review code, and help build software people really use."}/>
         </div>
         <Sticker name="coding" label="Coding" x={.14}/>
       </section>
@@ -93,7 +95,7 @@ export default async function Home() {
       <Letter/>
       <div className="contact-row">
         <div className="contact-details">
-          <h2>Let’s meet</h2>
+          <h2>{id ? "Mari berkenalan" : "Let’s meet"}</h2>
           <div className="footer-links">
             {[
               contacts[1], contacts[2],

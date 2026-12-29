@@ -1,5 +1,6 @@
 'use client'
 
+import {useIndonesian} from './LanguageProvider'
 import Link from 'next/link'
 import {usePathname, useRouter} from 'next/navigation'
 import {createContext, useContext, useLayoutEffect, useRef, useState, type ReactNode} from 'react'
@@ -7,6 +8,7 @@ import {createContext, useContext, useLayoutEffect, useRef, useState, type React
 export const Travel = createContext<(href:string, name:string)=>void>(()=>{})
 
 export function ProjectTransition({children}:{children:ReactNode}) {
+  const id = useIndonesian()
   const router = useRouter()
   const path = usePathname()
   const [name, setName] = useState('')
@@ -20,12 +22,12 @@ export function ProjectTransition({children}:{children:ReactNode}) {
       if(!path.startsWith('/projects') || location.pathname !== '/' ||
         matchMedia('(prefers-reduced-motion: reduce)').matches) return
       historyCoverUntil.current = performance.now()+820
-      setName(path === '/projects' ? 'Home' : 'Projects')
+      setName(id ? (path === '/projects' ? 'Beranda' : 'Proyek') : path === '/projects' ? 'Home' : 'Projects')
       setCovering(true)
     }
     window.addEventListener('popstate',onHistoryChange)
     return ()=>window.removeEventListener('popstate',onHistoryChange)
-  },[path])
+  },[path,id])
 
   useLayoutEffect(()=>{
     clearTimeout(timer.current)
@@ -61,18 +63,19 @@ export function ProjectTransition({children}:{children:ReactNode}) {
   return <Travel.Provider value={travel}>
     {children}
     {name && <div className={'project-wipe'+(covering?' covering':' leaving')} aria-hidden="true">
-      <div><img src="/bird.png" alt=""/><small>Off to</small>{name}</div>
+      <div><img src="/bird.png" alt=""/><small>{id?'Menuju':'Off to'}</small>{name}</div>
     </div>}
   </Travel.Provider>
 }
 
-export function ProjectLink({slug,title,className,children,href='/projects/'+slug,label='View '+title+' project'}:{
+export function ProjectLink({slug,title,className,children,href='/projects/'+slug,label}:{
   slug?:string, href?:string, label?:string, title:string, className:string, children:ReactNode
 }) {
+  const id = useIndonesian()
   const travel = useContext(Travel)
   const start = useRef([0,0])
   const dragged = useRef(false)
-  return <Link href={href} className={className} draggable={false} aria-label={label}
+  return <Link href={href} className={className} draggable={false} aria-label={label ?? (id?'Lihat proyek '+title:'View '+title+' project')}
     onPointerDown={event=>{
       start.current=[event.clientX,event.clientY]
       dragged.current=false

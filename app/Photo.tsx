@@ -1,11 +1,14 @@
 'use client'
+import {useIndonesian} from './LanguageProvider'
 import PrintViewer from './PrintViewer'
 import {useEffect,useRef,useState, type PointerEvent} from 'react'
 
 function Front(){
-  return <figure><div className="portrait"><img src="/akbar.webp" width="814" height="1100" alt="Akbar Pratama" draggable={false}/></div><figcaption>Yep, that’s me!</figcaption></figure>
+  const id = useIndonesian()
+  return <figure><div className="portrait"><img src="/akbar.webp" width="814" height="1100" alt="Akbar Pratama" draggable={false}/></div><figcaption>{id ? "Yap, itu saya!" : "Yep, that’s me!"}</figcaption></figure>
 }
 export default function Photo(){
+  const id = useIndonesian()
   const anchor=useRef<HTMLButtonElement>(null)
   const [open,setOpen]=useState(false)
   const [lift,pull]=useState([0,0])
@@ -34,15 +37,15 @@ export default function Photo(){
   }
   function show(){setOpen(true)}
   return <div className="album">
-    <div className="hint">Psst… pull my photo! <span>↴</span></div>
-    <button ref={anchor} className="peel" aria-label="Pick up my photo" aria-haspopup="dialog"
+    <div className="hint">{id ? "Psst… coba tarik foto saya!" : "Psst… pull my photo!"} <span>↴</span></div>
+    <button ref={anchor} className="peel" aria-label={id?'Angkat foto saya':'Pick up my photo'} aria-haspopup="dialog"
       style={{transform:'translate('+lift[0]+'px,'+lift[1]+'px)',opacity:open?0:undefined}}
       onPointerDown={begin} onPointerMove={e=>{
         if(!e.currentTarget.hasPointerCapture(e.pointerId))return
         pull([e.clientX-start.current.x,e.clientY-start.current.y])
       }} onLostPointerCapture={()=>{pull([0,0])}}
       onPointerUp={show} onClick={show}><Front/></button>
-    {open&&anchor.current&&<PrintViewer portrait origin={anchor.current} label="About Akbar" front={<Front/>} onDismiss={()=>setOpen(false)}
-      back={<><strong>Muhammad Akbar Pratama Hantoro</strong><small>Born in</small><p>Yogyakarta, Indonesia<br/>July 22, 2005</p><small>Living in</small><p>Sleman, Yogyakarta</p><i>Akbar ✧</i></>}/>}
+    {open&&anchor.current&&<PrintViewer portrait origin={anchor.current} label={id?'Tentang Akbar':'About Akbar'} front={<Front/>} onDismiss={()=>setOpen(false)}
+      back={<><strong>Muhammad Akbar Pratama Hantoro</strong><small>{id ? "Lahir di" : "Born in"}</small><p>Yogyakarta, Indonesia<br/>{id ? "22 Juli 2005" : "July 22, 2005"}</p><small>{id ? "Tinggal di" : "Living in"}</small><p>Sleman, Yogyakarta</p><i>Akbar ✧</i></>}/>}
   </div>
 }

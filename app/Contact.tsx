@@ -1,4 +1,5 @@
 'use client'
+import {useIndonesian} from './LanguageProvider'
 import {useRef} from 'react'
 import gsap from 'gsap'
 import {ScrollTrigger} from 'gsap/ScrollTrigger'
@@ -7,6 +8,7 @@ import {useGSAP} from '@gsap/react'
 gsap.registerPlugin(ScrollTrigger,useGSAP)
 
 export function Letter(){
+  const id = useIndonesian()
   const ref=useRef<HTMLDivElement>(null)
   useGSAP(()=>{
     const media=gsap.matchMedia()
@@ -26,12 +28,12 @@ export function Letter(){
   },{scope:ref})
   return <div className="mail" ref={ref}>
     <div className="paper-letter">
-      <div className="fold-top"><span data-ink="">Hey, thanks for stopping by!</span></div>
+      <div className="fold-top"><span data-ink="">{id ? "Hei, terima kasih sudah mampir!" : "Hey, thanks for stopping by!"}</span></div>
       <div className="fold-center">
-        <p data-ink="">I’m open to internships and junior developer roles.</p>
-        <p data-ink="">If you have an interesting project, a chance to work together, or just want to chat about tech, feel free to get in touch.</p>
+        <p data-ink="">{id ? "Saat ini saya terbuka untuk kesempatan magang maupun posisi junior developer." : "I’m open to internships and junior developer roles."}</p>
+        <p data-ink="">{id ? "Kalau kamu punya proyek menarik, kesempatan bekerja bersama, atau sekadar ingin mengobrol tentang teknologi, jangan ragu untuk menghubungi saya." : "If you have an interesting project, a chance to work together, or just want to chat about tech, feel free to get in touch."}</p>
       </div>
-      <div className="fold-bottom"><span data-ink="">See you!<br/>Akbar</span></div>
+      <div className="fold-bottom"><span data-ink="">{id ? "Sampai jumpa!" : "See you!"}<br/>Akbar</span></div>
     </div>
   </div>
 }

@@ -1,5 +1,6 @@
 'use client'
 
+import {useIndonesian} from './LanguageProvider'
 import {useEffect, useRef, useState, type KeyboardEvent, type PointerEvent} from 'react'
 import './stickers.css'
 
@@ -12,6 +13,7 @@ export default function Sticker({name, label, x, card}: {
   x: number
   card?: number
 }) {
+  const id = useIndonesian()
   const button = useRef<HTMLButtonElement>(null)
   const drag = useRef<{id: number; start: Point; pointer: Point} | null>(null)
   const [held, setHeld] = useState(false)
@@ -121,7 +123,7 @@ export default function Sticker({name, label, x, card}: {
   }
 
   return <button ref={button} type="button" className={`portfolio-sticker sticker-${name}`}
-    aria-label={`${label} sticker. Drag or use arrow keys to move.`}
+    aria-label={id ? `Stiker ${label}. Geser atau gunakan tombol panah.` : `${label} sticker. Drag or use arrow keys to move.`}
     data-held={held} data-lenis-prevent-touch=""
     onPointerDown={pickUp} onPointerMove={move} onPointerUp={putDown}
     onPointerCancel={putDown} onLostPointerCapture={putDown}
