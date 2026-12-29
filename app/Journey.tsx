@@ -102,7 +102,7 @@ export default function Journey({memories}:{memories:Memory[]}){
   <div ref={board} className="journal-board sticker-surface">
    <svg className="route" aria-hidden="true"><defs><mask id="flight-ink" maskUnits="userSpaceOnUse" x="-5%" y="-5%" width="110%" height="110%"><path className="reveal-route" stroke="white" strokeWidth="7" fill="none"/></mask></defs><path className="trail" mask="url(#flight-ink)"/></svg>
    <svg className="plane" viewBox="0 0 54 42" aria-hidden="true"><path d="M2 2 52 21 2 40 12 21Z M12 21 52 21 17 29 2 40" stroke="#40392f" fill="#fff" strokeWidth="1.6"/></svg>
-   {memories.map((m,i)=><article className="memory" key={m.title}>
+   {memories.map((m,i)=><article className="memory" key={m.key ?? m.title} data-memory={m.key}>
     <div className="journey-print" role="button" tabIndex={0} aria-label={(id?'Lihat ':'View ')+m.title}
       onClick={()=>open(i)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i)}}}
       style={{visibility:lifted===i?'hidden':undefined,cursor:'pointer'}}>
@@ -110,10 +110,10 @@ export default function Journey({memories}:{memories:Memory[]}){
      <div className="journal-caption"><small>{m.year}</small><h3>{m.title}</h3><p>{m.caption}</p><button className="link details-button" onClick={e=>{e.stopPropagation();open(i)}}>{id ? "Lihat detail" : "View details"} <Arrow/></button></div>
     </div>
    </article>)}
-   <Sticker name="book" label={id?'Buku catatan':'Notebook'} x={.78} card={0}/>
-   <Sticker name="gdgoc" label="GDGoC" x={.81} card={2}/>
-   <Sticker name="flag" label={id?'Bendera finis':'Finish flag'} x={.77} card={4}/>
-   <Sticker name="globe" label="Globe" x={.21} card={5}/>
+   <Sticker name="book" label={id?'Buku catatan':'Notebook'} x={.78} card="0"/>
+   <Sticker name="gdgoc" label="GDGoC" x={.81} card="1"/>
+   <Sticker name="flag" label={id?'Bendera finis':'Finish flag'} x={.77} card="3"/>
+   <Sticker name="globe" label="Globe" x={.21} card="5"/>
    <span aria-hidden="true" className="journey-dock"/>
   </div>
   <details className="credentials"><summary>{id ? "Beberapa hal yang saya pelajari" : "A few things I’ve learned"}</summary><a href="https://www.dicoding.com/certificates/KEXL1V1LMXG2">{id ? "Dasar JavaScript" : "JavaScript fundamentals"} · 2024 <Arrow/></a><a href="https://www.dicoding.com/certificates/72ZDKG50LPYW">{id ? "Pengembangan back-end" : "Back-end development"} · 2026 <Arrow/></a></details>

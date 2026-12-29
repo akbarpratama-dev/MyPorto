@@ -10,8 +10,8 @@ type StickerName = 'coding' | 'book' | 'gdgoc' | 'flag' | 'globe'
 export default function Sticker({name, label, x, card}: {
   name: StickerName
   label: string
-  x: number
-  card?: number
+  x?: number
+  card?: string
 }) {
   const id = useIndonesian()
   const button = useRef<HTMLButtonElement>(null)
@@ -30,7 +30,8 @@ export default function Sticker({name, label, x, card}: {
   useEffect(() => {
     const node = button.current!
     const surface = node.parentElement!
-    const anchor = card === undefined ? null : surface.querySelectorAll<HTMLElement>('.memory')[card]
+    const anchor = surface.querySelector<HTMLElement>(card === undefined ? '.album' : `[data-memory="${card}"]`)
+    if (!anchor) return
     let saved: Point | null = null
     try {
       const value = JSON.parse(localStorage.getItem(storageKey) ?? 'null')
@@ -39,12 +40,12 @@ export default function Sticker({name, label, x, card}: {
       // Stickers can also be moved when storage is unavailable.
     }
 
-    function layout() {
+    const layout = () => {
       if (drag.current) return
       const limit = bounds(node)
       const natural = {
-        x: surface.clientWidth * x - node.offsetWidth / 2,
-        y: anchor ? anchor.offsetTop + 28 : Math.min(112, surface.clientHeight * .16),
+        x: (x === undefined ? anchor.offsetLeft : surface.clientWidth * x) - node.offsetWidth / 2,
+        y: anchor.offsetTop + (card === undefined ? anchor.offsetHeight * .78 - node.offsetHeight / 2 : 28),
       }
       const placed = node.dataset.moved ? {
         x: node.offsetLeft,
@@ -56,10 +57,11 @@ export default function Sticker({name, label, x, card}: {
 
     const resize = new ResizeObserver(layout)
     resize.observe(surface)
-    if (anchor) surface.querySelectorAll('.memory').forEach(memory => resize.observe(memory))
+    resize.observe(anchor)
+    if (card !== undefined) surface.querySelectorAll('.memory').forEach(memory => resize.observe(memory))
     layout()
     return () => resize.disconnect()
-  }, [card, storageKey, x])
+  }, [card, storageKey, x, id])
 
   function place(node: HTMLButtonElement, point: Point) {
     const limit = bounds(node)
@@ -103,8 +105,10 @@ export default function Sticker({name, label, x, card}: {
 
   function putDown(event: PointerEvent<HTMLButtonElement>) {
     if (drag.current?.id !== event.pointerId) return
+    const {start} = drag.current
     drag.current = null
-    remember(event.currentTarget)
+    const node = event.currentTarget
+    if (node.offsetLeft !== start.x || node.offsetTop !== start.y) remember(node)
     setHeld(false)
   }
 

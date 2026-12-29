@@ -83,7 +83,7 @@ export default async function Home() {
           <ScrollRevealText text={id ? "Saya Akbar, mahasiswa Informatika yang senang mendesain dan membangun aplikasi web. Rasa penasaran sering membawa saya mencoba banyak hal, mulai dari pengembangan web, AI, otomasi, hingga membuat game. Saya juga senang melihat bagaimana developer lain menyelesaikan masalah dengan pendekatan yang berbeda." : "I’m Akbar, an Informatics student who likes designing and building web apps. Curiosity has led me to try a lot of things: web development, AI, automation, even making games. I also like seeing how other developers solve the same problem in a different way."}/>
           <ScrollRevealText text={id ? "Saat ini, saya ingin mendapatkan lebih banyak pengalaman bekerja bersama tim developer, belajar dari cara mereka menulis dan meninjau kode, serta ikut membangun software yang benar-benar digunakan orang." : "Right now I want more experience working with a team of developers. I want to learn from how they write and review code, and help build software people really use."}/>
         </div>
-        <Sticker name="coding" label="Coding" x={.14}/>
+        <Sticker name="coding" label="Coding"/>
       </section>
       <Projects projects={projects}/>
       <Journey memories={memories}/>
