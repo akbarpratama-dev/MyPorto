@@ -54,28 +54,45 @@ export const projects:Project[] = [
     },
   },
   {
-    name:'Lektura', slug:'lektura', category:'Academic AI Assistant',
-    year:'2025–2026',
-    stack:'React · n8n · Pinecone · OpenAI · Supabase',
-    result:'Find answers in academic documents without reading every page.',
-    cover:'/lektura.webp', alt:'Lektura chat workspace for academic documents',
-    about:'Have you ever opened a thesis handbook just to find the answer to one simple question?\n\nLektura makes that easier. Students ask in everyday language and get an answer based on the academic documents loaded into the system, not on an internet search.\n\nIt uses Retrieval-Augmented Generation (RAG). The web app and the Telegram bot are connected to the same documents.',
-    contribution:'In this team project, I built the backend logic in n8n and designed and developed the frontend in React.\n\nI worked on how questions are sent, how responses are processed and received, how session IDs are managed, and how the chat interface connects to the RAG system.\n\nMy teammate built the Telegram bot.',
-    stepsHeading:'From document to answer',
+    name:'Wellbit', slug:'wellbit', year:'2026', category:'Health & fitness mobile app',
+    stack:'Next.js · React · TypeScript · IndexedDB',
+    video:'/wellbit.mp4', cover:'/wellbit.webp', fullFrame:true,
+    alt:'Wellbit meal screen where 1.5 scoops of rice count as 263 calories',
+    result:'A diet journal with everyday Indonesian portions, daily activity, and weight progress.',
+    problem:'It started when a friend asked me for an app to help with their diet. They wanted to lose weight, didn’t always have time for the gym, and already wore a Huawei Band.\n\nMost calorie apps ask for grams. At home, nobody weighs their rice. And the activity from a band usually lives in a different app from the food journal.',
+    about:'Wellbit is a mobile app for logging meals, following daily activity, and watching weight change over time, all in one place.\n\nFood is measured the way people serve it at home: a scoop of rice, a piece of chicken, a bowl of soup. You set the portion and Wellbit estimates the calories, protein, carbs, and fat.\n\nIt’s made for days without the gym too. The app is in Indonesian.',
+    contribution:'I designed and built Wellbit, from the logo to every screen.\n\nI started with the part people touch: logging a meal, changing a portion, and reading the day at a glance. Storage on a server and a real band connection come after that feels right.\n\nThe estimates come from food data and simple rules, not generative AI. There is no account, and your entries stay on your phone.',
+    stepsHeading:'How Wellbit works',
     steps:[
       {
-        title:'Index documents and retrieve context',
-        image:'/lektura-workflow.webp',
-        alt:'n8n execution showing a successful run of the Lektura workflow',
-        text:'An n8n workflow processes PDF and Word documents from Google Drive. It splits the text into small passages, turns them into embeddings with OpenAI, and stores them in Pinecone.\n\nWhen a student sends a question from the web app, the question and session ID go to n8n. The system finds the relevant passages and gives them to GPT-4o as context, and the answer comes back as JSON.\n\nConversation history is stored separately in Supabase PostgreSQL.',
+        title:'Log your meal',
+        image:'/wellbit-log.webp',
+        alt:'Two phone screens: a photo of grilled chicken with rice, and a search for grilled chicken',
+        text:'Take a photo if you want to remember the meal, or skip it.\n\nThe photo is only a note. You choose the food yourself from the list.',
       },
       {
-        title:'Test with a real thesis handbook',
-        image:'/lektura-chat.webp',
-        alt:'Web chat answering a question about the UII Islamic Education thesis handbook',
-        text:'I tested the system with the thesis handbook from UII’s Islamic Education program.\n\nI asked about the thesis guidelines and checked how the system used the document to answer questions about the handbook’s purpose and academic requirements.\n\nThe screenshots show the conversation in the web app and a successful run of the n8n workflow.',
+        title:'Count in scoops, not grams',
+        image:'/wellbit-portion.webp',
+        alt:'The same meal before and after changing rice from 1 scoop to 1.5 scoops',
+        text:'Tap plus and one scoop of rice becomes one and a half. The estimate goes from 175 to 263 calories, and the total for the meal changes with it.\n\nIn this example, one scoop is set to 100 grams.',
+      },
+      {
+        title:'See your day at a glance',
+        image:'/wellbit-day.webp',
+        alt:'Home screen with a calorie summary, three nutrient rings, and colored tiles',
+        text:'Calories and nutrients are at the top. Below them are steps, water, meals, weight, sleep, and heart rate.\n\nCalories you burn are shown as an estimate, but they never add to what you can eat.',
+      },
+      {
+        title:'Follow your progress',
+        image:'/wellbit-progress.webp',
+        alt:'Activity screen beside a weight chart covering four weeks',
+        text:'Weight goes up and down from day to day, so the chart also draws a 7-day average. That makes the direction easier to see.\n\nThe activity screen here uses sample data.',
       },
     ],
+    closing:{
+      title:'Next: Huawei Band',
+      text:'Wellbit is still a prototype. I plan to connect it to the Huawei Band series through Huawei Health, so steps, sleep, heart rate, and workouts can sit next to the food journal.\n\nThat connection isn’t live yet. Access and permissions still have to be tested, so the activity numbers in the video and pictures are simulated.\n\nGrilled chicken photo: IHLubis, Wikimedia Commons, CC BY-SA 4.0, cropped. The images and video that use it are shared under the same license.',
+    },
   },
   {
     name:'Parkir, Bang!', slug:'parkir-bang', year:'2026', category:'CSS learning game',
@@ -144,6 +161,30 @@ export const projects:Project[] = [
       },
     ],
   },
+  {
+    name:'Lektura', slug:'lektura', category:'Academic AI Assistant',
+    year:'2025–2026',
+    stack:'React · n8n · Pinecone · OpenAI · Supabase',
+    result:'Find answers in academic documents without reading every page.',
+    cover:'/lektura.webp', alt:'Lektura chat workspace for academic documents',
+    about:'Have you ever opened a thesis handbook just to find the answer to one simple question?\n\nLektura makes that easier. Students ask in everyday language and get an answer based on the academic documents loaded into the system, not on an internet search.\n\nIt uses Retrieval-Augmented Generation (RAG). The web app and the Telegram bot are connected to the same documents.',
+    contribution:'In this team project, I built the backend logic in n8n and designed and developed the frontend in React.\n\nI worked on how questions are sent, how responses are processed and received, how session IDs are managed, and how the chat interface connects to the RAG system.\n\nMy teammate built the Telegram bot.',
+    stepsHeading:'From document to answer',
+    steps:[
+      {
+        title:'Index documents and retrieve context',
+        image:'/lektura-workflow.webp',
+        alt:'n8n execution showing a successful run of the Lektura workflow',
+        text:'An n8n workflow processes PDF and Word documents from Google Drive. It splits the text into small passages, turns them into embeddings with OpenAI, and stores them in Pinecone.\n\nWhen a student sends a question from the web app, the question and session ID go to n8n. The system finds the relevant passages and gives them to GPT-4o as context, and the answer comes back as JSON.\n\nConversation history is stored separately in Supabase PostgreSQL.',
+      },
+      {
+        title:'Test with a real thesis handbook',
+        image:'/lektura-chat.webp',
+        alt:'Web chat answering a question about the UII Islamic Education thesis handbook',
+        text:'I tested the system with the thesis handbook from UII’s Islamic Education program.\n\nI asked about the thesis guidelines and checked how the system used the document to answer questions about the handbook’s purpose and academic requirements.\n\nThe screenshots show the conversation in the web app and a successful run of the n8n workflow.',
+      },
+    ],
+  },
   {name:'LaporWarga', slug:'laporwarga', year:'2026', presentedAt:'UII Informatics Expo', category:'Citizen reporting platform', repo:'LaporWarga', stack:'PHP · MySQL · Docker',
    result:'Residents report problems in their area to the government and follow what happens next.', alt:'LaporWarga homepage with reporting and tracking options', video:'/laporwarga.webm',
    about:'Reporting a problem in your neighborhood shouldn’t be confusing.\n\nSay a fallen tree is blocking the road. Residents need somewhere to report it, and they also want to know it’s being handled and to follow the process openly.\n\nLaporWarga connects residents’ reports with the staff who deal with them.\n\nBoth sides follow the same report, from the moment it’s received until the problem is fixed.',
@@ -189,7 +230,7 @@ export const reportSteps = [
    text: 'With a report code, residents can look back at the details and photo they sent.\n\nThey can also see whether the report is waiting, in progress, or done.'},
 ]
 
-const mockups = ['unvibe','laporwarga','parkir-bang','lektura','tofu-revenge','timerly']
-/** Laptop photo for project cards. A project added later in Sanity falls back to its cover. */
+const mockups = ['unvibe','laporwarga','parkir-bang','lektura','tofu-revenge','wellbit','timerly']
+/** Device photo for project cards. A project added later in Sanity falls back to its cover. */
 export const cardImage = ({slug,cover}:Project) =>
   slug && mockups.includes(slug) ? '/mockups/'+slug+'.webp' : cover || '/'+slug+'.webp'

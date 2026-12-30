@@ -92,6 +92,36 @@
     "contribution": "Saya membangun game ini menggunakan Three.js dan TypeScript.\n\nBagian yang paling menarik bagi saya adalah mekanik pemotongan objek 3D. Saya ingin setiap tebasan benar-benar mengubah bentuk tahu, bukan hanya mengurangi angka kesehatan.\n\nSetiap kali terkena tebasan, objek tahu terbelah dan pemain melanjutkan permainan menggunakan potongan terbesar yang tersisa.\n\nSaya juga membuat perilaku koki yang dapat membaca kebiasaan pemain dalam menghindari serangan dan menyesuaikan bidikannya berdasarkan pola tersebut.",
     "stepsHeading": "Cara bertahan hidup sebagai tahu"
   },
+  "wellbit": {
+    "category": "Aplikasi mobile kesehatan & kebugaran",
+    "result": "Jurnal diet dengan takaran makanan Indonesia, aktivitas harian, dan progres berat badan.",
+    "steps": [
+      {
+        "title": "Catat makananmu",
+        "text": "Foto makananmu kalau mau diingat, atau lewati saja.\n\nFotonya hanya catatan. Makanannya tetap kamu pilih sendiri dari daftar."
+      },
+      {
+        "title": "Hitung pakai centong, bukan gram",
+        "text": "Tekan tombol tambah, dan satu centong nasi menjadi satu setengah. Perkiraannya berubah dari 175 menjadi 263 kkal, dan total makanannya ikut berubah.\n\nDi contoh ini, satu centong diatur 100 gram."
+      },
+      {
+        "title": "Lihat harimu sekilas",
+        "text": "Kalori dan nutrisi ada di bagian atas. Di bawahnya ada langkah, air minum, makan, berat badan, tidur, dan detak jantung.\n\nKalori yang terbakar ditampilkan sebagai perkiraan, tetapi tidak menambah jatah makanmu."
+      },
+      {
+        "title": "Ikuti perkembanganmu",
+        "text": "Berat badan naik turun setiap hari, jadi grafiknya juga menampilkan rata-rata 7 hari. Dengan begitu, arahnya lebih mudah terlihat.\n\nLayar aktivitas di sini memakai data contoh."
+      }
+    ],
+    "problem": "Proyek ini berawal ketika seorang teman meminta dibuatkan aplikasi untuk membantu dietnya. Ia ingin menurunkan berat badan, tidak selalu punya waktu ke gym, dan sudah memakai Huawei Band.\n\nKebanyakan aplikasi kalori meminta ukuran gram. Padahal di rumah, tidak ada yang menimbang nasi. Data aktivitas dari band juga biasanya ada di aplikasi yang berbeda dengan jurnal makanan.",
+    "about": "Wellbit adalah aplikasi mobile untuk mencatat makanan, memantau aktivitas harian, dan mengikuti perubahan berat badan di satu tempat.\n\nTakarannya mengikuti kebiasaan di rumah: secentong nasi, sepotong ayam, semangkuk sayur. Kamu mengatur porsinya, lalu Wellbit memperkirakan kalori, protein, karbohidrat, dan lemaknya.\n\nWellbit juga dibuat untuk hari-hari tanpa gym.",
+    "contribution": "Saya merancang dan membangun Wellbit, dari logo sampai setiap layarnya.\n\nSaya mulai dari bagian yang langsung dipakai: mencatat makanan, mengubah porsi, dan membaca ringkasan harian. Penyimpanan di server dan koneksi band yang sebenarnya menyusul setelah alurnya terasa pas.\n\nPerkiraannya berasal dari data makanan dan aturan sederhana, bukan AI generatif. Tidak perlu membuat akun, dan catatanmu tersimpan di HP-mu.",
+    "stepsHeading": "Cara kerja Wellbit",
+    "closing": {
+      "title": "Berikutnya: Huawei Band",
+      "text": "Wellbit masih berupa prototipe. Saya berencana menghubungkannya dengan seri Huawei Band melalui Huawei Health, supaya langkah, tidur, detak jantung, dan olahraga bisa berdampingan dengan jurnal makanan.\n\nKoneksi itu belum berjalan. Akses dan izinnya masih perlu diuji, jadi angka aktivitas di video dan gambar adalah data simulasi.\n\nFoto ayam bakar: IHLubis, Wikimedia Commons, CC BY-SA 4.0, dipotong. Gambar dan video yang memakainya dibagikan dengan lisensi yang sama."
+    }
+  },
   "laporwarga": {
     "category": "Platform pelaporan warga",
     "result": "Mempermudah warga melaporkan masalah di lingkungan sekitar kepada pemerintah dan memantau tindak lanjutnya.",

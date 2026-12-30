@@ -139,6 +139,9 @@ nav a {font-size:clamp(26px,min(4.3vw,5.6vh),52px)}
 @media (hover:hover) {
   .abilities article:hover {--fill:1;--label:#fff;--pill:rgb(245 239 226 / 8%);--edge:rgb(245 239 226 / 45%)}
 }
+@media (hover:none) {
+  .abilities article[data-reading] {--fill:1;--label:#fff;--pill:rgb(245 239 226 / 8%);--edge:rgb(245 239 226 / 45%)}
+}
 .process ol {display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:2%;padding:25px 1% 20px;scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
 .process li {flex:0 0 18.4%;scroll-snap-align:start;text-align:left}
 .sketch {padding:6%;background:var(--sheet);box-shadow:2px 6px 12px #43240724;transform:rotate(-3deg);transition:transform .3s;margin:0 0 26px;text-align:center;position:relative}

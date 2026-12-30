@@ -82,12 +82,15 @@ export default async function ProjectPage({params}:{params:Promise<{slug:string}
       <section className="more-cases">
         <h2>{id ? "Proyek lainnya" : "More projects"}</h2>
         {more.map(item=>{
-          const preview = <><img src={cardImage(item)} alt="" loading="lazy"/>{item.name} <Arrow/></>
+          const preview = <><span className="case-window"><img src={cardImage(item)} alt="" loading="lazy"/></span>{item.name} <Arrow/></>
           return item.slug
             ? <ProjectLink key={item.slug} slug={item.slug} title={item.name} className="case-link">{preview}</ProjectLink>
             : <a key={item.name} href={'/#'+item.name.toLowerCase()}>{preview}</a>
         })}
       </section>
+      <div className="all-cases">
+        <ProjectLink href="/projects" title={id?'Proyek':'Projects'} label={id?'Lihat semua proyek':'See all projects'} className="primary">{id ? "Lihat semua proyek" : "See all projects"} <Arrow/></ProjectLink>
+      </div>
       <Bird/>
     </main>
   </>

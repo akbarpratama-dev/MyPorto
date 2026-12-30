@@ -1,5 +1,6 @@
 import {isIndonesian} from './language'
 import {LanguageProvider} from './LanguageProvider'
+import Parallax from './Parallax'
 import {ProjectTransition} from './ProjectTransition'
 import { GeistSans } from 'geist/font/sans'
 import { GeistMono } from 'geist/font/mono'
@@ -13,5 +14,5 @@ export async function generateMetadata(){
 
 export default async function Layout({children}: {children: React.ReactNode}) {
   const id = await isIndonesian()
-  return <html lang={id?'id':'en'} className={GeistSans.variable+' '+GeistMono.variable}><body><LanguageProvider id={id}><ProjectTransition>{children}</ProjectTransition></LanguageProvider></body></html>
+  return <html lang={id?'id':'en'} className={GeistSans.variable+' '+GeistMono.variable}><body><LanguageProvider id={id}><Parallax/><ProjectTransition>{children}</ProjectTransition></LanguageProvider></body></html>
 }

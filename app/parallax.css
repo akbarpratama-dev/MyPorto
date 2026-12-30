@@ -1,0 +1,20 @@
+/* --drift runs from -1 to 1 and is set by Parallax.tsx. The separate translate and
+   scale properties leave the existing transform animations alone. */
+.case-window {display:block;overflow:hidden;margin-bottom:12px}
+.case-study .case-window img {display:block;margin-bottom:0}
+
+@media(prefers-reduced-motion:no-preference){
+  .journey-print .journal-image:not(.deck) {overflow:hidden}
+  .journey-print .journal-image:not(.deck) img,.gallery .print-window img,.case-window img {
+    scale:1.12;
+    translate:0 calc(var(--drift,0)*5.5%);
+  }
+  /* The photo file has a name printed near the bottom and cut corners at the top.
+     This range keeps both outside the frame. */
+  .portrait img {scale:1.065;translate:0 calc(-1.4% + var(--drift,0)*4%)}
+  /* Step pictures are screenshots, so the whole print moves and nothing is cropped. */
+  .case-study figure a {translate:0 calc(var(--drift,0)*34px)}
+}
+@media(max-width:767px) and (prefers-reduced-motion:no-preference){
+  .case-study figure a {translate:0 calc(var(--drift,0)*9px)}
+}

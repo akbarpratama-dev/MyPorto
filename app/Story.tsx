@@ -50,7 +50,16 @@ export {default as Journey} from './Journey'
 
 export function Capabilities(){
   const id = useIndonesian()
-  return <section className="chapter abilities" id="capabilities" tabIndex={-1}>
+  const root = useRef<HTMLElement>(null)
+  useEffect(()=>{
+    // Touch screens have no hover, so the row crossing the middle of the screen lights up.
+    const observer = new IntersectionObserver(entries=>{
+      for(const entry of entries) entry.target.toggleAttribute('data-reading',entry.isIntersecting)
+    },{rootMargin:'-50% 0px -50% 0px'})
+    root.current!.querySelectorAll('article').forEach(row=>observer.observe(row))
+    return ()=>observer.disconnect()
+  },[])
+  return <section ref={root} className="chapter abilities" id="capabilities" tabIndex={-1}>
     <h2>{id ? "Apa yang bisa saya bantu?" : "What can I help with?"}</h2>
     {capabilities.map(({name,text,focus,tools},i)=><article key={name}>
       <small>0{i+1}</small>
