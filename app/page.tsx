@@ -51,6 +51,7 @@ const contacts = [
 export default async function Home() {
   const id = await isIndonesian()
   const [projects, memories] = await Promise.all([getProjects(), getMemories()])
+  const featured = projects.slice(0,5)
   return <>
     <Nav/>
     <main id="home" tabIndex={-1}>
@@ -85,7 +86,7 @@ export default async function Home() {
         </div>
         <Sticker name="coding" label="Coding"/>
       </section>
-      <Projects projects={projects}/>
+      <Projects projects={featured}/>
       <Journey memories={memories}/>
       <Capabilities/>
       <Toolbox/>
@@ -107,7 +108,7 @@ export default async function Home() {
           </div>
           <Signature/>
         </div>
-        <Receipt projects={projects.slice(0,4).map(({name,category})=>({name,category}))}>
+        <Receipt projects={featured.map(({name,category})=>({name,category}))}>
           {contacts.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
         </Receipt>
       </div>

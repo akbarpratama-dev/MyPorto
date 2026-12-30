@@ -104,7 +104,7 @@ export default function Projects({projects}:{projects:Project[]}){
 
   return <section ref={root} id="projects" tabIndex={-1} aria-labelledby="projects-heading">
     <h2 id="projects-heading">{id ? "Hal-hal yang pernah saya buat" : "Things I’ve made"}</h2>
-    {projects.slice(0,4).map((project,index)=>{
+    {projects.map((project,index)=>{
       const key=project.slug || project.name.toLowerCase()
       const cover=project.cover || '/'+key+'.webp'
       const Print = project.slug ? ProjectLink : 'div'

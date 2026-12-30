@@ -8,6 +8,9 @@ export type Project = {
   closing?:{title:string; text:string}
   /** Shown first. The about text then becomes the solution. */
   problem?:string
+  research?:{title:string; text:string}
+  process?:{title:string; text:string}
+  role?:string
   about?:string; contribution?:string; stepsHeading?:string; year?:string; presentedAt?:string; steps?:Step[]
 }
 export const projects:Project[] = [
@@ -125,6 +128,32 @@ export const projects:Project[] = [
     ],
   },
   {
+    name:'EduMatch', slug:'edumatch', year:'2025', category:'Mobile UX Design',
+    stack:'Figma · Design Thinking', presentedAt:'GEMASTIK', role:'Team Lead · The Navigators',
+    cover:'/edumatch.webp', fullFrame:true,
+    alt:'Three phones showing the interest survey, suggested majors and the Informatics program at ITB',
+    result:'A mobile prototype that helps students explore college majors through their interests, first-year courses and possible careers.',
+    problem:'What would I study in my first semester of computer science? What jobs could I explore after graduation?\n\nStudents often knew the names of popular majors but struggled to picture a typical semester. Comparing options meant piecing together course lists, campus information and career advice from different sources.',
+    research:{
+      title:'What 55 people told us',
+      text:'We surveyed 17 final-year high school students, 4 gap-year students and 34 university students. We also interviewed an education professional about how students make these decisions.\n\nCareer prospects were a priority, yet students also wanted to know what they would actually study. We decided to show both alongside each program so students could judge the fit for themselves.',
+    },
+    process:{
+      title:'From research to paper sketches',
+      text:'We mapped the responses into two personas. Dina, a high school senior, liked biology, drawing and communication. Ali, already studying Informatics, wondered whether to switch majors.\n\nTheir questions shaped our sketches. Dina needed a starting point, while Ali needed a way to look inside a different program. We sketched a short survey and a separate path for browsing courses and careers.',
+    },
+    about:'EduMatch lets students start with everyday interests or look up a program directly. Each suggestion leads to details about the university, its curriculum and the kinds of work graduates can pursue.\n\nOur proposal outlined how AI could personalize recommendations. We used sample matches in Figma to show how students would explore them.',
+    contribution:'I led The Navigators, a team of three, for the GEMASTIK UX design competition. My teammates and I shared the research, mapped the user flows, sketched the screens, built the Figma prototype and wrote the proposal together.',
+    stepsHeading:'From a hobby to a possible career',
+    steps:[
+      {image:'/edumatch/survey.png',alt:'A survey question about hobbies at home',title:'Start with a familiar question',text:'“What do you like doing at home?” A student can choose reading, drawing or playing music even if they have no idea which major to pick.'},
+      {image:'/edumatch/results.png',alt:'Survey summary and four suggested majors',title:'Explore a few options',text:'Students see a short explanation of their interests alongside several suggested majors. They can open any option, including one they might never have considered.'},
+      {image:'/edumatch/major.png',alt:'Informatics at ITB with fees and first-semester courses',title:'Look inside a program',text:'Take Informatics at ITB. A student can check tuition and accreditation, then scroll down to see courses such as programming logic and algorithms.'},
+      {image:'/edumatch/roadmap.png',alt:'A semester timeline for the Informatics program',title:'Follow the curriculum',text:'The roadmap groups courses by semester. Students can see how early programming and mathematics classes lead into databases and computer networks.'},
+      {image:'/edumatch/careers.png',alt:'Career paths, suggested skills and example jobs',title:'Connect classes to careers',text:'Students can explore roles like software engineer and UI/UX designer, then compare the skills employers look for with the subjects they would study.'},
+    ],
+  },
+  {
     name:'Tofu Revenge', slug:'tofu-revenge', year:'2026', category:'3D browser game',
     live:'https://tofu-revenge-game.vercel.app/',
     stack:'Three.js · TypeScript · Vite',
@@ -230,7 +259,7 @@ export const reportSteps = [
    text: 'With a report code, residents can look back at the details and photo they sent.\n\nThey can also see whether the report is waiting, in progress, or done.'},
 ]
 
-const mockups = ['unvibe','laporwarga','parkir-bang','lektura','tofu-revenge','wellbit','timerly']
+const mockups = ['edumatch','unvibe','laporwarga','parkir-bang','lektura','tofu-revenge','wellbit','timerly']
 /** Device photo for project cards. A project added later in Sanity falls back to its cover. */
 export const cardImage = ({slug,cover}:Project) =>
   slug && mockups.includes(slug) ? '/mockups/'+slug+'.webp' : cover || '/'+slug+'.webp'

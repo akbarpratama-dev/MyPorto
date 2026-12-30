@@ -56,7 +56,7 @@ function translateProject(project:Project):Project {
   const copy = translations[project.slug as keyof typeof translations]
   if(!copy) return project
   const steps = project.steps ?? (project.slug==='laporwarga' ? reportSteps : undefined)
-  return {...project,...copy,alt:'Tampilan '+project.name,
+  return {...project,...copy,alt:'alt' in copy ? copy.alt : 'Tampilan '+project.name,
     steps:steps?.map((step,i)=>{
       const entry = copy.steps[i]
       return entry ? {...step,...entry,alt:project.name+' — '+entry.title} : step

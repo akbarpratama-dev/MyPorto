@@ -162,5 +162,45 @@
     "about": "Timerly berawal dari kebutuhan sederhana di rumah.\n\nSaat sedang mempersiapkan ujian, adik saya ingin mengetahui soal mana yang membutuhkan waktu paling lama untuk dikerjakan. Dengan begitu, ia bisa mengevaluasi kesulitannya dan menentukan materi apa yang perlu dipelajari kembali.\n\nNamun, timer biasa hanya menunjukkan berapa lama waktu berlalu, tanpa memberikan informasi mengenai waktu yang dihabiskan untuk setiap soal.\n\nAkhirnya, saya membuat Timerly.\n\nAdik saya merasa terbantu dan puas dengan aplikasi yang saya buat. Ia kemudian membagikannya kepada teman-teman SMP-nya, yang juga ikut menggunakannya selama persiapan tryout.",
     "contribution": "Saya merancang Timerly dengan tiga tahapan utama: persiapan, latihan, dan evaluasi.\n\nSelama latihan, tampilan dibuat agar pengguna dapat fokus pada waktu yang tersisa dan nomor soal yang sedang dikerjakan.\n\nSetelah sesi selesai, pengguna dapat melihat bagaimana waktu mereka terbagi di setiap soal dan menggunakan informasi tersebut untuk mengevaluasi latihan berikutnya.",
     "stepsHeading": "Kenali cara kamu mengerjakan soal"
+  },
+  "edumatch": {
+    "category": "Desain UX Seluler",
+    "role": "Ketua Tim · The Navigators",
+    "alt": "Tiga ponsel menampilkan survei minat, rekomendasi jurusan, dan detail Informatika ITB",
+    "result": "Prototipe aplikasi untuk membantu siswa memilih jurusan kuliah berdasarkan minat, mata kuliah yang akan dipelajari, dan peluang kerja setelah lulus.",
+    "problem": "Kalau saya memilih Informatika, apa yang akan saya pelajari di semester pertama? Setelah lulus, pekerjaan apa yang bisa saya coba?\n\nBanyak siswa sudah mengenal nama jurusan populer, tapi masih sulit membayangkan kegiatan kuliahnya. Untuk membandingkan pilihan, mereka harus mencari daftar mata kuliah, informasi kampus, dan prospek kerja di berbagai tempat.",
+    "research": {
+      "title": "Cerita dari 55 responden",
+      "text": "Kami menyurvei 17 siswa kelas XII, 4 lulusan yang sedang mengambil gap year, dan 34 mahasiswa. Kami juga mewawancarai seorang praktisi pendidikan tentang cara siswa menentukan pilihan.\n\nProspek kerja menjadi prioritas. Di saat yang sama, siswa ingin tahu apa yang akan mereka pelajari selama kuliah. Karena itu, kami menampilkan keduanya di setiap jurusan agar siswa bisa menilai sendiri kecocokannya."
+    },
+    "process": {
+      "title": "Dari riset ke sketsa",
+      "text": "Kami merangkum temuan riset menjadi dua persona. Dina, siswi kelas XII, menyukai biologi, menggambar, dan komunikasi. Ali, mahasiswa Informatika, sedang mempertimbangkan pindah jurusan.\n\nDina perlu tahu harus mulai dari mana. Ali ingin mengenal isi jurusan lain. Dari dua kebutuhan ini, kami membuat sketsa alur survei minat dan jalur terpisah untuk langsung menjelajahi mata kuliah serta prospek kerja."
+    },
+    "about": "Di EduMatch, siswa bisa mulai dari hobi sehari-hari atau langsung mencari jurusan. Setiap pilihan mengarah ke informasi kampus, kurikulum, dan pekerjaan yang bisa dijajaki setelah lulus.\n\nDalam proposal, kami merancang konsep rekomendasi berbasis AI. Prototipe Figma menggunakan data contoh untuk memperlihatkan cara siswa menjelajahi rekomendasi tersebut.",
+    "contribution": "Saya memimpin The Navigators, tim beranggotakan tiga orang, dalam kompetisi desain UX GEMASTIK. Kami berbagi tugas di setiap tahap, mulai dari riset, penyusunan alur pengguna, dan pembuatan sketsa hingga merancang prototipe di Figma dan menulis proposal.",
+    "stepsHeading": "Dari hobi ke pilihan karier",
+    "steps": [
+      {
+        "title": "Mulai dari pertanyaan sederhana",
+        "text": "“Apa hobi kamu di rumah?” Siswa bisa memilih membaca, menggambar, atau bermain musik meski belum punya bayangan ingin kuliah di jurusan apa."
+      },
+      {
+        "title": "Jelajahi beberapa pilihan",
+        "text": "Siswa mendapat rangkuman minat beserta beberapa rekomendasi jurusan. Mereka bebas membuka pilihan mana pun, termasuk jurusan yang sebelumnya belum pernah terpikirkan."
+      },
+      {
+        "title": "Kenali isi jurusannya",
+        "text": "Ambil contoh Informatika di ITB. Siswa bisa melihat biaya kuliah dan akreditasi, lalu menggulir layar untuk mengenal mata kuliah seperti Logika Pemrograman dan Algoritma."
+      },
+      {
+        "title": "Ikuti alur perkuliahan",
+        "text": "Peta kurikulum mengelompokkan mata kuliah per semester. Siswa bisa melihat bagaimana dasar pemrograman dan matematika menjadi bekal untuk mempelajari basis data dan jaringan komputer."
+      },
+      {
+        "title": "Hubungkan kuliah dengan karier",
+        "text": "Siswa bisa menjelajahi profesi seperti software engineer dan UI/UX designer, lalu membandingkan keterampilan yang dicari perusahaan dengan materi yang akan dipelajari di kampus."
+      }
+    ]
   }
 }

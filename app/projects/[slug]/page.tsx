@@ -28,10 +28,11 @@ export default async function ProjectPage({params}:{params:Promise<{slug:string}
   const at = projects.indexOf(project)
   const more = [...projects.slice(at+1),...projects.slice(0,at)].slice(0,4)
   const steps = project.steps ?? (slug === 'laporwarga' ? reportSteps : [])
+  const isEduMatch = slug === 'edumatch'
   const cover = project.cover || (slug === 'laporwarga' ? '/laporwarga.webp' : undefined)
   return <>
     <Nav detail/>
-    <main className="case-study">
+    <main className="case-study" data-project={slug}>
       <CaseMotion key={slug+id}/>
       <div className="case-intro">
         <span>{project.category}<i aria-hidden="true"/></span>
@@ -41,16 +42,28 @@ export default async function ProjectPage({params}:{params:Promise<{slug:string}
       <dl>
         <div><dt>{id ? (project.presentedAt?'Dipresentasikan di':'Jenis proyek') : project.presentedAt ? 'Presented at' : 'Project type'}</dt>
           <dd>{project.presentedAt || project.category}</dd></div>
+        {project.role && <div><dt>{id?'Peran saya':'My role'}</dt><dd>{project.role}</dd></div>}
         <div><dt>{id ? "Tahun" : "Year"}</dt><dd>{project.year || '—'}</dd></div>
         <div><dt>{id ? "Teknologi" : "Stack"}</dt><dd>{project.stack}</dd></div>
       </dl>
-      <div className={project.video ? "case-film"+(project.fullFrame ? " full-frame" : "") : "case-cover"}>
+      <div className={project.video ? "case-film"+(project.fullFrame ? " full-frame" : "") : project.fullFrame ? "case-cover full-frame" : "case-cover"}>
         {project.video ? <video muted playsInline loop preload="metadata" poster={cover}
           src={project.video} aria-label={id?'Demo '+project.name:project.name+' walkthrough'}/> : cover && <img src={cover} alt={project.alt}/>}
       </div>
       {project.problem && <section>
         <h2>{id ? "Masalahnya" : "The problem"}</h2>
         <Paragraphs text={project.problem}/>
+      </section>}
+      {project.research && <section>
+        <h2>{project.research.title}</h2>
+        <Paragraphs text={project.research.text}/>
+      </section>}
+      {project.process && <section>
+        <h2>{project.process.title}</h2>
+        <Paragraphs text={project.process.text}/>
+        {isEduMatch && <a className="case-sketch" href="/edumatch/sketches.png" target="_blank" rel="noopener">
+          <img src="/edumatch/sketches.png" width="954" height="399" alt={id?'Sketsa awal navigasi EduMatch dari proposal GEMASTIK':'Early EduMatch navigation sketches from our GEMASTIK proposal'}/>
+        </a>}
       </section>}
       <section>
         <h2>{id ? (project.problem?'Solusinya':'Tentang proyek') : project.problem ? 'The solution' : 'About the project'}</h2>
@@ -59,14 +72,14 @@ export default async function ProjectPage({params}:{params:Promise<{slug:string}
         {project.repo && <a className="primary" href={'https://github.com/akbarpratama-dev/'+project.repo}>{id ? "Lihat di GitHub" : "View on GitHub"} <Arrow/></a>}
       </section>
       {project.contribution && <section>
-        <h2>{id ? "Yang saya buat" : "What I built"}</h2>
+        <h2>{project.role ? (id?'Peran saya dalam tim':'My role on the team') : id ? "Yang saya buat" : "What I built"}</h2>
         <Paragraphs text={project.contribution}/>
       </section>}
       {steps.length > 0 && <h2>{project.stepsHeading || (id?'Cara kerja':'How it works')}</h2>}
       {steps.map((step,index)=>
         <figure key={step.image}>
           <a href={step.image} target="_blank" rel="noopener" aria-label={(id?'Perbesar ':'Enlarge ')+step.title}>
-            <img src={step.image} alt={step.alt}/>
+            <img src={step.image} alt={step.alt} loading={isEduMatch?"lazy":undefined}/>
           </a>
           <figcaption>
             <small>{id ? "Langkah" : "Step"} 0{index+1}</small>
