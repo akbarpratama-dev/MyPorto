@@ -10,20 +10,44 @@ export function ScrollRevealText({text}:{text:string}){
   const spans=Array.from(el.querySelectorAll<HTMLSpanElement>('[data-w]'))
   const reduced=matchMedia('(prefers-reduced-motion:reduce)')
   if(reduced.matches){spans.forEach(s=>{s.style.opacity='1'});return}
+  let mids:number[]=[],frame=0
+  const shown:string[]=[]
+  // Word positions only change when the paragraph is laid out again, so scrolling
+  // needs a single measurement instead of one per word.
+  function measure(){
+   const top=el.getBoundingClientRect().top
+   mids=spans.map(span=>{
+    const box=span.getBoundingClientRect()
+    return box.top-top+box.height/2
+   })
+   update()
+  }
   function update(){
-   const line=window.innerHeight*.65
-   spans.forEach(span=>{
-    const mid=span.getBoundingClientRect().top+span.offsetHeight/2
-    const t=Math.max(0,Math.min(1,(line-mid)/110))
-    span.style.opacity=String(.18+t*.82)
+   frame=0
+   const line=window.innerHeight*.65-el.getBoundingClientRect().top
+   spans.forEach((span,i)=>{
+    const t=Math.max(0,Math.min(1,(line-mids[i])/110))
+    const opacity=(.18+t*.82).toFixed(3)
+    if(shown[i]===opacity)return
+    shown[i]=opacity
+    span.style.opacity=opacity
    })
   }
-  window.addEventListener('scroll',update,{passive:true})
-  update()
-  return ()=>window.removeEventListener('scroll',update)
+  function queue(){frame ||= requestAnimationFrame(update)}
+  const resize=new ResizeObserver(measure)
+  resize.observe(el)
+  measure()
+  window.addEventListener('scroll',queue,{passive:true})
+  window.addEventListener('resize',queue)
+  return ()=>{
+   resize.disconnect()
+   cancelAnimationFrame(frame)
+   window.removeEventListener('scroll',queue)
+   window.removeEventListener('resize',queue)
+  }
  },[text])
  return <p ref={ref}>
-  {text.split(' ').map((w,i)=><span key={i} data-w="" style={{opacity:'.18',transition:'opacity .18s'}}>{w}{' '}</span>)}
+  {text.split(' ').map((w,i)=><span key={i} data-w="" style={{opacity:'.18'}}>{w}{' '}</span>)}
  </p>
 }
 

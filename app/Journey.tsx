@@ -32,7 +32,8 @@ export default function Journey({memories}:{memories:Memory[]}){
   const area=board.current!,cards=Array.from(area.querySelectorAll<HTMLElement>('.memory'))
   const path=area.querySelector<SVGPathElement>('.reveal-route')!,plane=area.querySelector<SVGSVGElement>('.plane')!
   const motion=matchMedia('(prefers-reduced-motion: reduce)')
-  let followY=NaN,lastTime=0
+  let followY=NaN,lastTime=0,flown=NaN
+  const shown:number[]=[]
   let stations:{y:number,d:number}[]=[],frame=0
   function draw(){
    frame=0
@@ -51,18 +52,25 @@ export default function Journey({memories}:{memories:Memory[]}){
    }
    const length=stations.at(-1)!.d
    if(motion.matches)distance=length
-   const point=path.getPointAtLength(distance),end=path.getPointAtLength(Math.min(length,distance+2)),start=path.getPointAtLength(Math.max(0,distance-2))
-   const angle=Math.atan2(end.y-start.y,end.x-start.x)*180/Math.PI
-   plane.style.transform='translate('+point.x+'px,'+point.y+'px) translate(-50%,-50%) rotate('+angle+'deg)'
-   path.style.strokeDasharray=distance+' '+(length+1)
-   cards.forEach(card=>{
+   // Away from the route the plane stays parked, so there is nothing to redraw.
+   if(distance!==flown){
+    flown=distance
+    const point=path.getPointAtLength(distance),end=path.getPointAtLength(Math.min(length,distance+2)),start=path.getPointAtLength(Math.max(0,distance-2))
+    const angle=Math.atan2(end.y-start.y,end.x-start.x)*180/Math.PI
+    plane.style.transform='translate('+point.x+'px,'+point.y+'px) translate(-50%,-50%) rotate('+angle+'deg)'
+    path.style.strokeDasharray=distance+' '+(length+1)
+   }
+   cards.forEach((card,i)=>{
     const t=motion.matches?1:Math.max(0,Math.min(1,(y-card.offsetTop+innerHeight*.45)/(innerHeight*.53)))
+    if(t===shown[i])return
+    shown[i]=t
     card.style.setProperty('--remaining',String((1-t)**2))
    })
   }
   function queue(){if(!frame)frame=requestAnimationFrame(draw)}
   function layout(){
    const width=area.clientWidth
+   flown=NaN
    let x=width*.47,y=0,curve='M '+x+' 0'
    stations=[{y:0,d:0}]
    cards.forEach((card,i)=>{

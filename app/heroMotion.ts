@@ -19,7 +19,7 @@ export function mountParticles(title:HTMLElement) {
     canvas.className='particle-field'
     canvas.setAttribute('aria-hidden','true')
     title.append(canvas)
-    return {source,canvas,ctx:canvas.getContext('2d')!,points:[] as Point[],bounds:[] as DOMRect[]}
+    return {source,canvas,ctx:canvas.getContext('2d')!,points:[] as Point[],bounds:[] as DOMRect[],colors:[] as number[],calm:false,blank:false}
   }
   const upper=ink ? layer(ink) : null, lower=layer(words)
   const layers=upper ? [upper,lower] : [lower]
@@ -46,6 +46,8 @@ export function mountParticles(title:HTMLElement) {
     const range=document.createRange()
     group.bounds=[]
     group.points=[]
+    group.colors=[]
+    group.calm=group.blank=false
     for(let node=walker.nextNode();node;node=walker.nextNode()){
       const text=node.textContent!
       const css=getComputedStyle(node.parentElement!)
@@ -86,6 +88,16 @@ export function mountParticles(title:HTMLElement) {
     title.classList.add('hero-ready')
     wake()
   }
+  let drawnSweep=-1
+  function sweep(){
+    return ink ? unit(window.scrollY / (title.offsetTop + title.offsetHeight*.47)) : 1
+  }
+  function accentAt(p:Point,scroll:number,word:DOMRect){
+    return smooth((scroll*1.12-(p.x-word.x)/word.width)/.12)
+  }
+  function restingColor(p:Point,scroll:number,word:DOMRect){
+    return Math.floor((ink ? accentAt(p,scroll,word) : 1)*16)
+  }
   function render(now:number){
     frame=0
     const dt=Math.max(.1,Math.min(2,(now-last)/16.67))
@@ -95,21 +107,40 @@ export function mountParticles(title:HTMLElement) {
     const explosion=1-smooth((elapsed-.92)/.42)
     const flight=(1-Math.pow(1-unit((elapsed-.036)/.35),2.4))*(1-smooth((elapsed-.51)/.72))
     lens+=((over?1:0)-lens)*(1-Math.pow(.71,dt))
+    if(!over&&lens<.002)lens=0
     const size=lens*radius
     if(ink){
       ink.style.maskImage=size<1?'none':'radial-gradient(circle at '+x+'px '+y+'px, transparent '+size*.48+'px, black '+size+'px)'
       ink.style.setProperty('--solid',String(1-explosion))
     }
     // Sweep the accent through the word as the heading crosses the viewport.
-    const scroll = ink ? unit(window.scrollY / (title.offsetTop + title.offsetHeight*.47)) : 1
+    const scroll = drawnSweep = sweep()
     const word = lower.bounds[0]
     let moving=false
     for(const group of layers){
       const solid=group===upper,ctx=group.ctx
-      ctx.clearRect(0,0,w+2*horizontal,h+2*pad)
       const dot=step*(solid ? .7 : ink ? .61 : .68)
+      const still=!size&&!explosion&&travel<=.002&&!(ink&&age<3.5)
+      if(solid&&still&&group.blank)continue
+      // Every dot rests on its glyph: only the ones the sweep has reached need new ink.
+      if(!solid&&still&&group.calm){
+        ctx.globalAlpha=1
+        group.points.forEach((p,i)=>{
+          const color=restingColor(p,scroll,word)
+          if(color===group.colors[i])return
+          group.colors[i]=color
+          ctx.clearRect(p.x+horizontal,p.y+pad,step,step)
+          ctx.fillStyle=palette[color]
+          ctx.fillRect(p.x+horizontal,p.y+pad,dot,dot)
+        })
+        continue
+      }
+      ctx.clearRect(0,0,w+2*horizontal,h+2*pad)
+      let settled=still
+      if(!solid)group.colors=[]
       for(const p of group.points){
         if(solid && !explosion && !size && !p.visibility && !p.vx && !p.vy)continue
+        if(solid)settled=false
         const rx=p.x-x,ry=p.y-y
         const d=Math.sqrt(rx*rx+ry*ry)
         const reveal=size>1?smooth((size-d)/(.52*size)):0
@@ -142,6 +173,7 @@ export function mountParticles(title:HTMLElement) {
         const speed=Math.abs(p.vx)+Math.abs(p.vy)
         if(speed>.02 || (!weight && Math.abs(p.dx)+Math.abs(p.dy)>.14))moving=true
         else if(!weight)p.dx=p.dy=p.vx=p.vy=0
+        if(p.dx||p.dy||p.vx||p.vy)settled=false
         if(alpha<.005)continue
         let ax=p.x+p.dx,ay=p.y+p.dy
         let opacity=alpha
@@ -158,11 +190,15 @@ export function mountParticles(title:HTMLElement) {
           ay+=spread*(h-p.y+p.v*h*.22)
         }
         const heat=solid&&explosion ? Math.max(speed,8+flight*3) : speed
-        const accent = solid || !ink ? 1 : smooth((scroll*1.12-(p.x-word.x)/word.width)/.12)
-        ctx.fillStyle=palette[Math.min(63,Math.floor(heat*5+accent*16))]
+        const accent = solid || !ink ? 1 : accentAt(p,scroll,word)
+        const color=Math.min(63,Math.floor(heat*5+accent*16))
+        if(!solid)group.colors.push(color)
+        ctx.fillStyle=palette[color]
         ctx.globalAlpha=opacity
         ctx.fillRect(ax+horizontal,ay+pad,dot,dot)
       }
+      if(solid)group.blank=settled
+      else group.calm=settled&&group.colors.length===group.points.length
     }
     travel*=Math.pow(.62,dt)
     if((ink&&age<3.5)||elapsed<1.4||moving||travel>.002||Math.abs(lens-Number(over))>.002)wake()
@@ -229,10 +265,10 @@ export function mountParticles(title:HTMLElement) {
   const observer=new ResizeObserver(measure)
   document.fonts.ready.then(()=>{if(!disposed)observer.observe(title)})
   function onScroll(){
-    if(window.scrollY < title.offsetHeight*2 || lastScroll < title.offsetHeight*2)wake()
-    lastScroll=window.scrollY
+    // The text slides out from under a still pointer, so its effect ends here.
+    if(over)leave()
+    if(sweep()!==drawnSweep)wake()
   }
-  let lastScroll=window.scrollY
   if(ink)window.addEventListener('scroll',onScroll,{passive:true})
   title.addEventListener('pointermove',move)
   title.addEventListener('pointerleave',leave)

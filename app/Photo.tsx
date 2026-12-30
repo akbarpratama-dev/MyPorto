@@ -16,20 +16,27 @@ export default function Photo(){
   useEffect(()=>{
     const album=anchor.current!.parentElement!
     const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+    let frame=0,shown=-1
     function update(){
+      frame=0
       const top=album.getBoundingClientRect().top
       const progress=Math.max(0,Math.min(1,(innerHeight-top)/(innerHeight*.53)))
       const remaining=reduced.matches ? 0 : (1-progress)**2
-      album.style.setProperty('--remaining',String(remaining))
+      if(remaining===shown)return
+      shown=remaining
+      album.style.setProperty('--remaining',remaining.toFixed(4))
     }
+    // Several scroll events can arrive in one frame. Draw once.
+    function queue(){frame ||= requestAnimationFrame(update)}
     update()
-    window.addEventListener('scroll',update,{passive:true})
-    window.addEventListener('resize',update)
-    reduced.addEventListener('change',update)
+    window.addEventListener('scroll',queue,{passive:true})
+    window.addEventListener('resize',queue)
+    reduced.addEventListener('change',queue)
     return ()=>{
-      window.removeEventListener('scroll',update)
-      window.removeEventListener('resize',update)
-      reduced.removeEventListener('change',update)
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll',queue)
+      window.removeEventListener('resize',queue)
+      reduced.removeEventListener('change',queue)
     }
   },[])
   function begin(e:PointerEvent<HTMLButtonElement>){
