@@ -64,15 +64,22 @@ const project = defineType({
 
 const journey = defineType({
   name:'journeyEntry', title:'My Journey', type:'document',
+  groups:[{name:'en',title:'English'},{name:'id',title:'Bahasa Indonesia'},{name:'media',title:'Media & order'}],
   fields:[
-    defineField({name:'title',type:'string',validation:r=>r.required()}),
-    defineField({name:'year',type:'string',validation:r=>r.required()}),
-    defineField({name:'caption',type:'string'}),
-    defineField({name:'detail',type:'text'}),
-    defineField({name:'image',type:'image'}),
+    defineField({name:'indonesian',title:'Bahasa Indonesia',type:'object',group:'id',fields:[
+      defineField({name:'title',title:'Judul',type:'string'}),
+      defineField({name:'year',title:'Tahun',type:'string'}),
+      defineField({name:'caption',title:'Keterangan',type:'string'}),
+      defineField({name:'detail',title:'Cerita',type:'text'}),
+    ]}),
+    defineField({name:'title',group:'en',type:'string',validation:r=>r.required()}),
+    defineField({name:'year',group:'en',type:'string',validation:r=>r.required()}),
+    defineField({name:'caption',group:'en',type:'string'}),
+    defineField({name:'detail',group:'en',type:'text'}),
+    defineField({name:'image',group:'media',type:'image'}),
     defineField({name:'imagePath',type:'string',hidden:true}),
     defineField({name:'localKey',type:'string',hidden:true}),
-    defineField({name:'order',type:'number',initialValue:10}),
+    defineField({name:'order',group:'media',type:'number',initialValue:10}),
   ],
 })
 

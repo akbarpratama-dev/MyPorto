@@ -45,19 +45,22 @@ export async function getProjects() {
 }
 
 export async function getMemories() {
-  const published = await read<Memory & {localKey?:string}>(
-    `*[_type == "journeyEntry"] | order(order asc) {
-      title, year, caption, detail, localKey, "image":coalesce(image.asset->url, imagePath)
+  type Entry = Memory & {localKey?:string; indonesian?:Partial<Pick<Memory,'year'|'caption'|'detail'|'title'>>}
+  const published = await read<Entry>(
+    `*[_type == "journeyEntry"] | order(order asc, _id asc) {
+      title, year, caption, detail, indonesian, localKey, "key":coalesce(localKey,_id),
+      "image":coalesce(image.asset->url, imagePath)
     }`,
   )
   const id = await isIndonesian()
-  const merged = memories.map(memory=>{
-    const edited = published.find(item=>item.localKey===memory.key)
-    const base = edited ? {...edited, key:memory.key} : memory
-    return id ? {...base,...journey[memory.key as keyof typeof journey]} : base
-  })
-  const known = [...retiredKeys, ...memories.map(memory=>memory.key)]
-  return [...merged,...published.filter(item=>!item.localKey || !known.includes(item.localKey))]
+  const visible = published.filter(entry=>!retiredKeys.includes(entry.key))
+  const byKey = new Map(visible.map(entry=>[entry.key,entry]))
+  const entries:Entry[] = memories.every(entry=>byKey.has(entry.key)) ? visible : [
+    ...memories.map(entry=>byKey.get(entry.key) ?? entry),
+    ...visible.filter(entry=>!memories.some(memory=>memory.key===entry.key)),
+  ]
+  return entries.map(entry=>id ? {...entry,...(entry.indonesian ?? journey[entry.key as keyof typeof journey])} : entry)
+
 }
 
 // Keep Sanity media, links and ordering in both languages.
