@@ -6,6 +6,7 @@ import './journey.css'
 import type {Memory} from './journeyData'
 import PrintViewer from './PrintViewer'
 import Sticker from './Sticker'
+import PressClip from './PressClip'
 
 const pages=[['gemastik2','EduMatch mobile interface'],['gemastik3','Survey and recommendations'],['gemastik1','EduMatch project identity']]
 export default function Journey({memories}:{memories:Memory[]}){
@@ -133,6 +134,7 @@ export default function Journey({memories}:{memories:Memory[]}){
    <svg className="route" aria-hidden="true"><path className="trail"/></svg>
    <svg className="plane" viewBox="0 0 54 42" aria-hidden="true"><path d="M2 2 52 21 2 40 12 21Z M12 21 52 21 17 29 2 40" stroke="#40392f" fill="#fff" strokeWidth="1.6"/></svg>
    {memories.map((m,i)=><article className="memory" key={m.key ?? m.title} data-memory={m.key}>
+    {m.key==='dicoding'&&<PressClip/>}
     <div className="journey-print" role="button" tabIndex={0} aria-label={(id?'Lihat ':'View ')+m.title}
       onClick={()=>open(i)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i)}}}
       style={{visibility:lifted===i?'hidden':undefined,cursor:'pointer'}}>
