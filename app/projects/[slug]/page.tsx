@@ -29,6 +29,7 @@ export default async function ProjectPage({params}:{params:Promise<{slug:string}
   const more = [...projects.slice(at+1),...projects.slice(0,at)].slice(0,4)
   const steps = project.steps ?? (slug === 'laporwarga' ? reportSteps : [])
   const isEduMatch = slug === 'edumatch'
+  const sketch = project.sketch || (isEduMatch ? '/edumatch/sketches.png' : undefined)
   const cover = project.cover || (slug === 'laporwarga' ? '/laporwarga.webp' : undefined)
   return <>
     <Nav detail/>
@@ -61,8 +62,8 @@ export default async function ProjectPage({params}:{params:Promise<{slug:string}
       {project.process && <section>
         <h2>{project.process.title}</h2>
         <Paragraphs text={project.process.text}/>
-        {isEduMatch && <a className="case-sketch" href="/edumatch/sketches.png" target="_blank" rel="noopener">
-          <img src="/edumatch/sketches.png" width="954" height="399" alt={id?'Sketsa awal navigasi EduMatch dari proposal GEMASTIK':'Early EduMatch navigation sketches from our GEMASTIK proposal'}/>
+        {sketch && <a className="case-sketch" href={sketch} target="_blank" rel="noopener">
+          <img src={sketch} width="954" height="399" alt={id?'Sketsa awal navigasi EduMatch dari proposal GEMASTIK':'Early EduMatch navigation sketches from our GEMASTIK proposal'}/>
         </a>}
       </section>}
       <section>

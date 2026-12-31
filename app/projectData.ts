@@ -1,7 +1,7 @@
 export type Step = {title:string; image:string; alt:string; text:string}
 export type Project = {
   name:string; category:string; repo?:string; stack:string; result:string; alt:string
-  slug?:string; live?:string; video?:string; cover?:string
+  mockup?:string; sketch?:string; slug?:string; live?:string; video?:string; cover?:string
   /** Shows the whole 16:9 video on the project page, without the parallax crop. */
   fullFrame?:boolean
   /** Last section of the project page, after the steps. */
@@ -261,5 +261,5 @@ export const reportSteps = [
 
 const mockups = ['edumatch','unvibe','laporwarga','parkir-bang','lektura','tofu-revenge','wellbit','timerly']
 /** Device photo for project cards. A project added later in Sanity falls back to its cover. */
-export const cardImage = ({slug,cover}:Project) =>
-  slug && mockups.includes(slug) ? '/mockups/'+slug+'.webp' : cover || '/'+slug+'.webp'
+export const cardImage = ({slug,cover,mockup}:Project) =>
+  mockup || (slug && mockups.includes(slug) ? '/mockups/'+slug+'.webp' : cover || '/'+slug+'.webp')
