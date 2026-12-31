@@ -46,28 +46,16 @@ export default function Projects({projects}:{projects:Project[]}){
 
   useGSAP(()=>{
     const media=gsap.matchMedia()
-    media.add('(prefers-reduced-motion: no-preference)',()=>{
+    // Mouse and trackpad only. Touch screens keep the browser's own scrolling, which stays
+    // smooth on slow phones because it does not wait for JavaScript.
+    media.add('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)',()=>{
       const journeyBoard = document.querySelector('#journey .journal-board')
-      let trackingJourneySwipe = false
       const lenis = new Lenis({
         autoRaf: false,
         anchors: false,
-        syncTouch: true,
-        touchInertiaExponent: 1.1,
         prevent: element => element.id === 'menu',
         virtualScroll: gesture => {
           const {event} = gesture
-          if (event instanceof TouchEvent) {
-            if (event.type === 'touchstart') {
-              trackingJourneySwipe = event.touches.length === 1 && !!journeyBoard &&
-                event.composedPath().includes(journeyBoard)
-            }
-            if (!trackingJourneySwipe || event.touches.length > 1) return false
-            if (event.type === 'touchmove') gesture.deltaY *= .86
-            if (event.type === 'touchend') trackingJourneySwipe = false
-            return true
-          }
-
           if (event.type !== 'wheel' || !journeyBoard || !gesture.deltaY) return true
 
           const bounds = journeyBoard.getBoundingClientRect()
@@ -82,12 +70,14 @@ export default function Projects({projects}:{projects:Project[]}){
       const frame=(seconds:number)=>lenis.raf(seconds*1000)
       lenis.on('scroll',ScrollTrigger.update)
       gsap.ticker.add(frame)
-      const cleanups=Array.from(root.current!.querySelectorAll<HTMLElement>('.hanging'),wireSpring)
       return ()=>{
-        cleanups.forEach(clean=>clean())
         gsap.ticker.remove(frame)
         lenis.destroy()
       }
+    })
+    media.add('(prefers-reduced-motion: no-preference)',()=>{
+      const cleanups=Array.from(root.current!.querySelectorAll<HTMLElement>('.hanging'),wireSpring)
+      return ()=>cleanups.forEach(clean=>clean())
     })
     media.add({motion:'(prefers-reduced-motion: no-preference)',small:'(max-width:767px)'},ctx=>{
       if(!ctx.conditions?.motion) return
